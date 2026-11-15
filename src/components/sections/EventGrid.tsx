@@ -84,7 +84,7 @@ export function EventGrid({ eyebrow, title, text, items }: EventGridProps) {
                 key={item.title}
                 variant="soft"
                 delay={i * 60}
-                className="flex flex-col-reverse items-start gap-2 border-t border-cream/15 pt-5 md:flex-row md:items-center md:gap-3"
+                className="flex flex-row items-center gap-3 border-t border-cream/15 pt-5"
               >
                 <IconBadge icon={Icon} />
                 <p className="line-clamp-2 font-display text-base leading-tight text-cream md:truncate md:text-xl">

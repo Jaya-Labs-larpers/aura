@@ -205,6 +205,37 @@
 }
 
 /* ------------------------------------------------------------------
+   Menu paper's own scrollbar (/menu/[category]), styled in the glaze
+   card's palette instead of the browser default.
+   ------------------------------------------------------------------ */
+.menu-scroll {
+  /* clip, not hidden: overflow-x:hidden paired with the (mobile) default overflow-y:visible
+     forces overflow-y to compute as auto too, turning this into its own scroll container —
+     combined with data-lenis-prevent's overscroll-behavior:contain, that trapped touch
+     scrolling on mobile instead of letting it reach the page. clip doesn't trigger that. */
+  overflow-x: clip;
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-rim) transparent;
+}
+.menu-scroll::-webkit-scrollbar {
+  width: 8px;
+}
+.menu-scroll::-webkit-scrollbar-button {
+  display: none;
+}
+.menu-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.menu-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--color-rim);
+  border-radius: 999px;
+  border: 2px solid var(--color-glaze);
+}
+.menu-scroll::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-plate-shadow);
+}
+
+/* ------------------------------------------------------------------
    Wireframe placeholders (<Placeholder>).
    ------------------------------------------------------------------ */
 .wireframe {
@@ -265,6 +296,35 @@
   inset: -25%;
   background: url("/images/brand/leaf-pattern.webp") 0 0 / 360px 360px repeat;
   opacity: 0.09; /* body uses 0.0242 on jungle; the card is small enough that the tile needs to read at a glance */
+  transform: rotate(-6deg);
+}
+
+/* ------------------------------------------------------------------
+   The page's jungle ground, painted locally instead of relying on
+   body::before / body::after. Needed where a section must occlude
+   whatever sits behind it (e.g. a split stacked over the sticky Events
+   hero) but should still show the same ground pattern, not flat color.
+   ------------------------------------------------------------------ */
+.ground {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.ground::before,
+.ground::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.ground::before {
+  inset: 0;
+  background-color: var(--color-jungle);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .95 0 0 0 0 1 0 0 0 0 .97 .12 0 0 0 -.03'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+.ground::after {
+  inset: -25%;
+  background: url("/images/brand/leaf-pattern.webp") 0 0 / 360px 360px repeat;
+  opacity: 0.0242;
   transform: rotate(-6deg);
 }
 

@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { EventActions } from "@/components/features/events/EventActions";
 import { EventEnquiry } from "@/components/features/events/EventEnquiry";
-import { EventTags } from "@/components/features/events/EventTags";
 import { EventGrid } from "@/components/sections/EventGrid";
 import { EventHero } from "@/components/sections/EventHero";
 import { EventSplit } from "@/components/sections/EventSplit";
-import { Eyebrow } from "@/components/ui/Buttons";
 import { EVENTS } from "@/content/events";
 
 export const metadata: Metadata = {
@@ -18,13 +16,14 @@ export default function EventsPage() {
   const { intro, spaces, occasions, included } = EVENTS;
   return (
     <>
-      {/* First screen, like Zuma's: photo, title, intro and actions, and nothing of the next section. The hero
-          takes whatever height the intro leaves; on very short screens it keeps a floor and the block scrolls. */}
-      <div className="flex min-h-svh flex-col">
-        <EventHero title={intro.title} slot={intro.slides[0]} className="min-h-[260px] flex-1" />
+      {/* Zuma's masthead holds the top half of the first screen, the intro copy the bottom half — together
+          exactly one screen, so Spaces never shows until the visitor scrolls. Sticky + z-0, like the main
+          page's Location, so the next section (opaque, z-10) slides up over it instead of just scrolling past. */}
+      <div className="sticky top-0 z-0 flex h-svh flex-col overflow-hidden">
+        <EventHero title={intro.title} slot={intro.slides[0]} className="h-[42svh] min-h-[200px] sm:h-[48svh] md:h-[60svh] md:min-h-[320px]" />
         <IntroCopy />
       </div>
-      <SpacesHeader />
+      <EventSplit {...spaces.buyout} className="z-10" />
       {spaces.items.map((space, i) => (
         <EventSplit key={space.value} {...space} flip={i % 2 === 0} />
       ))}
@@ -36,46 +35,35 @@ export default function EventsPage() {
 }
 
 /**
- * Below the hero, laid out like Zuma's private dining intro: a bold lead
- * paragraph (plus a lighter one on the spaces) on the left; on the right a
- * short value-proposition paragraph with the Enquire / Call buttons under
- * it. Padding is kept tight (not the usual vw-scaling section padding) so
- * the hero above keeps most of the first screen.
+ * Below the hero, laid out like Zuma's private dining intro: a short section
+ * heading and lead paragraph on the left, Enquire / Call on the right. On
+ * mobile the two stack and `justify-between` pins the bottom group (the
+ * second line + CTA) toward the bottom of the screen at the same offset
+ * (`pb-8`) as the main page hero's CTA. The lead line runs large on mobile
+ * to fill the extra space; the second line moves down to sit right above
+ * the CTA instead, so it's rendered twice (once per breakpoint) rather than
+ * reflowed with CSS order. Desktop keeps the original two-column grid.
  */
 function IntroCopy() {
-  const { body, valueProp, enquire, call } = EVENTS.intro;
+  const { heading, body, enquire, call } = EVENTS.intro;
   return (
-    <section className="grid gap-8 px-5 py-6 text-cream md:grid-cols-[3fr_2fr] md:gap-16 md:px-[30px] md:py-12">
+    <section className="flex min-h-0 flex-1 flex-col justify-between gap-6 overflow-hidden px-5 pt-6 pb-8 text-cream sm:gap-8 md:grid md:grid-cols-[3fr_2fr] md:content-center md:justify-normal md:gap-16 md:px-[30px] md:py-12">
       <div>
-        <p className="text-balance font-display text-[clamp(17px,calc(14px+1.2vw),26px)] leading-[1.3] font-normal tracking-[0.01em]">
+        <p className="text-[15px] font-medium tracking-[0.08em] text-cream/70 sm:text-[16px]">{heading}</p>
+        <p className="mt-4 text-balance font-display text-[clamp(26px,calc(14px+4vw),38px)] leading-[1.2] font-normal tracking-[0.01em] md:mt-3 md:text-[clamp(17px,calc(12px+1.1vw),26px)] md:leading-[1.25]">
           {body[0]}
         </p>
-        {body[1] && <p className="mt-4 text-pretty text-[15px] leading-[1.47] text-cream/60">{body[1]}</p>}
+        {body[1] && (
+          <p className="hidden text-pretty text-[15px] leading-[1.47] text-cream/60 md:mt-4 md:block">{body[1]}</p>
+        )}
       </div>
       <div className="md:pt-2">
-        <p className="text-pretty text-[15px] leading-[1.47] text-cream/60">{valueProp}</p>
+        {body[1] && (
+          <p className="mb-4 text-pretty text-[16px] leading-[1.45] text-cream/60 sm:text-[17px] md:hidden">
+            {body[1]}
+          </p>
+        )}
         <EventActions enquire={enquire} call={call} />
-      </div>
-    </section>
-  );
-}
-
-/** Opens the spaces run: section line, then the whole-venue buyout option. Static, like the splits. */
-function SpacesHeader() {
-  const { eyebrow, title, text, buyout } = EVENTS.spaces;
-  return (
-    <section className="px-5 py-[clamp(60px,calc(-8.38px+8.9153vw),120px)] text-center text-cream">
-      <div className="mx-auto max-w-2xl">
-        <Eyebrow>{eyebrow}</Eyebrow>
-        <h2 className="mt-4 font-display text-[clamp(28px,calc(19px+1.2vw),40px)] leading-[1.2] font-normal tracking-[0.01em] text-balance">
-          {title}
-        </h2>
-        <p className="mt-3 text-pretty text-[15px] leading-[1.47] text-cream/60">{text}</p>
-        <div className="mt-10 border-t border-cream/15 pt-8 text-[15px] leading-[1.47] text-cream/60">
-          <p className="font-display text-xl text-balance text-cream">{buyout.title}</p>
-          <EventTags tags={buyout.tags} tone="muted" className="mt-2 justify-center" />
-          <p className="mt-3">{buyout.text}</p>
-        </div>
       </div>
     </section>
   );

@@ -26,7 +26,7 @@ export const SITE = {
     reviews: "228",
     rank: "#19 of 1,700 Restaurants in Phnom Penh",
     award: "Travelers' Choice 2026",
-    href: "https://www.tripadvisor.com/Restaurant_Review-g293940-d27106416-Reviews-AURA_Phnom_Penh-Phnom_Penh.html",
+    href: "https://www.tripadvisor.com/",
   },
 } as const;
 

@@ -48,8 +48,9 @@ interface EventGridProps {
  */
 export function EventGrid({ eyebrow, title, text, items }: EventGridProps) {
   return (
-    <section className="px-5 py-[clamp(60px,calc(-8.38px+8.9153vw),120px)] text-cream">
-      <div className="mx-auto max-w-6xl">
+    <section className="relative overflow-hidden px-5 py-[clamp(60px,calc(-8.38px+8.9153vw),120px)] text-cream">
+      <div className="ground" aria-hidden />
+      <div className="relative mx-auto max-w-6xl">
         <Reveal variant="fade" className="mx-auto max-w-2xl text-center">
           <Eyebrow>{eyebrow}</Eyebrow>
           <h2 className="mt-4 font-display text-[clamp(28px,calc(19px+1.2vw),40px)] leading-[1.2] font-normal tracking-[0.01em] text-balance">
@@ -61,15 +62,24 @@ export function EventGrid({ eyebrow, title, text, items }: EventGridProps) {
         <div
           className={
             items.length > 4
-              ? "mt-12 grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-3 md:gap-x-8 lg:grid-cols-4"
+              ? "mt-12 grid grid-cols-1 gap-y-4 md:grid-cols-3 md:gap-x-8 md:gap-y-9 lg:grid-cols-4"
               : "mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4"
           }
         >
           {items.map((item, i) => {
             const Icon = item.icon && ICONS[item.icon];
-            return (
+            return Icon ? (
+              <Reveal
+                key={item.title}
+                variant="soft"
+                delay={i * 60}
+                className="flex items-center gap-3 border-t border-cream/15 pt-5"
+              >
+                <IconBadge icon={Icon} />
+                <p className="truncate font-display text-base leading-tight text-cream md:text-xl">{item.title}</p>
+              </Reveal>
+            ) : (
               <Reveal key={item.title} variant="soft" delay={i * 60} className="border-t border-cream/15 pt-5">
-                {Icon && <IconBadge icon={Icon} className="mb-4" />}
                 <p className="font-display text-xl leading-[1.3] text-balance text-cream">{item.title}</p>
                 <p className="mt-2 text-pretty text-[15px] leading-[1.47] text-cream/60">{item.text}</p>
               </Reveal>

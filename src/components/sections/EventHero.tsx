@@ -16,14 +16,14 @@ interface EventHeroProps {
  * `linear-gradient(transparent, #000)` over its lower 50%. Our ground is
  * patterned (grain + leaves), so a solid fade would leave a seam; the same
  * curve is applied as a mask instead, so the photo melts into the real ground.
- * Height comes from the parent (see the Events page): it fills whatever the
- * intro copy below leaves of the first screen.
+ * Height comes from the parent (see the Events page): a fixed half of the
+ * viewport, like Zuma's masthead.
  */
 export function EventHero({ title, slot, className }: EventHeroProps) {
   return (
     <section className={cn("relative flex flex-col justify-end overflow-hidden text-cream", className)}>
       <div className="absolute inset-0 mask-b-from-50% mask-b-to-100%">
-        <Photo slot={slot} sizes="100vw" className="h-full w-full object-bottom" />
+        <Photo slot={slot} sizes="100vw" className="h-full w-full object-[35%_100%] md:object-[40%_40%]" />
         {/* Zuma's masthead is a dark shot; ours is a bright party photo, so the header gets a short scrim to stay legible. */}
         <div className="absolute inset-x-0 top-0 h-40 bg-linear-to-b from-jungle/60 to-transparent" />
       </div>

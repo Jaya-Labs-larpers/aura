@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore, type FormEvent } fro
 import { ENQUIRE_ID } from "@/components/features/events/EventActions";
 import { CountryPicker } from "@/components/features/forms/CountryPicker";
 import { DatePicker, type DatePickerHandle } from "@/components/features/forms/DatePicker";
-import { Field, INPUT, SubmitButton, fakeSubmit } from "@/components/features/forms/Field";
+import { Field, SubmitButton, fakeSubmit } from "@/components/features/forms/Field";
 import { Eyebrow } from "@/components/ui/Buttons";
 import { CheckIcon } from "@/components/ui/Icons";
 import { LeafTone, PlateLeaf } from "@/components/ui/LeafMotif";
@@ -58,7 +58,11 @@ interface EnquirySummary {
  * throw the Date / Start time underlines out of line; a fixed height removes
  * the difference. (`INPUT` itself stays height-less because textareas share it.)
  */
-const CONTROL = cn(INPUT, "h-12");
+// Local, not the shared `INPUT`: the underline must stay put on focus (no
+// darkening), which only this form's enquiry fields asked for.
+const CONTROL = cn(
+  "h-12 w-full rounded-none border-0 border-b border-current/25 bg-transparent px-0 py-3 text-[15px] placeholder:text-current/40 focus:border-current/25 focus:outline-none focus:ring-0 [color-scheme:dark]",
+);
 
 const isoDate = (date: Date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
@@ -178,7 +182,7 @@ export function EventEnquiry({
           ) : (
             <form onSubmit={onSubmit} className="mt-6 grid grid-cols-1 gap-y-8 sm:mt-8 md:grid-cols-3 md:gap-x-6 md:gap-y-0">
               <div className="flex flex-col gap-5">
-                <Eyebrow className="mb-2 font-semibold">{columns.details}</Eyebrow>
+                <Eyebrow className="mb-2 text-[13px] font-semibold tracking-[0.18em] opacity-100">{columns.details}</Eyebrow>
 
                 <div className="grid grid-cols-2 items-end gap-4">
                   <Field label="Date">
@@ -215,7 +219,7 @@ export function EventEnquiry({
               </div>
 
               <div className="flex flex-col gap-5">
-                <Eyebrow className="mb-2 font-semibold">{columns.yours}</Eyebrow>
+                <Eyebrow className="mb-2 text-[13px] font-semibold tracking-[0.18em] opacity-100">{columns.yours}</Eyebrow>
 
                 <div className="grid grid-cols-2 items-end gap-4">
                   <Field label="First name">
@@ -228,7 +232,7 @@ export function EventEnquiry({
 
                 <div className="grid grid-cols-2 items-end gap-4">
                   <Field label="Phone number">
-                    <div className="flex items-stretch border-b border-current/25 transition-colors focus-within:border-current">
+                    <div className="flex items-stretch border-b border-current/25">
                       <CountryPicker name="phoneCountry" countries={COUNTRIES} value={countryIso2} onChange={setCountryIso2} />
                       <input
                         type="tel"
@@ -271,13 +275,13 @@ export function EventEnquiry({
               </div>
 
               <div className="flex flex-col gap-5">
-                <Eyebrow className="mb-2 font-semibold">{columns.message}</Eyebrow>
+                <Eyebrow className="mb-2 text-[13px] font-semibold tracking-[0.18em] opacity-100">{columns.message}</Eyebrow>
                 <textarea
                   name="message"
                   aria-label="Message"
                   rows={4}
                   placeholder={message}
-                  className="flex-1 resize-none rounded-md border border-ink/15 bg-ink/5 px-4 py-3 text-[15px] transition-colors placeholder:text-[13px] placeholder:text-current/40 placeholder:leading-[1.5] focus:border-ink/40 focus:outline-none [scrollbar-width:thin] [scrollbar-color:rgba(16,35,30,0.3)_transparent]"
+                  className="flex-1 resize-none rounded-md border border-ink/15 bg-ink/5 px-4 py-3 text-[15px] placeholder:text-[13px] placeholder:text-current/40 placeholder:leading-[1.5] focus:border-ink/15 focus:outline-none [scrollbar-width:thin] [scrollbar-color:rgba(16,35,30,0.3)_transparent]"
                 />
               </div>
 

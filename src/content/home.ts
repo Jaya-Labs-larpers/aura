@@ -138,7 +138,7 @@ export const HOME = {
       {
         label: "AURA's open-air terrace set for a daytime lunch",
         photo: "site/lunch-lounge-table-setting.webp",
-        title: "Business Lunch",
+        title: "Lunch",
         body: ["Local set, Western set, or à la carte.", "Quick enough for a meeting, complete enough to close on."],
         cta: { label: "See Our Lunch Menu", href: "/menu" },
       },
@@ -151,7 +151,7 @@ export const HOME = {
     body: "An open-air lounge among the plants, built around the charcoal grill: Kampong Chhnang Wagyu, Fish Amok and Saraman.",
     award: {
       label: "Tripadvisor Travelers' Choice",
-      href: "https://www.tripadvisor.com/Restaurant_Review-g293940-d27106416-Reviews-AURA_Phnom_Penh-Phnom_Penh.html",
+      href: "https://www.tripadvisor.com/",
     } satisfies Link,
   },
 
@@ -161,7 +161,7 @@ export const HOME = {
     slot: {
       label: "AURA storefront on Bassac Lane, street view with signage",
       photo: "site/exterior-storefront-street.jpg",
-      position: "52% 48%",
+      position: "52% 16%",
     } satisfies Slot,
     cta: { label: "Get directions" } satisfies Omit<Link, "href">,
     // TODO before push: hours conflict — HOURS[0] in site.ts says "11:30 AM – 01:00 AM"

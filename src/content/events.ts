@@ -11,7 +11,7 @@ const spaces = [
   {
     value: "pavilion",
     title: "AURA Pavilion",
-    tags: [`Up${NBSP}to${NBSP}25`, "Air-conditioned", "KTV", "Presentation screen"],
+    tags: [`Up${NBSP}to${NBSP}25`, "Air‑conditioned", "KTV", "Screen"],
     body: [
       `Our principal indoor private room, tucked away from the bustle. Set it as one long table or in cabaret-style clusters, with a 75-inch screen for presentations and karaoke for later in the night.`,
     ],
@@ -25,7 +25,7 @@ const spaces = [
   {
     value: "terrasse",
     title: "The Terrasse",
-    tags: [`Up${NBSP}to${NBSP}20`, "Covered", "Semi-private"],
+    tags: [`Up${NBSP}to${NBSP}20`, "Covered", "Semi‑private"],
     body: [
       "Long tables under a Khmer-timber pergola, just off the main dining floor, with a direct view of the event stage. Private enough for intimate conversations, and it combines seamlessly with the Main Deck for bigger nights.",
     ],
@@ -39,7 +39,7 @@ const spaces = [
   {
     value: "main-deck",
     title: "The Main Deck",
-    tags: [`60${NBSP}seated`, `150${NBSP}standing`, "Semi-covered", "Fan-cooled"],
+    tags: [`60${NBSP}seated`, `150${NBSP}standing`, "Semi‑covered", "Fan‑cooled"],
     body: [
       "The heart of AURA: our central dining floor, wrapped around the bar and the live band stage. It is built for bigger nights, with speeches, awards and music on one floor.",
     ],
@@ -52,7 +52,7 @@ const spaces = [
   {
     value: "upper-rooftop",
     title: "Upper Rooftop",
-    tags: [`Up${NBSP}to${NBSP}60${NBSP}(2${NBSP}wings${NBSP}of${NBSP}30)`, "Covered", "Fan-cooled"],
+    tags: [`Up${NBSP}to${NBSP}60`, "Covered", "Fan‑cooled"],
     body: [
       "One floor up, two covered wings sit apart from the main floor. Take one for a quiet business dinner, or both for a team party. If the weather turns, they become the rain plan.",
     ],
@@ -68,18 +68,25 @@ const spaces = [
 const buyout = {
   value: "whole-venue",
   title: "The whole venue",
-  tags: ["165 seated", "200 standing"],
-  text: "Every space on both levels, with the stage, the bar and the kitchen, reserved for your guests alone. Your logo at the door, and no other guests but yours.",
+  tags: [`165${NBSP}seated`, `200${NBSP}standing`],
+  body: [
+    `Two levels, four spaces, from intimate dinners to 200${NBSP}standing${NBSP}guests.`,
+    "Every space on both levels, with the stage, the bar and the kitchen, reserved for your guests alone. Your logo at the door, and no other guests but yours.",
+  ],
+  slides: [
+    { label: "AURA's rooftop restaurant and bar lit up at night, Bassac Lane", photo: "site/hero-slide-2.jpg" },
+    { label: "Aerial view of AURA's rooftop restaurant and bar at night, Bassac Lane", photo: "site/hero-slide-3.jpg" },
+  ] satisfies Slot[],
 };
 
 const occasions = {
   eyebrow: "Occasions",
   title: "Whatever the occasion",
   items: [
-    { title: "Large corporate events", text: `Year-end and Christmas parties, festivals and company${NBSP}milestones.` },
-    { title: "Business & networking", text: "Client dinners, appreciation nights and industry mixers." },
-    { title: "Team celebrations", text: "Welcome and farewell parties, onboarding and recruitment days." },
-    { title: "Promotional events", text: `Product launches, brand activations and${NBSP}announcements.` },
+    { icon: "screen", title: "Large corporate events", text: `Year-end and Christmas parties, festivals and company${NBSP}milestones.` },
+    { icon: "layout", title: "Business & networking", text: "Client dinners, appreciation nights and industry mixers." },
+    { icon: "karaoke", title: "Team celebrations", text: "Welcome and farewell parties, onboarding and recruitment days." },
+    { icon: "camera", title: "Promotional events", text: `Product launches, brand activations and${NBSP}announcements.` },
   ] satisfies EventGridItem[],
 };
 
@@ -91,17 +98,17 @@ const included = {
   text: "AURA is set up as a flexible venue with modern infrastructure. Want to go further? Just let us know, we'll gladly arrange it.",
   items: [
     { icon: "wifi", title: "Wi-Fi", text: "Fast connection for all guests" },
-    { icon: "screen", title: "Large-size TV screen", text: "75-inch screen, for presentations & videos" },
+    { icon: "screen", title: "TV screen", text: "75-inch screen, for presentations & videos" },
     { icon: "planner", title: "Event planner", text: "Yours from start to finish" },
-    { icon: "sound", title: "Professional sound system", text: `Speakers and a${NBSP}microphone` },
+    { icon: "sound", title: "Sound system", text: `Speakers and a${NBSP}microphone` },
     { icon: "karaoke", title: "Karaoke (KTV)", text: `In the AURA${NBSP}Pavilion` },
-    { icon: "camera", title: "Event photography", text: "Shots of the night to keep" },
-    { icon: "layout", title: "Layout customisation", text: `Your layout, plus a check-in${NBSP}desk` },
+    { icon: "camera", title: "Photography", text: "Shots of the night to keep" },
+    { icon: "layout", title: "Layout", text: `Your layout, plus a check-in${NBSP}desk` },
     { icon: "styling", title: "Table styling", text: `Decorative dining${NBSP}setting` },
     { icon: "menus", title: "Menus & name cards", text: "Personalised for each guest" },
     { icon: "signage", title: "Logo signage", text: `Your logo at${NBSP}the${NBSP}entrance` },
-    { icon: "lighting", title: "Branded lighting", text: `The venue lit in${NBSP}your${NBSP}colours` },
-    { icon: "valet", title: "Valet parking service", text: `A hassle‑free${NBSP}arrival` },
+    { icon: "lighting", title: "Lighting", text: `The venue lit in${NBSP}your${NBSP}colours` },
+    { icon: "valet", title: "Valet parking", text: `A hassle‑free${NBSP}arrival` },
   ] satisfies EventGridItem[],
 };
 
@@ -113,16 +120,14 @@ export const EVENTS = {
   },
   intro: {
     title: "Private Events",
-    // DRAFT copy, pending client sign-off (comments 8-10). Lead paragraph in
-    // the Zuma / Cé La Vie register, then the flexible-spaces line, then the
-    // value proposition that carries the buttons.
+    // Zuma-style intro: a short section heading, then one short paragraph.
+    heading: "Group Dining & Events",
     body: [
-      `AURA offers unique spaces, perfect for any event. Our private pavilion, covered terrasse, open-air main deck and rooftop wings are the ideal setting for a corporate lunch, brunch, cocktail reception or dinner, in a rooftop garden above Bassac${NBSP}Lane.`,
-      `A variety of flexible spaces accommodates any occasion. Whether you are looking for an intimate spot or want to book out the whole venue, we have you covered: from private dinners to 200${NBSP}standing${NBSP}guests.`,
+      `We offer group dining both indoor and outdoor, including private and semi-private dining spaces for every${NBSP}occasion.`,
+      `Full restaurant buyouts are available, and we also provide bespoke catering for private homes and private${NBSP}events.`,
     ],
-    valueProp: `Let us know what you have in mind. We customise the menu, layout and set-up around your event, with one planner looking after you from first enquiry to last${NBSP}toast.`,
     slides: [
-      { label: "Guests posing for photos at a private rooftop event at AURA", photo: "events/private-event-rooftop-party.jpg" },
+      { label: "Guests celebrating New Year's countdown with champagne under AURA's neon sign", photo: "events/new-year-countdown-toast.png" },
       { label: "Guests celebrating at a private party at AURA", photo: "site/private-event-celebration.jpg", mobilePosition: "right" },
       { label: "Guests toasting at a festive celebration at AURA", photo: "events/14-meeting-and-event.jpg" },
       { label: "Staff presenting a birthday celebration at AURA", photo: "events/32-meeting-and-event.jpg" },
@@ -131,9 +136,6 @@ export const EVENTS = {
     call: "Call Now",
   },
   spaces: {
-    eyebrow: "Spaces",
-    title: "Find your place at AURA",
-    text: `Two levels, four spaces, from intimate dinners to 200${NBSP}standing${NBSP}guests.`,
     items: spaces,
     buyout,
   },
@@ -161,7 +163,7 @@ export const EVENTS = {
       message: "Message",
     },
     guestsLabel: `Group Size (# of${NBSP}Guests)`,
-    contactViaLabel: `Where should we contact${NBSP}you`,
+    contactViaLabel: "Contact via",
     contactLead: `Or call us directly${NBSP}via`,
     typePlaceholder: "e.g. year-end party, client dinner, birthday",
     contactMethods: ["WhatsApp", "Telegram", "Email"],

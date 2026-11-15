@@ -1,9 +1,9 @@
 {
   "menus": [
     { "key": "steak", "label": "Steaks", "photo": "menu/signature/charcoal-grilled-khmer-wagyu-tomahawk-table.jpg" },
-    { "key": "main", "label": "Main Menu", "photo": "menu/chef-carving.jpg", "default": true },
-    { "key": "business-lunch", "label": "Business Lunch" },
-    { "key": "bar", "label": "Bar Menu" }
+    { "key": "main", "label": "Main", "photo": "menu/chef-carving.jpg", "default": true },
+    { "key": "business-lunch", "label": "Lunch" },
+    { "key": "bar", "label": "Bar" }
   ],
   "categories": [
     {
@@ -172,9 +172,11 @@
     }
   ],
   "legend": {
-    "tags": [
+    "symbols": [
       { "mark": "♡", "label": "Chef's recommendation" },
-      { "mark": "♦", "label": "Khmer speciality" },
+      { "mark": "♦", "label": "Khmer speciality" }
+    ],
+    "allergens": [
       { "mark": "(V)", "label": "Vegetarian" },
       { "mark": "(G)", "label": "Gluten" },
       { "mark": "(D)", "label": "Dairy" },
@@ -182,6 +184,6 @@
       { "mark": "(F)", "label": "Fish" },
       { "mark": "(S)", "label": "Shellfish" }
     ],
-    "note": "Prices are in USD and subject to 7% service charge and 10% government tax. Please tell us about any allergies or dietary needs."
+    "note": "Prices are in USD and subject to 7% service charge and 10% government tax."
   }
 }

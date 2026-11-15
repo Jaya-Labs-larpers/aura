@@ -7,7 +7,6 @@ import { Location } from "@/components/sections/Location";
 import { MediaCard } from "@/components/sections/MediaCard";
 import { Offers } from "@/components/sections/Offers";
 import { PhotoStrip } from "@/components/sections/PhotoStrip";
-import { TripadvisorBand } from "@/components/sections/Tripadvisor";
 import { HOME } from "@/content/home";
 import { CONTACT, SITE, SOCIALS } from "@/content/site";
 
@@ -41,8 +40,6 @@ export default function HomePage() {
       <MediaCard id="lunch" {...HOME.lunch} />
       <Offers heading={HOME.offersHeading} offers={HOME.offers} />
       {/* Unset background: shows the body's patterned green ground. */}
-      <div className="h-6 md:h-8" aria-hidden="true" />
-      <TripadvisorBand />
       <div className="h-6 md:h-8" aria-hidden="true" />
       <Location {...HOME.location} />
       {/* Reservation CTA + footer scroll up over the sticky Location photo; on desktop

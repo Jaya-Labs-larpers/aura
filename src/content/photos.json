@@ -45,6 +45,16 @@
       1662
     ]
   },
+  "events/new-year-countdown-toast.png": {
+    "src": "/images/photos/events/new-year-countdown-toast",
+    "width": 1616,
+    "height": 1077,
+    "widths": [
+      640,
+      1280,
+      1616
+    ]
+  },
   "events/private-event-rooftop-party.jpg": {
     "src": "/images/photos/events/private-event-rooftop-party",
     "width": 2160,
@@ -275,26 +285,20 @@
   },
   "site/hero-slide-2.jpg": {
     "src": "/images/photos/site/hero-slide-2",
-    "width": 3200,
-    "height": 2194,
+    "width": 1280,
+    "height": 853,
     "widths": [
       640,
-      1280,
-      1920,
-      2560,
-      3200
+      1280
     ]
   },
   "site/hero-slide-3.jpg": {
     "src": "/images/photos/site/hero-slide-3",
-    "width": 3307,
-    "height": 2205,
+    "width": 1280,
+    "height": 853,
     "widths": [
       640,
-      1280,
-      1920,
-      2560,
-      3200
+      1280
     ]
   },
   "site/hero-slide-4.jpg": {
@@ -430,6 +434,15 @@
       2048
     ]
   },
+  "spaces/main-deck-bar-night.jpg": {
+    "src": "/images/photos/spaces/main-deck-bar-night",
+    "width": 1172,
+    "height": 689,
+    "widths": [
+      640,
+      1172
+    ]
+  },
   "spaces/main-deck-open-air-floor.jpg": {
     "src": "/images/photos/spaces/main-deck-open-air-floor",
     "width": 3200,
@@ -473,6 +486,16 @@
       1280,
       1920,
       2400
+    ]
+  },
+  "spaces/terrasse-pergola-night.jpg": {
+    "src": "/images/photos/spaces/terrasse-pergola-night",
+    "width": 1344,
+    "height": 789,
+    "widths": [
+      640,
+      1280,
+      1344
     ]
   },
   "spaces/upper-rooftop-wing-day.jpg": {

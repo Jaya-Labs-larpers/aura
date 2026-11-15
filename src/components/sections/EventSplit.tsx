@@ -16,6 +16,7 @@ interface EventSplitProps {
   flip?: boolean;
   /** Buttons under the copy, each spaced like Amazónico's (42px apart). */
   actions?: ReactNode;
+  className?: string;
 }
 
 /**
@@ -23,13 +24,14 @@ interface EventSplitProps {
  * splits: two 50% columns at least one screen tall from `md`; below it the
  * photo stacks on top at 26:21. The copy is static (no scroll reveals).
  */
-export function EventSplit({ title, tags, body, bestFor, slides, flip, actions }: EventSplitProps) {
+export function EventSplit({ title, tags, body, bestFor, slides, flip, actions, className }: EventSplitProps) {
   return (
-    <section className="grid text-cream md:min-h-svh md:grid-cols-2">
+    <section className={cn("relative grid overflow-hidden text-cream md:min-h-svh md:grid-cols-2", className)}>
+      <div className="ground" aria-hidden />
       <div className={cn("relative aspect-[26/21] overflow-hidden md:aspect-auto", flip && "md:order-2")}>
         <SplitSlider slides={slides} />
       </div>
-      <div className="flex items-center px-5 py-[68px] md:justify-center md:px-6 md:py-16 lg:px-[30px] lg:py-[90px]">
+      <div className="relative flex items-center px-5 py-[68px] md:justify-center md:px-6 md:py-16 lg:px-[30px] lg:py-[90px]">
         {/* One type scale on every breakpoint; only the column width changes. */}
         <div className="w-full text-[15px] leading-[1.5] text-cream/60 md:max-w-[360px] lg:max-w-[500px]">
           <h2 className="font-display text-[clamp(30px,calc(24px+0.8vw),38px)] leading-[1.2] font-normal tracking-[0.01em] text-balance text-cream">

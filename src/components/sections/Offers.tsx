@@ -87,15 +87,23 @@ export function Offers({ heading, offers }: { heading?: string; offers: Feature[
           <Reveal
             variant="soft"
             delay={180}
-            className="relative mt-6 flex flex-nowrap items-center justify-start gap-3 md:mt-7"
+            className="relative mt-6 flex flex-nowrap items-center justify-start gap-1.5 md:mt-7 sm:gap-3"
           >
             {offer.cta2 && (
-              <Pill href={offer.cta2.href} tone="white">
+              <Pill
+                href={offer.cta2.href}
+                tone="white"
+                className="h-8 whitespace-nowrap px-3 text-[10px] sm:h-11 sm:px-6 sm:text-[13px]"
+              >
                 {offer.cta2.label}
               </Pill>
             )}
             {offer.cta && (
-              <Pill href={offer.cta.href} tone="outline" className="hover:border-forest hover:bg-forest">
+              <Pill
+                href={offer.cta.href}
+                tone="outline"
+                className="h-8 whitespace-nowrap px-3 text-[10px] hover:border-forest hover:bg-forest sm:h-11 sm:px-6 sm:text-[13px]"
+              >
                 {offer.cta.label}
               </Pill>
             )}

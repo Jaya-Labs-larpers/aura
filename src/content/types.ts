@@ -122,7 +122,9 @@ export interface MenuData {
   categories: MenuCategory[];
   /** Shown once after the last category: the symbol/allergen key and the pricing & dietary note. */
   legend?: {
-    tags: { mark: string; label: string }[];
+    /** Chef's pick / Khmer speciality — its own line, apart from the allergen marks. */
+    symbols: { mark: string; label: string }[];
+    allergens: { mark: string; label: string }[];
     note: string;
   };
 }

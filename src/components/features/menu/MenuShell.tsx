@@ -6,7 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { MenuData } from "@/content/types";
 import { Eyebrow } from "@/components/ui/Buttons";
-import { Photo } from "@/components/ui/Photo";
+import { MenuCover } from "@/components/features/menu/MenuCover";
 import { cn } from "@/lib/cn";
 
 /**
@@ -30,28 +30,28 @@ export function MenuShell({ data, children }: { data: MenuData; children: ReactN
     lenis?.scrollTo(0, { immediate: true });
   }, [pathname, lenis]);
 
-  const active = data.categories.find((category) => pathname.endsWith(`/menu/${category.key}`))?.key;
-  const activeMenu = data.categories.find((category) => category.key === active)?.menu;
+  const pathCategory = data.categories.find((category) => pathname.endsWith(`/menu/${category.key}`));
   const [menuKey, setMenuKey] = useState(
-    activeMenu ?? data.menus.find((menu) => menu.default)?.key ?? data.menus[0]?.key,
+    pathCategory?.menu ?? data.menus.find((menu) => menu.default)?.key ?? data.menus[0]?.key,
   );
+  // Keeps the selected tab in sync with real navigation (e.g. browser back/forward landing on
+  // a category from a different menu) without reverting a same-route tab click — see `active` below.
+  useEffect(() => {
+    if (pathCategory && pathCategory.menu !== menuKey) setMenuKey(pathCategory.menu);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [pathname]);
   const categories = data.categories.filter((category) => category.menu === menuKey);
+  // Only "active" when the URL's category also belongs to the selected tab — otherwise a tab
+  // click while viewing another menu's category would leave that stale category's pane showing.
+  const active = pathCategory?.menu === menuKey ? pathCategory.key : undefined;
 
   // On a category page, the right pane is that category's items (`children`). On the hub
-  // (no category picked yet), it's the selected top menu's own photo, swapped by `setMenuKey`
-  // below — not `children`, which only changes when the category route changes.
+  // (no category picked yet), it's a printed cover naming the selected top menu, swapped by
+  // `setMenuKey` below — not `children`, which only changes when the category route changes.
   const hubMenu = data.menus.find((menu) => menu.key === menuKey);
   const pane = useMemo(
     () =>
-      active ? (
-        children
-      ) : (
-        <Photo
-          slot={{ label: `${hubMenu?.label ?? "Menu"} overview`, photo: hubMenu?.photo }}
-          sizes="(min-width: 768px) 50vw, 100vw"
-          className="h-[70vh] w-full md:h-dvh"
-        />
-      ),
+      active ? children : <MenuCover label={hubMenu?.label ?? "Menu"} className="h-[70vh] w-full md:h-full" />,
     [active, children, hubMenu],
   );
   // Identifies the right pane's current content: the route for a category page, or the
@@ -85,57 +85,58 @@ export function MenuShell({ data, children }: { data: MenuData; children: ReactN
 
   return (
     // Unset background: shows the body's patterned green ground, same as the home page.
-    // Desktop: Amazónico's split — two 50% halves from viewport y=0 (behind the fixed header). The
-    // left half centres the category list both ways; the right half runs to the screen's right edge.
-    <div className="pt-24 pb-24 text-cream md:pt-0 md:pb-0">
-      <div className="grid gap-10 md:grid-cols-[1fr_2fr] md:gap-0">
+    // Title + tabs are a normal-flow block under the site's fixed header; the sidebar/pane row
+    // below fills the rest of the viewport exactly (flex-1 in a h-dvh column) so it meets the
+    // screen's bottom and right edges with no gap, and nothing but the item list (inside the
+    // pane) scrolls. Mobile keeps normal page scroll and ends right at the pane, no trailing gap.
+    <div className="flex flex-col pt-20 text-cream md:h-dvh md:overflow-hidden md:pt-24">
+      <div className="px-5 text-center md:px-8 lg:px-16">
+        <Eyebrow>Menu</Eyebrow>
+        <div className="mx-auto mt-4 flex max-w-2xl flex-nowrap justify-center gap-x-4 gap-y-2 border-b border-cream/15 pb-4 md:gap-x-10">
+          {data.menus.map((menu) => (
+            <button
+              key={menu.key}
+              type="button"
+              onClick={() => setMenuKey(menu.key)}
+              aria-current={menuKey === menu.key || undefined}
+              className={cn(
+                "whitespace-nowrap font-mono text-xs tracking-[0.15em] uppercase transition-colors duration-300 ease-out-expo md:text-base md:tracking-[0.2em]",
+                menuKey === menu.key ? "text-cream" : "text-cream/40 hover:text-cream/70",
+              )}
+            >
+              {menu.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-6 grid grid-cols-1 gap-10 md:flex-1 md:grid-cols-[1fr_2fr] md:gap-0 md:overflow-hidden md:pl-8 lg:pl-16">
         <nav aria-label="Menu categories" className="px-5 md:px-0">
-          <div className="md:sticky md:top-0 md:flex md:h-dvh md:flex-col md:items-start md:justify-start md:px-8 md:py-28 lg:px-16">
-            <div className="md:self-center md:text-center">
-              <Eyebrow>Menu</Eyebrow>
-              <div
-                className={cn(
-                  "mt-4 flex flex-wrap gap-x-4 gap-y-2 border-b border-cream/15 pb-4 md:justify-center",
-                  active ? "lg:gap-x-6" : "gap-x-6",
-                )}
-              >
-                {data.menus.map((menu) => (
-                  <button
-                    key={menu.key}
-                    type="button"
-                    onClick={() => setMenuKey(menu.key)}
-                    aria-current={menuKey === menu.key || undefined}
-                    className={cn(
-                      "font-mono text-xs tracking-[0.2em] uppercase transition-colors duration-300 ease-out-expo",
-                      menuKey === menu.key ? "text-cream" : "text-cream/40 hover:text-cream/70",
-                    )}
-                  >
-                    {menu.label}
-                  </button>
-                ))}
-              </div>
-            </div>
-            <ul className="mt-6 space-y-1 md:ml-6 lg:ml-10">
-              {categories.map((category) => (
-                <li key={category.key}>
-                  <Link
-                    href={`/menu/${category.key}`}
-                    aria-current={active === category.key || undefined}
-                    className={cn(
-                      "block font-display text-2xl leading-tight transition-colors duration-300 ease-out-expo md:text-3xl",
-                      active === category.key ? "text-cream" : "text-cream/40 hover:text-cream/80",
-                    )}
-                  >
-                    {category.title}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* Desktop trims this to Zuma's plain, compact list — smaller type, left-aligned,
+              a left rule marking the active category — instead of the large display type
+              that's kept for mobile below. Fills the row's full height, same as the pane. */}
+          <ul className="space-y-2 md:h-full md:space-y-4 md:overflow-hidden">
+            {categories.map((category) => (
+              <li key={category.key}>
+                <Link
+                  href={`/menu/${category.key}`}
+                  aria-current={active === category.key || undefined}
+                  className={cn(
+                    "block font-display text-3xl leading-tight transition-colors duration-300 ease-out-expo md:border-l-[3px] md:py-1 md:pl-4 md:text-2xl",
+                    active === category.key
+                      ? "text-cream md:border-cream"
+                      : "text-cream/40 hover:text-cream/80 md:border-transparent md:hover:border-cream/40",
+                  )}
+                >
+                  {category.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </nav>
 
-        <div className="relative min-h-[70vh] md:min-h-dvh">
-          <div className={cn("transition-opacity duration-300 ease-out-expo", contentVisible ? "opacity-100" : "opacity-0")}>
+        <div className="relative min-h-[70vh] md:h-full md:min-h-0 md:overflow-hidden">
+          <div className={cn("h-full transition-opacity duration-300 ease-out-expo", contentVisible ? "opacity-100" : "opacity-0")}>
             {content}
           </div>
         </div>

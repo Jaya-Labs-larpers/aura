@@ -23,7 +23,10 @@ export default function EventsPage() {
         <EventHero title={intro.title} slot={intro.slides[0]} className="h-[42svh] min-h-[200px] sm:h-[48svh] md:h-[60svh] md:min-h-[320px]" />
         <IntroCopy />
       </div>
-      <EventSplit {...spaces.buyout} className="z-10" />
+      {/* md:min-h matches the main page's reservation+footer trick: one svh minus the
+          solid header's height (py-3 + h-10 button = 4rem), so this card's close over
+          the sticky hero stops flush under the header instead of overshooting it. */}
+      <EventSplit {...spaces.buyout} className="z-10 md:min-h-[calc(100svh-4rem)]" />
       {spaces.items.map((space, i) => (
         <EventSplit key={space.value} {...space} flip={i % 2 === 0} />
       ))}

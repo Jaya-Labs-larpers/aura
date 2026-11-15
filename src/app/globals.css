@@ -133,6 +133,16 @@
     opacity: 0;
     cursor: pointer;
   }
+  /* Autofilled inputs keep the surrounding text color instead of Chrome's
+     forced black-on-yellow highlight, on both dark cards and light sections. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: currentColor;
+    -webkit-box-shadow: 0 0 0px 1000px transparent inset;
+    box-shadow: 0 0 0px 1000px transparent inset;
+    transition: background-color 9999s ease-in-out 0s;
+  }
 }
 
 /* ------------------------------------------------------------------
@@ -175,6 +185,16 @@
 [data-reveal="clip"]:not([data-shown]) > * {
   clip-path: inset(100% 0 0 0);
   transform: scale(1.06);
+}
+
+/* Home page's reserve+footer close: the slide-up entrance is for mobile's
+   normal (non-sticky) scroll only — desktop still gets there via the sticky
+   Location cover, so this stays always-shown there. */
+@media (min-width: 768px) {
+  .home-reveal[data-reveal]:not([data-shown]) {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* Word-by-word headline rise (<RevealText>). */

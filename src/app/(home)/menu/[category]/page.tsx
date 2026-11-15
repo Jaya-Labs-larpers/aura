@@ -53,10 +53,10 @@ export default async function CategoryMenuPage({ params }: PageProps<"/menu/[cat
         data-lenis-prevent
         className="menu-scroll relative isolate flex flex-col bg-glaze text-ink md:order-1 md:h-full md:overflow-y-auto"
       >
-        {/* flex-1 + justify-center: when the item list is shorter than the pane, it sits
-            centered in the space above the footer instead of pinned to the top. Once it's
-            tall enough to need the pane's own scroll, this has no effect either way. */}
-        <div className="flex flex-1 flex-col md:justify-center">
+        {/* flex-1: pads the pane out to full height so the footer legend lands at the
+            bottom (via mt-auto) instead of right under a short item list. The header and
+            items themselves stay pinned to the top regardless of how many items there are. */}
+        <div className="flex flex-1 flex-col">
           <div className="relative px-6 pt-10 pb-8 md:px-12 lg:px-16">
             <LeafTone clear="linear-gradient(to bottom, transparent 0%, #000 18%, transparent 42%)" />
             <PlateLeaf
@@ -76,19 +76,22 @@ export default async function CategoryMenuPage({ params }: PageProps<"/menu/[cat
                         <span aria-hidden="true" className="h-px flex-1 bg-ink/15" />
                       </li>
                     )}
-                    <li className="border-b border-ink/10 py-6 first:pt-0">
-                      <div className="flex items-baseline justify-between gap-4">
-                        <h3 className="font-display text-xl md:text-2xl">
-                          {item.name}
+                    <li className="py-6 first:pt-0">
+                      <div className="flex items-baseline gap-3">
+                        <h3 className="font-display text-xl md:text-2xl">{item.name}</h3>
+                        <span aria-hidden="true" className="h-px flex-1 translate-y-[-0.3em] border-b border-dotted border-ink/25" />
+                        <span className="shrink-0 font-display text-base tabular-nums">{item.price}</span>
+                      </div>
+                      {(item.tags?.length || item.description) && (
+                        <div className="mt-2 max-w-lg">
                           {item.tags?.map((tag) => (
-                            <span key={tag} title={TAG_LABEL[tag]} className="ml-2 align-middle text-sm opacity-60">
+                            <span key={tag} title={TAG_LABEL[tag]} className="mr-2 align-middle text-sm opacity-60">
                               {TAG_MARK[tag]}
                             </span>
                           ))}
-                        </h3>
-                        <span className="shrink-0 text-sm tabular-nums">{item.price}</span>
-                      </div>
-                      {item.description && <p className="mt-2 max-w-xl text-sm leading-relaxed opacity-65">{item.description}</p>}
+                          {item.description && <p className="inline text-sm leading-relaxed opacity-70">{item.description}</p>}
+                        </div>
+                      )}
                     </li>
                   </Fragment>
                 ))}
@@ -105,7 +108,7 @@ export default async function CategoryMenuPage({ params }: PageProps<"/menu/[cat
               {/* Each mark sits in a fixed-width, left-aligned column so the two rows' marks
                   line up vertically at the same starting point regardless of how many
                   characters the mark itself has ("♡" vs "(V)"). */}
-              <p className="flex flex-nowrap gap-x-5 gap-y-1.5 overflow-hidden whitespace-nowrap opacity-70">
+              <p className="flex flex-wrap gap-x-5 gap-y-1.5 opacity-70">
                 {DATA.legend.symbols.map((tag) => (
                   <span key={tag.mark} className="inline-flex shrink-0 items-baseline gap-1.5">
                     <span className="w-4 shrink-0 text-left opacity-100">{tag.mark}</span>
@@ -113,7 +116,7 @@ export default async function CategoryMenuPage({ params }: PageProps<"/menu/[cat
                   </span>
                 ))}
               </p>
-              <p className="flex flex-nowrap gap-x-5 gap-y-1.5 overflow-hidden whitespace-nowrap opacity-70">
+              <p className="flex flex-wrap gap-x-5 gap-y-1.5 opacity-70">
                 {DATA.legend.allergens.map((tag) => (
                   <span key={tag.mark} className="inline-flex shrink-0 items-baseline gap-1.5">
                     <span className="w-4 shrink-0 text-left opacity-100">{tag.mark}</span>

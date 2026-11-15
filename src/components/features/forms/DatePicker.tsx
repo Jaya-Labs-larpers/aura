@@ -58,6 +58,8 @@ interface DatePickerProps {
   className?: string;
   /** "light" for the glaze ground (default); "dark" for a green card or page. */
   variant?: "light" | "dark";
+  /** Whether the hidden input blocks submission while empty. Defaults to true. */
+  required?: boolean;
   onChange: (iso: string) => void;
 }
 
@@ -67,7 +69,7 @@ interface DatePickerProps {
  * Chrome/Safari/Firefox). See docs/events-form-tweaks-handover.md §3.
  */
 export const DatePicker = forwardRef<DatePickerHandle, DatePickerProps>(function DatePicker(
-  { name, value, today, placeholder = "Select date", className, variant = "light", onChange },
+  { name, value, today, placeholder = "Select date", className, variant = "light", required = true, onChange },
   ref,
 ) {
   const dark = variant === "dark";
@@ -207,7 +209,7 @@ export const DatePicker = forwardRef<DatePickerHandle, DatePickerProps>(function
         <span className="truncate">{value ? formatDisplay(value) : placeholder}</span>
         <CalendarIcon className="pointer-events-none h-3 w-3 shrink-0 opacity-60" />
       </button>
-      <input type="hidden" name={name} value={value} required />
+      <input type="hidden" name={name} value={value} required={required} />
       {open && position && (
         <div style={{ position: "fixed", top: position.top, left: position.left, width: position.width }} className="z-20">
           <div className={cn(openUpward && "-translate-y-full")}>

@@ -1,4 +1,5 @@
 import type { Slot } from "@/content/types";
+import { ChevronIcon } from "@/components/ui/Icons";
 import { Photo } from "@/components/ui/Photo";
 import { RevealText } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
@@ -37,6 +38,7 @@ export function EventHero({ title, slot, className }: EventHeroProps) {
           className="max-w-2xl text-balance font-display text-[clamp(32px,calc(20px+6vw),56px)] leading-[1.05] font-normal tracking-[0.01em] text-shadow-md text-shadow-jungle/30"
         />
       </div>
+      <ChevronIcon className="absolute bottom-3 left-1/2 h-4 w-4 -translate-x-1/2 text-cream/50 motion-safe:animate-bounce md:bottom-5" />
     </section>
   );
 }

@@ -32,13 +32,15 @@ interface PhotoProps {
   fit?: "cover" | "contain";
   /** Passed to the placeholder shown while the photo is unpublished. */
   bare?: boolean;
+  /** Load eagerly instead of lazily, for photos that sit at the top of the page or must render as static. */
+  eager?: boolean;
 }
 
 /**
  * The slot's photo as a responsive WebP, or its placeholder when the photo has
  * not been published yet (see `scripts/photos.mjs`).
  */
-export function Photo({ slot, sizes, className, fit = "cover", bare }: PhotoProps) {
+export function Photo({ slot, sizes, className, fit = "cover", bare, eager }: PhotoProps) {
   const photo = slot.photo ? published[slot.photo] : undefined;
   if (!photo) return <Placeholder slot={slot} bare={bare} className={className} />;
 
@@ -53,7 +55,7 @@ export function Photo({ slot, sizes, className, fit = "cover", bare }: PhotoProp
       width={photo.width}
       height={photo.height}
       alt={slot.label}
-      loading="lazy"
+      loading={eager ? "eager" : "lazy"}
       decoding="async"
       draggable={false}
       style={slot.position ? { objectPosition: slot.position } : undefined}

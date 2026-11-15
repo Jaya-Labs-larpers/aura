@@ -3,7 +3,6 @@ export const NAV_LINKS = [
   { href: "/about", label: "About" },
   { href: "/menu", label: "Menu" },
   { href: "/events", label: "Events" },
-  { href: "/gallery", label: "Gallery" },
   { href: "/reservation", label: "Reservations" },
   { href: "/contact", label: "Contact" },
   { href: "/team", label: "Team" },

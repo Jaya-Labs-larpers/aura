@@ -4,6 +4,16 @@ import { cn } from "@/lib/cn";
 export const INPUT =
   "w-full rounded-none border-0 border-b border-current/25 bg-transparent px-0 py-3 text-[15px] placeholder:text-current/40 transition-colors focus:border-current focus:outline-none focus:ring-0 [color-scheme:dark]";
 
+/**
+ * Every control in an enquiry form at one fixed height. A native <select>
+ * lays out ~2px shorter than a text input with the same padding, which is
+ * enough to throw row underlines out of line; a fixed height removes the
+ * difference. (`INPUT` itself stays height-less because textareas share it.)
+ */
+export const CONTROL = cn(
+  "h-12 w-full rounded-none border-0 border-b border-current/25 bg-transparent px-0 py-3 text-[15px] placeholder:text-current/40 focus:border-current/25 focus:outline-none focus:ring-0",
+);
+
 export function Field({ label, className, children }: { label: string; className?: string; children: ReactNode }) {
   return (
     <label className={cn("flex flex-col", className)}>

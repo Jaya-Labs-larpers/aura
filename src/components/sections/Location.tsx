@@ -36,7 +36,7 @@ export function Location({ eyebrow, title, slot, cta, gettingUp }: LocationProps
   const google = SITE.rating;
 
   return (
-    <section ref={section} className="sticky top-0 z-0 h-dvh overflow-hidden bg-jungle text-cream">
+    <section ref={section} className="relative z-0 h-dvh overflow-hidden bg-jungle text-cream md:sticky md:top-0">
       <div ref={media} className="absolute inset-0 scale-[1.1] will-change-transform">
         {hasPhoto(slot) ? (
           <Photo slot={slot} sizes="100vw" bare className="h-full w-full" />

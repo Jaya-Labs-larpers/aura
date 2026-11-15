@@ -36,7 +36,7 @@ const ICONS: Record<EventGridIcon, BadgeIcon> = {
 interface EventGridProps {
   eyebrow: string;
   title: string;
-  text?: string;
+  text?: string | readonly string[];
   items: readonly EventGridItem[];
 }
 
@@ -56,7 +56,18 @@ export function EventGrid({ eyebrow, title, text, items }: EventGridProps) {
           <h2 className="mt-4 font-display text-[clamp(28px,calc(19px+1.2vw),40px)] leading-[1.2] font-normal tracking-[0.01em] text-balance">
             {title}
           </h2>
-          {text && <p className="mt-3 text-pretty text-[15px] leading-[1.47] text-cream/60">{text}</p>}
+          {text && (
+            <p className="mt-3 text-pretty text-[15px] leading-[1.47] text-cream/60">
+              {Array.isArray(text)
+                ? text.map((line, i) => (
+                    <span key={i}>
+                      {i > 0 && <br />}
+                      {line}
+                    </span>
+                  ))
+                : text}
+            </p>
+          )}
           <span aria-hidden className="mx-auto mt-7 block h-px w-14 bg-rim" />
         </Reveal>
         <div
@@ -73,10 +84,12 @@ export function EventGrid({ eyebrow, title, text, items }: EventGridProps) {
                 key={item.title}
                 variant="soft"
                 delay={i * 60}
-                className="flex items-center gap-3 border-t border-cream/15 pt-5"
+                className="flex flex-col-reverse items-start gap-2 border-t border-cream/15 pt-5 md:flex-row md:items-center md:gap-3"
               >
                 <IconBadge icon={Icon} />
-                <p className="truncate font-display text-base leading-tight text-cream md:text-xl">{item.title}</p>
+                <p className="line-clamp-2 font-display text-base leading-tight text-cream md:truncate md:text-xl">
+                  {item.title}
+                </p>
               </Reveal>
             ) : (
               <Reveal key={item.title} variant="soft" delay={i * 60} className="border-t border-cream/15 pt-5">

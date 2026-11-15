@@ -12,7 +12,7 @@ interface IntroBlockProps {
 /** Centred statement on plain green: eyebrow, serif headline, paragraph, buttons. */
 export function IntroBlock({ eyebrow, title, text, ctas }: IntroBlockProps) {
   return (
-    <section className="bg-jungle px-5 py-28 text-center text-cream md:py-44">
+    <section className="relative z-10 bg-jungle px-5 py-16 text-center text-cream md:py-24">
       <div className="mx-auto flex max-w-3xl flex-col items-center">
         {eyebrow && (
           <Reveal variant="fade">

@@ -34,16 +34,18 @@ interface RevealProps {
   delay?: number;
   className?: string;
   children?: ReactNode;
+  /** Skip the scroll-triggered animation and render shown immediately, as static content. */
+  immediate?: boolean;
 }
 
 /** Animates its content in the first time it scrolls into view. */
-export function Reveal({ as: Tag = "div", variant = "up", delay = 0, className, children }: RevealProps) {
+export function Reveal({ as: Tag = "div", variant = "up", delay = 0, className, children, immediate }: RevealProps) {
   const { ref, shown } = useInView<HTMLElement>();
   return (
     <Tag
       ref={ref}
       data-reveal={variant}
-      data-shown={shown || undefined}
+      data-shown={immediate || shown || undefined}
       className={className}
       style={{ "--delay": `${delay}ms` } as CSSProperties}
     >
@@ -57,17 +59,19 @@ interface RevealTextProps {
   text: string;
   delay?: number;
   className?: string;
+  /** Skip the scroll-triggered animation and render shown immediately, as static content. */
+  immediate?: boolean;
 }
 
 /** Headline that rises word by word, as on the Amazónico hero and section titles. */
-export function RevealText({ as: Tag = "h2", text, delay = 0, className }: RevealTextProps) {
+export function RevealText({ as: Tag = "h2", text, delay = 0, className, immediate }: RevealTextProps) {
   const { ref, shown } = useInView<HTMLElement>(0.3);
   const words = text.split(" ");
   return (
     <Tag
       ref={ref}
       aria-label={text}
-      data-shown={shown || undefined}
+      data-shown={immediate || shown || undefined}
       className={className}
       style={{ "--delay": `${delay}ms` } as CSSProperties}
     >

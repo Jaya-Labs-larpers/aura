@@ -14,6 +14,9 @@ const hideOnError = (event: SyntheticEvent<HTMLImageElement>) => {
   event.currentTarget.style.visibility = "hidden";
 };
 
+// Shown first, in this order, before the alphabetical list — AURA's main guest markets.
+const PRIORITY_ISO2 = ["KH", "VN", "SG", "TW", "TH", "LA", "AU", "US", "CN", "CA", "FR", "NZ"];
+
 interface CountryPickerProps {
   name: string;
   countries: Country[];
@@ -42,11 +45,20 @@ export function CountryPicker({ name, countries, value, onChange }: CountryPicke
 
   const selected = countries.find((country) => country.iso2 === value) ?? countries[0];
 
+  const defaultOrder = useMemo(() => {
+    const byIso2 = new Map(countries.map((country) => [country.iso2, country]));
+    const priority = PRIORITY_ISO2.map((iso2) => byIso2.get(iso2)).filter((country): country is Country => Boolean(country));
+    const prioritySet = new Set(priority.map((country) => country.iso2));
+    return [...priority, ...countries.filter((country) => !prioritySet.has(country.iso2))];
+  }, [countries]);
+
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return countries;
+    if (!q) return defaultOrder;
     return countries.filter((country) => country.name.toLowerCase().includes(q) || country.dial.includes(q));
-  }, [countries, query]);
+  }, [countries, query, defaultOrder]);
+
+  const priorityCount = query.trim() ? 0 : PRIORITY_ISO2.length;
 
   const openPopover = () => {
     const rect = buttonRef.current?.getBoundingClientRect();
@@ -58,7 +70,7 @@ export function CountryPicker({ name, countries, value, onChange }: CountryPicke
       setPosition({ left, width, top: upward ? rect.top - 8 : rect.bottom + 8 });
     }
     setQuery("");
-    setHighlighted(Math.max(0, countries.findIndex((country) => country.iso2 === value)));
+    setHighlighted(Math.max(0, defaultOrder.findIndex((country) => country.iso2 === value)));
     setVisible(reducedMotion);
     setOpen(true);
   };
@@ -130,7 +142,7 @@ export function CountryPicker({ name, countries, value, onChange }: CountryPicke
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`Country code, ${selected.name} ${selected.dial}`}
-        className="flex items-center gap-1.5 py-3 pr-2 text-[15px]"
+        className="flex h-full items-center gap-1.5 py-3 pr-2 text-[15px]"
       >
         <img src={flagUrl(selected.iso2)} alt="" className="h-[14px] w-5 shrink-0 rounded-[2px] object-cover" onError={hideOnError} />
         <span className="whitespace-nowrap">{selected.dial}</span>
@@ -177,26 +189,28 @@ export function CountryPicker({ name, countries, value, onChange }: CountryPicke
               >
                 {filtered.length === 0 && <p className="px-3 py-4 text-center text-[13px] opacity-60">No countries found</p>}
                 {filtered.map((country, index) => (
-                  <button
-                    key={country.iso2}
-                    type="button"
-                    ref={(el) => {
-                      if (el) optionRefs.current.set(country.iso2, el);
-                      else optionRefs.current.delete(country.iso2);
-                    }}
-                    role="option"
-                    aria-selected={country.iso2 === selected.iso2}
-                    onMouseEnter={() => setHighlighted(index)}
-                    onClick={() => pick(country.iso2)}
-                    className={cn(
-                      "flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[14px] transition-colors",
-                      index === highlighted ? "bg-ink/10" : "hover:bg-ink/5",
-                    )}
-                  >
-                    <img src={flagUrl(country.iso2)} alt="" className="h-[14px] w-5 shrink-0 rounded-[2px] object-cover" onError={hideOnError} />
-                    <span className="flex-1 truncate">{country.name}</span>
-                    <span className="shrink-0 text-[13px] opacity-60">{country.dial}</span>
-                  </button>
+                  <div key={country.iso2}>
+                    {index === priorityCount && priorityCount > 0 && <div className="my-1.5 border-t border-ink/10" />}
+                    <button
+                      type="button"
+                      ref={(el) => {
+                        if (el) optionRefs.current.set(country.iso2, el);
+                        else optionRefs.current.delete(country.iso2);
+                      }}
+                      role="option"
+                      aria-selected={country.iso2 === selected.iso2}
+                      onMouseEnter={() => setHighlighted(index)}
+                      onClick={() => pick(country.iso2)}
+                      className={cn(
+                        "flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-left text-[14px] transition-colors",
+                        index === highlighted ? "bg-ink/10" : "hover:bg-ink/5",
+                      )}
+                    >
+                      <img src={flagUrl(country.iso2)} alt="" className="h-[14px] w-5 shrink-0 rounded-[2px] object-cover" onError={hideOnError} />
+                      <span className="flex-1 truncate">{country.name}</span>
+                      <span className="shrink-0 text-[13px] opacity-60">{country.dial}</span>
+                    </button>
+                  </div>
                 ))}
               </div>
             </div>

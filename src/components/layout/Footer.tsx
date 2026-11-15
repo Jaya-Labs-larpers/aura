@@ -23,8 +23,14 @@ export function Footer() {
         <div className="grid justify-items-center gap-14 text-center md:grid-cols-[1.3fr_1fr_0.9fr] md:justify-items-start md:gap-x-20 md:gap-y-3 md:text-left">
           <Reveal>
             <FooterHeading>About</FooterHeading>
-            <p className="max-w-[34ch] text-[15px] font-medium text-ink">{SITE.tagline}</p>
-            <p className="mt-3 max-w-[38ch] text-[15px] leading-relaxed text-ink/70">{SITE.footerLine}</p>
+            {SITE.footerParagraphs.map((paragraph, i) => (
+              <p
+                key={paragraph}
+                className={`max-w-[38ch] text-[13px] leading-[1.6] text-rim/80 ${i === 0 ? "" : "mt-5"}`}
+              >
+                {paragraph}
+              </p>
+            ))}
           </Reveal>
 
           <Reveal delay={80} className="text-[15px]">

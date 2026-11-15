@@ -33,6 +33,29 @@ export function TripadvisorIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
+export function GoogleIcon({ className = "h-4 w-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} aria-hidden="true">
+      <path
+        fill="#4285F4"
+        d="M23.52 12.27c0-.79-.07-1.54-.2-2.27H12v4.3h6.48c-.28 1.5-1.13 2.77-2.42 3.62v3.01h3.86c2.26-2.08 3.6-5.15 3.6-8.66Z"
+      />
+      <path
+        fill="#34A853"
+        d="M12 24c3.24 0 5.95-1.07 7.93-2.9l-3.86-3.01c-1.07.72-2.45 1.15-4.07 1.15-3.13 0-5.78-2.12-6.73-4.96H1.27v3.11C3.24 21.3 7.26 24 12 24Z"
+      />
+      <path
+        fill="#FBBC05"
+        d="M5.27 14.28A7.17 7.17 0 0 1 4.9 12c0-.79.14-1.56.37-2.28V6.6H1.27A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.27 5.4l4-3.12Z"
+      />
+      <path
+        fill="#EA4335"
+        d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.26 0 3.24 2.7 1.27 6.6l4 3.12C6.22 6.87 8.87 4.75 12 4.75Z"
+      />
+    </svg>
+  );
+}
+
 export function ArrowIcon({ className = "h-4 w-4" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
@@ -124,6 +147,16 @@ export function ScreenIcon({ className = "h-4 w-4" }: IconProps) {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
       <rect x="3" y="4.5" width="18" height="12" rx="1.8" />
       <path d="M9 20.5h6M12 16.5v4" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function StageIcon({ className = "h-4 w-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
+      <path d="M3.5 18.5h17" strokeLinecap="round" />
+      <path d="M5.5 18.5V13a6.5 6.5 0 0 1 13 0v5.5" strokeLinejoin="round" />
+      <path d="M9.5 10.3V7M14.5 10.3V7" strokeLinecap="round" />
     </svg>
   );
 }
@@ -239,6 +272,15 @@ export function LockIcon({ className = "h-4 w-4" }: IconProps) {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
       <rect x="5" y="11" width="14" height="9" rx="2.2" />
       <path d="M8 11V7.5a4 4 0 0 1 8 0V11" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function PinIcon({ className = "h-4 w-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className={className} aria-hidden="true">
+      <path d="M12 21.5s-7-6.3-7-11.8a7 7 0 0 1 14 0c0 5.5-7 11.8-7 11.8Z" strokeLinejoin="round" />
+      <circle cx="12" cy="9.6" r="2.4" />
     </svg>
   );
 }

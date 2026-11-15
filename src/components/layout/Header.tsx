@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useLayoutEffect, useEffect, useRef, useState, type CSSProperties } from "react";
 import { useReservation } from "@/components/features/reservation/ReservationProvider";
 import { NAV, RESERVE, SITE, SOCIALS } from "@/content/site";
 import { CloseIcon, SocialIcon } from "@/components/ui/Icons";
@@ -29,7 +29,7 @@ export function Header() {
 
   const isHome = pathname === "/";
 
-  useEffect(
+  useLayoutEffect(
     () =>
       subscribeScroll(() => {
         if (!isHome) {

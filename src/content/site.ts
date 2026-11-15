@@ -4,13 +4,14 @@ import type { Link } from "./types";
 export const SITE = {
   name: "AURA",
   location: "Phnom Penh",
-  tagline: "Rooftop garden dining above Bassac Lane",
   description:
     "Elevated rooftop dining above Bassac Lane, showcasing artisanal mixology and charcoal-grilled Kampong Chhnang grass-fed Wagyu with exceptional service.",
   logo: "/images/brand/aura-logo.png",
   favicon: "/images/brand/aura-logo-favicon.jpg",
-  footerLine:
-    "AURA is rooftop garden dining above Bassac Lane in Phnom Penh. Expect charcoal-grilled Kampong Chhnang Wagyu, artisanal cocktails and exceptional service.",
+  footerParagraphs: [
+    "Inspired by Phnom Penh's rooftop nights and the warmth of Khmer hospitality, AURA blends Mekong Modern cuisine with craft cocktails and a garden setting above Bassac Lane.",
+    "AURA is a place for discovery, celebration, and connection — charcoal-grilled Wagyu, hand-shaken cocktails, and an open-air garden lounge in the heart of Phnom Penh.",
+  ],
   // TODO before push: re-check the live score/review count on AURA's Google profile.
   // Figure below is Glenn's audit number, not independently verified this round.
   // The strip only renders once these are filled in.
@@ -34,8 +35,6 @@ export const NAV: Link[] = [
   { href: "/about", label: "About" },
   { href: "/menu", label: "Menu" },
   { href: "/events", label: "Events" },
-  { href: "/gallery", label: "Gallery" },
-  { href: "/team", label: "Team" },
   { href: "/contact", label: "Contact" },
 ];
 

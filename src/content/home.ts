@@ -52,18 +52,18 @@ export const HOME = {
   offers: [
     {
       eyebrow: "Private Events",
-      title: "Host your next event on the rooftop.",
+      title: "Host your private event on Bassac Lane's best rooftop.",
       body: ["Buffet spreads, open-air seating and the charcoal grill, yours for the night."],
       slot: {
         label: "Guests posing for photos at a private rooftop event at AURA",
         photo: "events/private-event-rooftop-party.jpg",
       },
       cta: { label: "Enquire", href: "/events" },
-      cta2: { label: "About Private Events", href: "/events" },
+      cta2: { label: "Explore the Event Space", href: "/events" },
     },
     {
       eyebrow: "VIP Groups",
-      title: "Gather your group on the rooftop.",
+      title: "Give your group an unforgettable Mekong Modern experience.",
       body: ["Reserved seating, shareable plates and the charcoal grill, set up for your whole group."],
       slot: {
         label: "Guests celebrating at a private party at AURA",
@@ -71,23 +71,23 @@ export const HOME = {
         mobilePosition: "right",
       },
       cta: { label: "Reserve Your Group", href: "/events" },
-      cta2: { label: "About VIP Groups", href: "/events" },
+      cta2: { label: "View Group Perks", href: "/events" },
     },
     {
       eyebrow: "New Year's Eve",
-      title: "Ring in the new year on the rooftop.",
+      title: "Watch the fireworks from the heart of Bassac Lane.",
       body: ["Festive sharing plates and cocktails, among the plants high above Bassac Lane."],
       slot: { label: "Guests toasting at a festive celebration at AURA", photo: "events/14-meeting-and-event.jpg" },
       cta: { label: "Book Now", href: "/reservation" },
-      cta2: { label: "About NYE", href: "/events" },
+      cta2: { label: "See NYE Highlights", href: "/events" },
     },
     {
       eyebrow: "Birthday Nights",
-      title: "Celebrate your birthday on the rooftop.",
+      title: "Give your birthday its own aura.",
       body: ["Balloon arches, a candle-lit plate and a toast around the whole table."],
       slot: { label: "Staff presenting a birthday celebration at AURA", photo: "events/32-meeting-and-event.jpg" },
       cta: { label: "Plan Your Birthday", href: "/reservation" },
-      cta2: { label: "About Birthday Celebration", href: "/events" },
+      cta2: { label: "Peek at the Setup", href: "/events" },
     },
   ] satisfies Feature[],
 
@@ -127,10 +127,10 @@ export const HOME = {
   } satisfies MediaCard,
 
   lunch: {
-    title: "Lunch",
+    title: "Business Lunch",
     body: [
       "Not only a midday pause, but a table built for business.",
-      "Local set, Western set, or à la carte — quick enough for a meeting, complete enough to close on.",
+      "Choose a Set Menu, local or Western, or order freely from the à la carte, quick enough for a meeting, complete enough to close on.",
     ],
     // TODO: point at the lunch section once AURA sends the lunch menu (none in menu.json yet).
     cta: { label: "See Our Lunch Menu", href: "/menu" },
@@ -138,8 +138,8 @@ export const HOME = {
       {
         label: "AURA's open-air terrace set for a daytime lunch",
         photo: "site/lunch-lounge-table-setting.webp",
-        title: "Lunch",
-        body: ["Local set, Western set, or à la carte.", "Quick enough for a meeting, complete enough to close on."],
+        title: "Business Lunch",
+        body: ["Choose a Set Menu, local or Western, or order freely from the à la carte.", "Quick enough for a meeting, complete enough to close on."],
         cta: { label: "See Our Lunch Menu", href: "/menu" },
       },
     ],

@@ -11,11 +11,11 @@ const spaces = [
   {
     value: "pavilion",
     title: "AURA Pavilion",
-    tags: [`Up${NBSP}to${NBSP}25`, "Air‑conditioned", "KTV", "Screen"],
+    tags: [`Up${NBSP}to${NBSP}25`, "Air‑conditioned", "KTV", `TV${NBSP}Screen${NBSP}(75")`, `Custom${NBSP}Lighting`],
     body: [
       `Our principal indoor private room, tucked away from the bustle. Set it as one long table or in cabaret-style clusters, with a 75-inch screen for presentations and karaoke for later in the night.`,
     ],
-    bestFor: "Private dining, VIP groups, business dinners, intimate celebrations, karaoke nights",
+    bestFor: "Private dining, VIP groups, business dinners, intimate celebrations, karaoke nights, banquets",
     slides: [
       { label: "The AURA Pavilion dressed for a private celebration, with rose petals and a balloon arch", photo: "spaces/pavilion-private-celebration.jpg" },
       { label: "The AURA Pavilion", photo: "venue/19-venue-image.jpg" },
@@ -39,9 +39,9 @@ const spaces = [
   {
     value: "main-deck",
     title: "The Main Deck",
-    tags: [`60${NBSP}seated`, `150${NBSP}standing`, "Semi‑covered", "Fan‑cooled"],
+    tags: [`60${NBSP}seated`, `150${NBSP}standing`, "Semi‑covered", "Fan‑cooled", `Band${NBSP}stage`],
     body: [
-      "The heart of AURA: our central dining floor, wrapped around the bar and the live band stage. It is built for bigger nights, with speeches, awards and music on one floor.",
+      "The heart of AURA: our central dining floor, wrapped around the bar and the live band stage. It is built for bigger nights, with speeches, awards and music on one floor. Table setups are fully customizable to suit your event.",
     ],
     bestFor: "Company parties, product launches, networking events, concerts, buffet dining, happy hours & live music",
     slides: [
@@ -54,13 +54,25 @@ const spaces = [
     title: "Upper Rooftop",
     tags: [`Up${NBSP}to${NBSP}60`, "Covered", "Fan‑cooled"],
     body: [
-      "One floor up, two covered wings sit apart from the main floor. Take one for a quiet business dinner, or both for a team party. If the weather turns, they become the rain plan.",
+      "One floor up, two covered wings sit apart from the main floor. Take one for an intimate business function, or both for a team party. If the weather turns, they become the rain plan.",
     ],
     bestFor: "Private groups, intimate business dinners, team parties, banquets, flexible table set-ups",
     slides: [
       { label: "A covered wing of the Upper Rooftop under its timber roof, with rattan lanterns, frangipani trees and planters", photo: "spaces/upper-rooftop-wing-day.jpg" },
       { label: "A covered wing of the Upper Rooftop with marble tables under timber louvres", photo: "spaces/upper-rooftop-wing-louvres.jpg" },
       { label: "A wing of the Upper Rooftop set up with a balloon arch for a celebration", photo: "venue/20-venue-image.jpg" },
+    ],
+  },
+  {
+    value: "bar",
+    title: "Bar Area",
+    tags: [`20${NBSP}seated`, `40${NBSP}standing`],
+    body: [
+      "The Main Deck bar, wrapped in greenery and city views. A relaxed, sociable setting built for drinks in hand and easy conversation.",
+    ],
+    bestFor: "Happy hours, networking nights, cocktail receptions",
+    slides: [
+      { label: "The Main Deck bar lit up at night, with cocktail tables and the city skyline behind", photo: "spaces/main-deck-bar-night.jpg" },
     ],
   },
 ] satisfies EventSpace[];
@@ -70,7 +82,7 @@ const buyout = {
   title: "The whole venue",
   tags: [`165${NBSP}seated`, `200${NBSP}standing`],
   body: [
-    `Two levels, four spaces, from intimate dinners to 200${NBSP}standing${NBSP}guests.`,
+    `Two levels, five spaces, from intimate dinners to 200${NBSP}standing${NBSP}guests.`,
     "Every space on both levels, with the stage, the bar and the kitchen, reserved for your guests alone. Your logo at the door, and no other guests but yours.",
   ],
   slides: [
@@ -95,20 +107,23 @@ const occasions = {
 const included = {
   eyebrow: "Event services",
   title: "Well-equipped to host different event types",
-  text: "AURA is set up as a flexible venue with modern infrastructure. Want to go further? Just let us know, we'll gladly arrange it.",
+  text: [
+    "AURA is set up as a flexible venue with modern infrastructure.",
+    "Want to go further? Just let us know, we'll gladly arrange it.",
+  ],
   items: [
-    { icon: "wifi", title: "Wi-Fi", text: "Fast connection for all guests" },
-    { icon: "screen", title: "TV screen", text: "75-inch screen, for presentations & videos" },
-    { icon: "planner", title: "Event planner", text: "Yours from start to finish" },
-    { icon: "sound", title: "Sound system", text: `Speakers and a${NBSP}microphone` },
-    { icon: "karaoke", title: "Karaoke (KTV)", text: `In the AURA${NBSP}Pavilion` },
-    { icon: "camera", title: "Photography", text: "Shots of the night to keep" },
-    { icon: "layout", title: "Layout", text: `Your layout, plus a check-in${NBSP}desk` },
-    { icon: "styling", title: "Table styling", text: `Decorative dining${NBSP}setting` },
-    { icon: "menus", title: "Menus & name cards", text: "Personalised for each guest" },
-    { icon: "signage", title: "Logo signage", text: `Your logo at${NBSP}the${NBSP}entrance` },
-    { icon: "lighting", title: "Lighting", text: `The venue lit in${NBSP}your${NBSP}colours` },
-    { icon: "valet", title: "Valet parking", text: `A hassle‑free${NBSP}arrival` },
+    { icon: "wifi", title: "Free WiFi", text: "Fast connection for all guests" },
+    { icon: "valet", title: "Free Valet Parking", text: `A hassle‑free${NBSP}arrival` },
+    { icon: "screen", title: "Large TV Screen", text: "75-inch screen, for presentations & videos" },
+    { icon: "planner", title: "Dedicated Event Planner", text: "Yours from start to finish" },
+    { icon: "sound", title: "Hi-Fi sound system", text: `Speakers and a${NBSP}microphone` },
+    { icon: "karaoke", title: "In-House Karaoke (KTV)", text: `In the AURA${NBSP}Pavilion` },
+    { icon: "camera", title: "Complimentary Photography", text: "Shots of the night to keep" },
+    { icon: "layout", title: "Customizable layout", text: `Your layout, plus a check-in${NBSP}desk` },
+    { icon: "styling", title: "Elegant Table Styling", text: `Decorative dining${NBSP}setting` },
+    { icon: "menus", title: "Personalised Menus & Name Cards", text: "Personalised for each guest" },
+    { icon: "signage", title: "Custom Logo Signage", text: `Your logo at${NBSP}the${NBSP}entrance` },
+    { icon: "lighting", title: "Custom Venue Lighting", text: `The venue lit in${NBSP}your${NBSP}colours` },
   ] satisfies EventGridItem[],
 };
 
@@ -121,10 +136,10 @@ export const EVENTS = {
   intro: {
     title: "Private Events",
     // Zuma-style intro: a short section heading, then one short paragraph.
-    heading: "Group Dining & Events",
+    heading: "Corporate & Private Events",
     body: [
-      `We offer group dining both indoor and outdoor, including private and semi-private dining spaces for every${NBSP}occasion.`,
-      `Full restaurant buyouts are available, and we also provide bespoke catering for private homes and private${NBSP}events.`,
+      `From corporate luncheons and brunches to cocktail receptions and private dinners, AURA's indoor and outdoor spaces adapt to every${NBSP}occasion.`,
+      `Full restaurant buyouts are available, and we also provide bespoke catering for private homes and${NBSP}events.`,
     ],
     slides: [
       { label: "Guests celebrating New Year's countdown with champagne under AURA's neon sign", photo: "events/new-year-countdown-toast.png" },

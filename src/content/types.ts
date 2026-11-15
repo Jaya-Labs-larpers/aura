@@ -78,6 +78,40 @@ export interface EventSpace {
   slides: Slot[];
 }
 
+export type EnquiryField =
+  | { kind: "text"; name: string; label: string; placeholder?: string; required?: boolean }
+  | { kind: "select"; name: string; label: string; options: readonly string[]; required?: boolean }
+  | { kind: "date"; name: string; label: string; required?: boolean }
+  | { kind: "time"; name: string; label: string; required?: boolean }
+  | { kind: "number"; name: string; label: string; min: number; defaultValue: number };
+
+/** A topic in the Contact page's general enquiry form that shows its own fields. */
+export interface EnquiryFormTopic {
+  /** Also the `?topic=` key. */
+  value: string;
+  /** Chip text. */
+  label: string;
+  /** One line under the chips. */
+  blurb: string;
+  /** Each inner array is one row, 1 or 2 fields. */
+  rows: EnquiryField[][];
+  company: "required" | "optional" | "hidden";
+  companyLabel?: string;
+  messagePlaceholder: string;
+  /** Field names shown in the confirmation. */
+  summary: string[];
+}
+
+/** A topic that hands the visitor to a form that already exists (Events enquiry, reservation overlay). */
+export interface EnquiryLinkTopic {
+  value: string;
+  label: string;
+  blurb: string;
+  action: { kind: "link"; link: Link } | { kind: "reserve"; label: string };
+}
+
+export type EnquiryTopic = EnquiryFormTopic | EnquiryLinkTopic;
+
 export interface PageHero {
   eyebrow?: string;
   title: string;
@@ -127,14 +161,4 @@ export interface MenuData {
     allergens: { mark: string; label: string }[];
     note: string;
   };
-}
-
-export type GalleryCategory = "venue" | "menu" | "events";
-
-export interface GalleryItem {
-  category: GalleryCategory;
-  photo: string;
-  alt: string;
-  width: number;
-  height: number;
 }

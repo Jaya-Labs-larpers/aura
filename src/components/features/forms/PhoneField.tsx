@@ -1,0 +1,27 @@
+import { CountryPicker } from "@/components/features/forms/CountryPicker";
+import { COUNTRIES } from "@/content/countries";
+
+/** Flag/dial-code picker plus the number input, sharing one underline (Field label is the caller's job). */
+export function PhoneField({
+  countryIso2,
+  onCountryChange,
+  placeholder = "12 345 678",
+}: {
+  countryIso2: string;
+  onCountryChange: (iso2: string) => void;
+  placeholder?: string;
+}) {
+  return (
+    <div className="flex items-stretch border-b border-current/25">
+      <CountryPicker name="phoneCountry" countries={COUNTRIES} value={countryIso2} onChange={onCountryChange} />
+      <input
+        type="tel"
+        name="phone"
+        autoComplete="tel"
+        required
+        placeholder={placeholder}
+        className="h-12 w-full min-w-0 border-0 bg-transparent px-0 py-3 text-[15px] placeholder:text-current/40 focus:outline-none focus:ring-0"
+      />
+    </div>
+  );
+}

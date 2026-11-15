@@ -25,7 +25,7 @@ export function EventActions({ enquire, call }: { enquire: string; call?: string
       });
   };
   return (
-    <div className="mt-3 flex flex-nowrap gap-3 sm:mt-6 md:mt-7">
+    <div className="mt-3 flex flex-nowrap gap-3 sm:mt-6 md:mt-12">
       <PillButton onClick={toForm} tone="outline" className="hover:border-forest hover:bg-forest">
         {enquire}
       </PillButton>

@@ -436,11 +436,11 @@
   },
   "spaces/main-deck-bar-night.jpg": {
     "src": "/images/photos/spaces/main-deck-bar-night",
-    "width": 1172,
-    "height": 689,
+    "width": 960,
+    "height": 1280,
     "widths": [
       640,
-      1172
+      960
     ]
   },
   "spaces/main-deck-open-air-floor.jpg": {

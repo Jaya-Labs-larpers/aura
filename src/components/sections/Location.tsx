@@ -36,7 +36,9 @@ export function Location({ eyebrow, title, slot, cta, gettingUp }: LocationProps
   const google = SITE.rating;
 
   return (
-    <section ref={section} className="relative z-0 h-dvh overflow-hidden bg-jungle text-cream md:sticky md:top-0">
+    // Sticky at every breakpoint, like Our Story's Story section: the reserve
+    // card and footer (z-10) scroll up over it on phone too, not just desktop.
+    <section ref={section} className="relative z-0 sticky top-0 h-dvh overflow-hidden bg-jungle text-cream">
       <div ref={media} className="absolute inset-0 scale-[1.1] will-change-transform">
         {hasPhoto(slot) ? (
           <Photo slot={slot} sizes="100vw" bare className="h-full w-full" />

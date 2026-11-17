@@ -34,7 +34,7 @@ export const HOME = {
       // Also the meta description (search snippet).
       "Perfect for tasteful explorers to discover quality Cambodian culinary heritage with a modern twist and a contemporary rooftop atmosphere in Phnom Penh.",
     ],
-    cta: { label: "Our Story", href: "/about" } satisfies Link,
+    cta: { label: "Our Story", href: "/our-story" } satisfies Link,
   },
 
   // Outdoor and indoor shots in turn; the two staff shots kept apart.

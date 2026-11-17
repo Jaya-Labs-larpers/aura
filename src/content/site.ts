@@ -12,12 +12,11 @@ export const SITE = {
     "Inspired by Phnom Penh's rooftop nights and the warmth of Khmer hospitality, AURA blends Mekong Modern cuisine with craft cocktails and a garden setting above Bassac Lane.",
     "AURA is a place for discovery, celebration, and connection — charcoal-grilled Wagyu, hand-shaken cocktails, and an open-air garden lounge in the heart of Phnom Penh.",
   ],
-  // TODO before push: re-check the live score/review count on AURA's Google profile.
-  // Figure below is Glenn's audit number, not independently verified this round.
+  // Verified against the live Google Maps listing 2026-11-17. Re-check before push.
   // The strip only renders once these are filled in.
   rating: {
     score: "4.7",
-    reviews: "998",
+    reviews: "1,000",
     source: "Google",
     href: "https://maps.app.goo.gl/NYRN24Ri7BGRSwZ6A",
   },
@@ -32,9 +31,9 @@ export const SITE = {
 } as const;
 
 export const NAV: Link[] = [
-  { href: "/about", label: "About" },
+  { href: "/our-story", label: "Our Story" },
   { href: "/menu", label: "Menu" },
-  { href: "/events", label: "Events" },
+  { href: "/events", label: "Private Events" },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -70,5 +69,4 @@ export const SOCIALS: { label: string; href: string; icon: SocialIcon }[] = [
   { label: "TikTok", href: "https://www.tiktok.com/@aura.phnompenh", icon: "tiktok" },
   { label: "WhatsApp", href: "https://wa.me/85598663389", icon: "whatsapp" },
   { label: "Telegram", href: "https://t.me/auraphnompenh", icon: "telegram" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/company/104087124/", icon: "linkedin" },
 ];

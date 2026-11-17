@@ -1,6 +1,6 @@
 export const NAV_LINKS = [
   { href: "/", label: "Home" },
-  { href: "/about", label: "About" },
+  { href: "/our-story", label: "Our Story" },
   { href: "/menu", label: "Menu" },
   { href: "/events", label: "Events" },
   { href: "/reservation", label: "Reservations" },

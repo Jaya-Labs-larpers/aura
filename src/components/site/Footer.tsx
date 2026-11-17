@@ -33,7 +33,7 @@ export function Footer() {
             <h4 className="text-xs font-semibold uppercase tracking-widest text-white mb-4">Quick Links</h4>
             <ul className="[&>:not([hidden])~:not([hidden])]:mt-3 text-sm font-light">
               <li>
-                <Link href="/about" className="hover:text-white transition">About Us</Link>
+                <Link href="/our-story" className="hover:text-white transition">Our Story</Link>
               </li>
               <li>
                 <Link href="/menu" className="hover:text-white transition">Our Menu</Link>

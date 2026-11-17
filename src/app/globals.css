@@ -24,6 +24,7 @@
   --color-sand: #e6dcc3;
   --color-ink: #10231e; /* text on light */
   --color-bloom: #d92b78; /* accent, use sparingly */
+  --color-river: #3f7f78; /* source map water */
 
   /* Plate colours, traced from AURA's side plate. Used for the hero portal
      rim, the leaf motif and the glaze ground behind "Our story". */
@@ -185,16 +186,6 @@
 [data-reveal="clip"]:not([data-shown]) > * {
   clip-path: inset(100% 0 0 0);
   transform: scale(1.06);
-}
-
-/* Home page's reserve+footer close: the slide-up entrance is for mobile's
-   normal (non-sticky) scroll only — desktop still gets there via the sticky
-   Location cover, so this stays always-shown there. */
-@media (min-width: 768px) {
-  .home-reveal[data-reveal]:not([data-shown]) {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 /* Word-by-word headline rise (<RevealText>). */

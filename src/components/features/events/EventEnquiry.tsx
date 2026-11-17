@@ -147,9 +147,12 @@ export function EventEnquiry({
               onReset={() => setSummary(null)}
             />
           ) : (
-            <form onSubmit={onSubmit} className="mt-6 grid grid-cols-1 gap-y-8 sm:mt-8 md:mt-6 md:grid-cols-3 md:gap-x-6 md:gap-y-0">
+            <form
+              onSubmit={onSubmit}
+              className="mt-8 grid grid-cols-1 gap-y-8 sm:mt-10 md:mt-9 md:grid-cols-[0.7fr_1.3fr_1fr] md:gap-x-6 md:gap-y-0"
+            >
               <div className="flex flex-col gap-5 md:gap-4">
-                <Eyebrow className="mb-2 text-[13px] font-semibold tracking-[0.18em] opacity-100">{columns.details}</Eyebrow>
+                <Eyebrow className="mb-4 text-[14px] font-semibold tracking-[0.18em] opacity-100">{columns.details}</Eyebrow>
 
                 <div className="grid grid-cols-2 items-end gap-4">
                   <Field label="Date">
@@ -186,7 +189,7 @@ export function EventEnquiry({
               </div>
 
               <div className="flex flex-col gap-5 md:gap-4">
-                <Eyebrow className="mb-2 text-[13px] font-semibold tracking-[0.18em] opacity-100">{columns.yours}</Eyebrow>
+                <Eyebrow className="mb-4 text-[14px] font-semibold tracking-[0.18em] opacity-100">{columns.yours}</Eyebrow>
 
                 <div className="grid grid-cols-2 items-end gap-4">
                   <Field label="First name">
@@ -232,7 +235,7 @@ export function EventEnquiry({
               </div>
 
               <div className="flex flex-col gap-5">
-                <Eyebrow className="mb-2 text-[13px] font-semibold tracking-[0.18em] opacity-100">{columns.message}</Eyebrow>
+                <Eyebrow className="mb-4 text-[14px] font-semibold tracking-[0.18em] opacity-100">{columns.message}</Eyebrow>
                 <textarea
                   name="message"
                   aria-label="Message"

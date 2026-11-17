@@ -22,7 +22,7 @@ export function Footer() {
       <div className="relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-5 pt-20 pb-10 md:px-8 md:pt-5 md:pb-2">
         <div className="grid justify-items-center gap-14 text-center md:grid-cols-[1.3fr_1fr_0.9fr] md:justify-items-start md:gap-x-20 md:gap-y-3 md:text-left">
           <Reveal>
-            <FooterHeading>About</FooterHeading>
+            <FooterHeading>Our Story</FooterHeading>
             {SITE.footerParagraphs.map((paragraph, i) => (
               <p
                 key={paragraph}

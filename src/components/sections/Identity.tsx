@@ -5,7 +5,7 @@ import { Reveal } from "@/components/ui/Reveal";
 interface IdentityProps {
   title: [string, string];
   body: string[];
-  cta: Link;
+  cta?: Link;
 }
 
 /**
@@ -31,11 +31,13 @@ export function Identity({ title, body, cta }: IdentityProps) {
             <p key={paragraph}>{paragraph}</p>
           ))}
         </Reveal>
-        <Reveal delay={500} className="mt-10">
-          <Pill href={cta.href} tone="outline">
-            {cta.label} →
-          </Pill>
-        </Reveal>
+        {cta && (
+          <Reveal delay={500} className="mt-10">
+            <Pill href={cta.href} tone="outline">
+              {cta.label} →
+            </Pill>
+          </Reveal>
+        )}
       </div>
     </section>
   );

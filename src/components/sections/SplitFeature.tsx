@@ -13,17 +13,15 @@ interface SplitFeatureProps {
 }
 
 /**
- * One row of the About page's Wagyu story, laid out like the Events page's
- * space splits: two 50% columns at least one screen tall from `md`; below it
- * the photo stacks on top at 26:21.
+ * One photo/text split, laid out like the Events page's space splits: two 50%
+ * columns at least one screen tall from `md`; below it the photo stacks on
+ * top at 26:21.
  */
 export function SplitFeature({ feature, reverse, immediate }: SplitFeatureProps) {
   return (
-    <section className="relative grid overflow-hidden bg-ivory text-ink md:min-h-svh md:grid-cols-2">
+    <section className="relative z-10 grid overflow-hidden text-cream md:min-h-svh md:grid-cols-2">
       <div className={cn("relative aspect-[26/21] overflow-hidden md:aspect-auto", reverse && "md:order-2")}>
-        <Reveal variant="clip" immediate={immediate} className="absolute inset-0">
-          <Photo slot={feature.slot} sizes="(min-width: 768px) 50vw, 100vw" className="h-full w-full" eager={immediate} />
-        </Reveal>
+        <Photo slot={feature.slot} sizes="(min-width: 768px) 50vw, 100vw" className="absolute inset-0 h-full w-full" eager />
       </div>
       <div className="relative flex items-center px-5 py-[68px] md:justify-center md:px-6 md:py-16 lg:px-[30px] lg:py-[90px]">
         <div className="w-full md:max-w-[360px] lg:max-w-[500px]">

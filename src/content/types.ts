@@ -59,11 +59,17 @@ export type EventGridIcon =
   | "lighting"
   | "valet";
 
-/** One item in an `EventGrid` section (occasions, included extras). */
+/** One item in an `EventGrid` section (included extras). */
 export interface EventGridItem {
   title: string;
   text: string;
   icon?: EventGridIcon;
+}
+
+/** One card in the Events page's Occasions carousel — an `EventGridItem` with its own photo. */
+export interface OccasionCard extends EventGridItem {
+  photo: string;
+  position?: string;
 }
 
 /** A bookable space on the Events page. Copy follows AURA's corporate events deck. */
@@ -73,44 +79,21 @@ export interface EventSpace {
   title: string;
   /** Capacity first, then setting and features, shown as one line under the title. */
   tags: string[];
+  /** Small note under the tags, for a capacity that's configurable seated or standing. */
+  capacityNote?: string;
   body: string[];
   bestFor: string;
   slides: Slot[];
 }
 
-export type EnquiryField =
-  | { kind: "text"; name: string; label: string; placeholder?: string; required?: boolean }
-  | { kind: "select"; name: string; label: string; options: readonly string[]; required?: boolean }
-  | { kind: "date"; name: string; label: string; required?: boolean }
-  | { kind: "time"; name: string; label: string; required?: boolean }
-  | { kind: "number"; name: string; label: string; min: number; defaultValue: number };
-
-/** A topic in the Contact page's general enquiry form that shows its own fields. */
-export interface EnquiryFormTopic {
-  /** Also the `?topic=` key. */
-  value: string;
-  /** Chip text. */
-  label: string;
-  /** One line under the chips. */
-  blurb: string;
-  /** Each inner array is one row, 1 or 2 fields. */
-  rows: EnquiryField[][];
-  company: "required" | "optional" | "hidden";
-  companyLabel?: string;
-  messagePlaceholder: string;
-  /** Field names shown in the confirmation. */
-  summary: string[];
+/** One block in the Contact page's "Find us" column — a heading and a few lines, optionally ending in a link. */
+export interface ContactInfoItem {
+  title: string;
+  lines: readonly string[];
+  link?: Link;
+  /** Secondary CTA to another page/section, set apart from `link` (e.g. "Reservations" → the Events enquiry form). */
+  cta?: Link;
 }
-
-/** A topic that hands the visitor to a form that already exists (Events enquiry, reservation overlay). */
-export interface EnquiryLinkTopic {
-  value: string;
-  label: string;
-  blurb: string;
-  action: { kind: "link"; link: Link } | { kind: "reserve"; label: string };
-}
-
-export type EnquiryTopic = EnquiryFormTopic | EnquiryLinkTopic;
 
 export interface PageHero {
   eyebrow?: string;

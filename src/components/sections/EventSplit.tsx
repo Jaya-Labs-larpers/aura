@@ -8,6 +8,8 @@ interface EventSplitProps {
   title: string;
   /** Capacity and features, one line under the title. */
   tags?: readonly string[];
+  /** Small note under the tags, for a capacity that's configurable seated or standing. */
+  capacityNote?: string;
   body: string[];
   /** Closing "Best for" line. */
   bestFor?: string;
@@ -21,12 +23,19 @@ interface EventSplitProps {
 
 /**
  * One section of the Events page, sized like Amazónico's private dining
- * splits: two 50% columns at least one screen tall from `md`; below it the
- * photo stacks on top at 26:21. The copy is static (no scroll reveals).
+ * splits: two 50% columns tall from `md`, capped to one screen minus the
+ * solid header's height (py-3 + h-10 button = 4rem) so the whole card fits
+ * on a desktop screen; below it the photo stacks on top at 26:21. The copy
+ * is static (no scroll reveals).
  */
-export function EventSplit({ title, tags, body, bestFor, slides, flip, actions, className }: EventSplitProps) {
+export function EventSplit({ title, tags, capacityNote, body, bestFor, slides, flip, actions, className }: EventSplitProps) {
   return (
-    <section className={cn("relative grid overflow-hidden text-cream md:min-h-svh md:grid-cols-2", className)}>
+    <section
+      className={cn(
+        "relative grid overflow-hidden text-cream md:min-h-[calc(100svh-4rem)] md:grid-cols-2",
+        className,
+      )}
+    >
       <div className="ground" aria-hidden />
       <div className={cn("relative aspect-[26/21] overflow-hidden md:aspect-auto", flip && "md:order-2")}>
         <SplitSlider slides={slides} />
@@ -38,6 +47,7 @@ export function EventSplit({ title, tags, body, bestFor, slides, flip, actions, 
             {title}
           </h2>
           {tags && <EventTags tags={tags} />}
+          {capacityNote && <p className="mt-2 text-[12px] text-cream/40">{capacityNote}</p>}
           {body.map((paragraph) => (
             <p key={paragraph} className="mt-6 text-pretty">
               {paragraph}

@@ -17,8 +17,8 @@ import {
 } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 
-/** Service icons as in AURA's corporate events deck, slide "Event services". */
-const ICONS: Record<EventGridIcon, BadgeIcon> = {
+/** Service icons as in AURA's corporate events deck, slide "Event services". Shared with `OccasionStrip`. */
+export const ICONS: Record<EventGridIcon, BadgeIcon> = {
   wifi: WifiIcon,
   screen: ScreenIcon,
   planner: ClipboardIcon,
@@ -42,9 +42,9 @@ interface EventGridProps {
 
 /**
  * A centred intro over a left-aligned item grid, on the home page's plain
- * jungle ground. Used for the Events page's "Whatever the occasion" (4
- * items) and the Event Services grid (12 items, each with a deck icon in
- * the same `IconBadge` the space tags use).
+ * jungle ground. Used for the Events page's Event Services grid (12 items,
+ * each with a deck icon in the same `IconBadge` the space tags use) and for
+ * the Our Story page's four pillars (no icons, text only).
  */
 export function EventGrid({ eyebrow, title, text, items }: EventGridProps) {
   return (
@@ -73,7 +73,7 @@ export function EventGrid({ eyebrow, title, text, items }: EventGridProps) {
         <div
           className={
             items.length > 4
-              ? "mt-12 grid grid-cols-1 gap-y-4 md:grid-cols-3 md:gap-x-8 md:gap-y-9 lg:grid-cols-4"
+              ? "mt-12 grid grid-cols-1 gap-y-4 md:grid-cols-3 md:gap-x-8 md:gap-y-9 lg:grid-cols-4 lg:gap-x-5"
               : "mt-12 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-4"
           }
         >
@@ -87,7 +87,7 @@ export function EventGrid({ eyebrow, title, text, items }: EventGridProps) {
                 className="flex flex-row items-center gap-3 border-t border-cream/15 pt-5"
               >
                 <IconBadge icon={Icon} />
-                <p className="line-clamp-2 font-display text-base leading-tight text-cream md:truncate md:text-xl">
+                <p className="line-clamp-2 font-display text-base leading-tight text-cream md:text-lg">
                   {item.title}
                 </p>
               </Reveal>

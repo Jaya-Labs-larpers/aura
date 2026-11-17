@@ -1,4 +1,16 @@
 {
+  "events/10-meeting-and-event.jpg": {
+    "src": "/images/photos/events/10-meeting-and-event",
+    "width": 4672,
+    "height": 7008,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
   "events/14-meeting-and-event.jpg": {
     "src": "/images/photos/events/14-meeting-and-event",
     "width": 4672,
@@ -11,10 +23,46 @@
       3200
     ]
   },
+  "events/26-meeting-and-event.webp": {
+    "src": "/images/photos/events/26-meeting-and-event",
+    "width": 3936,
+    "height": 2648,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
   "events/32-meeting-and-event.jpg": {
     "src": "/images/photos/events/32-meeting-and-event",
     "width": 6665,
     "height": 4443,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "events/35-meeting-and-event.jpg": {
+    "src": "/images/photos/events/35-meeting-and-event",
+    "width": 6163,
+    "height": 4109,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "events/37-meeting-and-event.jpg": {
+    "src": "/images/photos/events/37-meeting-and-event",
+    "width": 4228,
+    "height": 6342,
     "widths": [
       640,
       1280,
@@ -55,6 +103,26 @@
       1616
     ]
   },
+  "events/private-event-bubbles-networking.png": {
+    "src": "/images/photos/events/private-event-bubbles-networking",
+    "width": 800,
+    "height": 533,
+    "widths": [
+      640,
+      800
+    ]
+  },
+  "events/private-event-grab-sangkran-night.jpg": {
+    "src": "/images/photos/events/private-event-grab-sangkran-night",
+    "width": 2400,
+    "height": 981,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2400
+    ]
+  },
   "events/private-event-rooftop-party.jpg": {
     "src": "/images/photos/events/private-event-rooftop-party",
     "width": 2160,
@@ -64,6 +132,28 @@
       1280,
       1920,
       2160
+    ]
+  },
+  "events/private-event-team-dinner-table.jpg": {
+    "src": "/images/photos/events/private-event-team-dinner-table",
+    "width": 2400,
+    "height": 981,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2400
+    ]
+  },
+  "events/private-event-year-end-party-toast.jpg": {
+    "src": "/images/photos/events/private-event-year-end-party-toast",
+    "width": 2400,
+    "height": 981,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2400
     ]
   },
   "menu/appetizers/beef-carpaccio.jpg": {
@@ -215,6 +305,16 @@
       1920,
       2560,
       3200
+    ]
+  },
+  "site/cambodia-source-map.png": {
+    "src": "/images/photos/site/cambodia-source-map",
+    "width": 1672,
+    "height": 941,
+    "widths": [
+      640,
+      1280,
+      1672
     ]
   },
   "site/cocktail-pour-coupes.png": {
@@ -423,6 +523,16 @@
       3200
     ]
   },
+  "site/where-it-all-began.jpg": {
+    "src": "/images/photos/site/where-it-all-began",
+    "width": 1600,
+    "height": 1097,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
   "spaces/main-deck-band-corner-toast.jpg": {
     "src": "/images/photos/spaces/main-deck-band-corner-toast",
     "width": 2048,
@@ -587,6 +697,18 @@
       3200
     ]
   },
+  "venue/02-venue-image.jpg": {
+    "src": "/images/photos/venue/02-venue-image",
+    "width": 6494,
+    "height": 4329,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
   "venue/03-venue-image.jpg": {
     "src": "/images/photos/venue/03-venue-image",
     "width": 6720,
@@ -609,6 +731,17 @@
       1920,
       2560,
       3200
+    ]
+  },
+  "venue/12-venue-image.jpg": {
+    "src": "/images/photos/venue/12-venue-image",
+    "width": 2000,
+    "height": 1600,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2000
     ]
   },
   "venue/14-venue-image.jpg": {

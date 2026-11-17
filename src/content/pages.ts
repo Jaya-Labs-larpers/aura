@@ -1,32 +1,88 @@
-import { CONTACT } from "./site";
-import type { EnquiryTopic, Feature, Link, PageHero, Slot } from "./types";
+import { CONTACT, HOURS } from "./site";
+import type { ContactInfoItem, EventGridItem, Feature, Link, PageHero, Slot } from "./types";
 
-const NBSP = " ";
-
-export const ABOUT = {
+export const OUR_STORY = {
   hero: {
-    eyebrow: "About",
+    eyebrow: "Our Story",
     title: "Our Story",
-    // [YEAR] not confirmed in any content file — get from client before shipping.
-    text: "A rooftop garden restaurant and lounge in the heart of Bassac Lane. Founded in [YEAR], AURA opened with one idea: Khmer cooking deserves a modern stage. We call it Mekong Modern — Khmer-rooted, world-open, from the charcoal grill to the garden bar.",
-    slot: { label: "About hero", photo: "site/where-it-all-began.jpg" },
+    text: "A rooftop above Bassac Lane, and an idea about where Phnom Penh is going.",
+    slot: { label: "Our Story hero", photo: "site/exterior-storefront-street.jpg" },
   } satisfies PageHero,
+  gap: {
+    eyebrow: "Phnom Penh, 2023",
+    title: "The city changed. Its tables hadn't.",
+    text: "Phnom Penh grew up fast: a global crowd, a new skyline, a generation proud of its roots. But a night out still meant one of two lanes, traditional Khmer or imported Western. Nothing spoke for the city as it is today.",
+  },
+  founding: {
+    eyebrow: "Where it began",
+    title: "Three founders, one rooftop",
+    body: [
+      "In 2023, Khmer and European entrepreneurs set out to build that table. That December, AURA welcomed its first guests on a rooftop above Bassac Lane, in the heart of BKK1.",
+      "Word travelled fast. By our first birthday in December 2024, the rooftop belonged to live bands and local musicians as much as to our guests, and our kitchen had begun its quiet promise: produce drawn from Cambodian farms, dish by dish.",
+      "2025 opened behind the bar, where we raised a glass with two of Cambodia's own craft distilleries to pour their spirit into ours. Phnom Penh's professional community found a seat at our table too, from InterNations evenings to company toasts, and Tripadvisor crowned us with its Travelers' Choice.",
+      "In 2026, that promise finally found its name: Mekong Modern. Khmer flavour, modern technique, Wagyu grilled over charcoal from the pastures of Kampong Chhnang, and cocktails poured from local spirit. Tripadvisor returned with its Travelers' Choice, for the second year running.",
+    ],
+    slot: { label: "The founders on the AURA rooftop" },
+  } satisfies Feature,
+  identity: {
+    title: ["Mekong Modern.", "Khmer-rooted, world-open."] as [string, string],
+    body: [
+      "We honour Cambodian ingredients and traditions, and give them a contemporary voice that shares the best of Cambodia with the world.",
+    ],
+  },
+  identityStrip: [
+    { label: "Cambodian produce sourced for AURA's kitchen" },
+    { label: "AURA's charcoal grill at work" },
+    { label: "A plate from AURA's Mekong Modern menu" },
+    { label: "Craft cocktail poured at AURA's bar" },
+    { label: "AURA's rooftop dining room" },
+  ] satisfies Slot[],
+  pillars: {
+    eyebrow: "Mekong Modern, in practice",
+    title: "What it means at the table",
+    items: [
+      {
+        title: "Rooted in Cambodian soil",
+        text: "Produce from local farms and sustainable fisheries, including Wagyu raised in Kampong Chhnang.",
+      },
+      {
+        title: "Cooked with the world's techniques",
+        text: "Khmer flavours meet modern technique, from the charcoal grill to sharing plates.",
+      },
+      {
+        title: "Poured with local spirit",
+        text: "Craft cocktails from local distilleries, with native botanicals like lemongrass and Kampot pepper.",
+      },
+      {
+        title: "Served with Khmer warmth",
+        text: "A tropical rooftop of plants, marble and rattan, with Khmer hospitality at every table.",
+      },
+    ] satisfies EventGridItem[],
+  },
+  sourceMap: {
+    eyebrow: "A Cambodian Delicacy",
+    title: "Wagyu, raised where the Tonle Sap runs deepest",
+    caption: "North of Phnom Penh, where the Mekong meets the Tonle Sap, one farm in Kampong Chhnang raises Cambodia's own Wagyu — a delicacy born of this river, not imported to it.",
+    mapLabel: "Map of Cambodia showing Kampong Chhnang province",
+    note: "From Kampong Chhnang to Bassac Lane: Cambodia's Wagyu, at AURA's table.",
+  },
+  close: {
+    eyebrow: "AURA, Phnom Penh",
+    lead: "Recognised by our guests, on Tripadvisor and Google.",
+    reviewsLabel: "reviews",
+    menu: {
+      label: "Main",
+      cta: { label: "See Menus", href: "/menu" } satisfies Link,
+    },
+  },
+  // Not rendered on Our Story any more (Option A storyline, 2026-11-17).
+  // Kept for the Menu page's Wagyu story, which still needs client sign-off.
   // Copy and section order from the AURA Wagyu story one-pager (AURA_Menu_Combined_v14.pdf, page 1).
   // Its four photos are all marked "placeholder image" in the source, so no `photo` is set here yet.
   beef: {
-    eyebrow: "Our Beef",
+    eyebrow: "A Farm-to-Table Culinary Experience",
     title: "Discover Khmer Wagyu, from pasture to plate",
     text: "Raised on a single specialist farm in Kampong Chhnang, Cambodia's first Wagyu producer. Patiently aged and precision-cut, every steak honours local Khmer heritage.",
-  },
-  sourceMap: {
-    eyebrow: "On The Map",
-    title: "Where our Wagyu comes from",
-    caption: "The farm sits in Kampong Chhnang, on the Tonle Sap River north of Phnom Penh.",
-    pins: [
-      { label: "Kampong Chhnang", sub: "The farm", x: 545, y: 463 },
-      { label: "Phnom Penh", sub: "AURA", x: 680, y: 600 },
-    ],
-    lake: { label: "Tonle Sap Lake", x: 480, y: 340 },
   },
   beefFeatures: [
     {
@@ -62,28 +118,6 @@ export const ABOUT = {
       slot: { label: "A finished AURA steak, served at the table" },
     },
   ] satisfies Feature[],
-  place: {
-    eyebrow: "The Place",
-    title: "Up From St 308",
-    body: [
-      "Up from St 308, the street falls away into a garden lounge among the plants, built around the charcoal grill — open air, with the Phnom Penh skyline beyond.",
-    ],
-    slot: { label: "AURA's rooftop garden lounge, arrival view from St 308" },
-  } satisfies Feature,
-  team: {
-    eyebrow: "The Team",
-    title: "From the Grill to the Garden Bar",
-    text: "From the grill to the garden bar, AURA's team brings Khmer hospitality to every table.",
-  },
-  close: {
-    eyebrow: "AURA, Phnom Penh",
-    lead: "Recognised by our guests, on Tripadvisor and Google.",
-    reviewsLabel: "reviews",
-    menu: {
-      label: "Main",
-      cta: { label: "See Menus", href: "/menu" } satisfies Link,
-    },
-  },
 };
 
 export const MENU_PAGE = {
@@ -113,163 +147,58 @@ export const CONTACT_PAGE = {
     text: "Questions, feedback or special requests — our team is here to help.",
     slot: { label: "Contact hero", photo: "venue/02-venue-image.jpg" },
   } satisfies PageHero,
-  // Draft copy — not yet signed off by the client. See docs/contact-enquiry-form-plan.md.
   enquiry: {
     eyebrow: "Contact",
-    title: "How can we help?",
-    columns: {
-      yours: "Your details",
+    title: "Reach out to us",
+    text: "We'll be in touch soon.",
+    legend: "Contact Details",
+    fields: {
+      name: "Full Name",
+      email: "Email Address",
+      phone: "Phone Number",
       message: "Message",
     },
-    topicsLegend: "What is this about?",
-    topics: [
-      {
-        value: "general",
-        label: "General question",
-        blurb: "For anyone with a question for the AURA team.",
-        rows: [[{ kind: "text", name: "subject", label: "Subject", placeholder: "What's this about?", required: true }]],
-        company: "optional",
-        messagePlaceholder: "Tell us a bit more…",
-        summary: ["subject"],
-      },
-      {
-        value: "group",
-        label: `Tour${NBSP}& travel groups`,
-        blurb: "For tour operators, travel agents, DMCs and schools.",
-        rows: [
-          [
-            { kind: "date", name: "date", label: "Date", required: true },
-            { kind: "time", name: "arrivalTime", label: `Arrival${NBSP}time`, required: true },
-          ],
-          [
-            { kind: "number", name: "groupSize", label: `Group${NBSP}size`, min: 1, defaultValue: 10 },
-            { kind: "select", name: "meal", label: "Meal", options: ["Lunch", "Dinner", `Drinks${NBSP}&${NBSP}bites`], required: true },
-          ],
-          [{ kind: "select", name: "frequency", label: `One-off${NBSP}or recurring`, options: ["One-off visit", "Recurring visits"], required: true }],
-        ],
-        company: "required",
-        companyLabel: `Agency${NBSP}/ company`,
-        messagePlaceholder: "Any dietary needs, routing or timing details.",
-        summary: ["date", "arrivalTime", "groupSize", "meal"],
-      },
-      {
-        value: "business",
-        label: `Business${NBSP}& partnerships`,
-        blurb: "For corporate accounts, hotels, suppliers and brand collaborations.",
-        rows: [
-          [
-            {
-              kind: "select",
-              name: "enquiryType",
-              label: `Enquiry${NBSP}type`,
-              options: [`Corporate${NBSP}account`, `Hotel${NBSP}&${NBSP}concierge`, "Supplier", `Brand${NBSP}collaboration`, "Other"],
-              required: true,
-            },
-          ],
-          [{ kind: "text", name: "website", label: "Website (optional)", placeholder: "yourcompany.com" }],
-        ],
-        company: "required",
-        messagePlaceholder: "Tell us about your company and what you'd like to discuss.",
-        summary: ["enquiryType"],
-      },
-      {
-        value: "press",
-        label: `Press${NBSP}& creators`,
-        blurb: "For journalists, photographers and content creators.",
-        rows: [
-          [{ kind: "text", name: "outlet", label: `Outlet${NBSP}or handle`, placeholder: "Publication, channel or @handle", required: true }],
-          [
-            {
-              kind: "select",
-              name: "request",
-              label: "Request",
-              options: ["Interview", `Photo${NBSP}or film shoot`, `Review${NBSP}visit`, "Other"],
-              required: true,
-            },
-          ],
-          [{ kind: "date", name: "deadline", label: "Deadline (optional)" }],
-        ],
-        company: "optional",
-        companyLabel: "Publication",
-        messagePlaceholder: "What are you working on, and what do you need from us?",
-        summary: ["outlet", "request"],
-      },
-      {
-        value: "request",
-        label: `Special${NBSP}request`,
-        blurb: "For a guest with a booking or a planned visit.",
-        rows: [
-          [{ kind: "date", name: "visitDate", label: `Visit${NBSP}date`, required: true }],
-          [{ kind: "text", name: "bookingName", label: "Booking name (optional)", placeholder: "Name on the reservation" }],
-          [
-            {
-              kind: "select",
-              name: "request",
-              label: "Request",
-              options: [`Dietary${NBSP}or allergy`, "Accessibility", `Celebration${NBSP}or surprise`, "Seating", "Other"],
-              required: true,
-            },
-          ],
-        ],
-        company: "hidden",
-        messagePlaceholder: "Tell us more about what you'd like us to arrange.",
-        summary: ["visitDate", "request"],
-      },
-      {
-        value: "feedback",
-        label: "Feedback",
-        blurb: "For past guests.",
-        rows: [
-          [{ kind: "date", name: "visitDate", label: "Visit date (optional)" }],
-          [{ kind: "select", name: "type", label: "Type", options: ["Compliment", "Suggestion", "Complaint"], required: true }],
-        ],
-        company: "hidden",
-        messagePlaceholder: "Tell us about your visit.",
-        summary: ["type"],
-      },
-      {
-        value: "careers",
-        label: "Careers",
-        blurb: "For job seekers.",
-        rows: [
-          [
-            {
-              kind: "select",
-              name: "area",
-              label: "Area",
-              options: ["Kitchen", "Bar", "Service", "Management", "Other"],
-              required: true,
-            },
-          ],
-          [{ kind: "date", name: "availableFrom", label: `Available${NBSP}from`, required: true }],
-        ],
-        company: "hidden",
-        messagePlaceholder: `Tell us about yourself, and email your CV to ${CONTACT.email}.`,
-        summary: ["area", "availableFrom"],
-      },
-      {
-        value: "event",
-        label: `Private${NBSP}event`,
-        blurb: "Planning a buyout or a private event at AURA?",
-        action: { kind: "link", link: { label: `Go to the events enquiry${NBSP}form`, href: "/events#enquire" } },
-      },
-      {
-        value: "reserve",
-        label: `Table${NBSP}reservation`,
-        blurb: "Booking a table for lunch, dinner or drinks?",
-        action: { kind: "reserve", label: "Reserve a table" },
-      },
-    ] satisfies EnquiryTopic[],
-    contactViaLabel: "Contact via",
-    contactMethods: ["WhatsApp", "Telegram", "Email"],
-    timeSlots: { from: "11:30", to: "00:30", stepMinutes: 30 },
-    contactLead: `Or call us directly${NBSP}via`,
-    submit: "Send enquiry",
+    placeholders: {
+      name: "Full Name",
+      email: "Your Email",
+      message: "Your message",
+    },
+    terms: "I agree to the Terms & Conditions",
+    submit: "Submit",
     sending: "Sending…",
+    contactLead: "Or call us directly via",
     done: {
       heading: "Message sent",
-      nextStep: `We'll reply soon via {method}.`,
-      again: `Send another${NBSP}enquiry`,
+      nextStep: "We'll be in touch soon.",
+      again: "Send another message",
     },
+    findUs: [
+      {
+        title: "Find Us",
+        lines: CONTACT.addressLines,
+        link: { label: "Get directions", href: CONTACT.googleMaps },
+      },
+      {
+        title: "Opening Hours",
+        lines: HOURS.map((hours) => `${hours.label}: ${hours.value}`),
+      },
+      {
+        title: "Good to Know",
+        lines: [
+          "Dinner service: 5:00 PM – 10:00 PM",
+          "Bar & rooftop lounge: open until 1:00 AM nightly",
+          "Open-air garden setting, indoor & outdoor seating",
+        ],
+      },
+      {
+        title: "Reservations & Enquiries",
+        lines: [CONTACT.phone, CONTACT.email],
+        cta: { label: "Planning an Event? Enquire Here", href: "/events#enquire" },
+      },
+      {
+        title: "Press & Media Enquiries",
+        lines: [`For press and media enquiries, contact ${CONTACT.email}.`],
+      },
+    ] satisfies ContactInfoItem[],
   },
 };

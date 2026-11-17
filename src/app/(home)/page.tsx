@@ -7,7 +7,6 @@ import { Location } from "@/components/sections/Location";
 import { MediaCard } from "@/components/sections/MediaCard";
 import { Offers } from "@/components/sections/Offers";
 import { PhotoStrip } from "@/components/sections/PhotoStrip";
-import { Reveal } from "@/components/ui/Reveal";
 import { HOME } from "@/content/home";
 import { CONTACT, SITE, SOCIALS } from "@/content/site";
 
@@ -43,17 +42,15 @@ export default function HomePage() {
       {/* Unset background: shows the body's patterned green ground. */}
       <div className="h-6 md:h-8" aria-hidden="true" />
       <Location {...HOME.location} />
-      {/* On mobile, Location scrolls away normally (see md:sticky there) and this
-          block slides up into place once it reaches the viewport, via Reveal — see
-          the home-reveal override in globals.css, which keeps it always-shown at
-          md: so desktop is untouched. On desktop Location stays sticky and this
-          combines with it into one full-screen close; md:min-h is 100dvh minus the
-          solid header's height (py-3 + h-10 button = 4rem), so the close stops
-          flush under the header instead of sliding behind it. */}
-      <Reveal variant="up" className="home-reveal flex flex-col md:min-h-[calc(100dvh-4rem)]">
+      {/* Location stays sticky (every breakpoint) and this block, which sits
+          above it in z-order, scrolls up over it into one full-screen close —
+          phone included. md:min-h is 100dvh minus the solid header's height
+          (py-3 + h-10 button = 4rem), so the close stops flush under the
+          header instead of sliding behind it. */}
+      <div className="flex flex-col md:min-h-[calc(100dvh-4rem)]">
         <ReserveCard {...HOME.reserve} />
         <Footer />
-      </Reveal>
+      </div>
     </>
   );
 }

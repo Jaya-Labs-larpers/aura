@@ -9,10 +9,13 @@ interface IntroBlockProps {
   ctas?: Link[];
 }
 
-/** Centred statement on plain green: eyebrow, serif headline, paragraph, buttons. */
+/**
+ * Centred statement, no background of its own: the sticky hero stays pinned
+ * underneath (z-0) while this (z-10) scrolls up over it like a moving overlay.
+ */
 export function IntroBlock({ eyebrow, title, text, ctas }: IntroBlockProps) {
   return (
-    <section className="relative z-10 bg-jungle px-5 py-16 text-center text-cream md:py-24">
+    <section className="relative z-10 px-5 py-16 text-center text-cream md:py-24">
       <div className="mx-auto flex max-w-3xl flex-col items-center">
         {eyebrow && (
           <Reveal variant="fade">

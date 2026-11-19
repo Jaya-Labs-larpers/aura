@@ -11,6 +11,18 @@ import { prefersReducedMotion } from "@/lib/scroll";
 
 const AUTOPLAY_MS = 15000;
 
+function CtaLabel({ label }: { label: string }) {
+  const words = label.split(" ");
+  const lead = words.slice(0, -2).join(" ");
+  const bold = words.slice(-2).join(" ");
+  return (
+    <>
+      {lead ? `${lead} ` : ""}
+      <strong className="font-semibold">{bold}</strong>
+    </>
+  );
+}
+
 interface MediaCardProps {
   id: string;
   title: string;
@@ -79,7 +91,9 @@ export function MediaCard({ id, title, body, cta, slots }: MediaCardProps) {
               </Reveal>
             ))}
             <Reveal variant="soft" delay={180} className="mt-7">
-              <TextLink href={activeCta.href}>{activeCta.label}</TextLink>
+              <TextLink href={activeCta.href}>
+                <CtaLabel label={activeCta.label} />
+              </TextLink>
             </Reveal>
           </div>
         </div>

@@ -70,7 +70,7 @@ export function Footer() {
               <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
             </p>
             <p>{CONTACT.phoneAlt}</p>
-            <p className="mt-6 text-[11px] font-semibold tracking-[0.28em] uppercase opacity-70">Follow</p>
+            <p className="mt-6 text-[11px] font-semibold tracking-[0.28em] uppercase opacity-70">Follow Us on Social Media</p>
             <ul className="mt-3 flex flex-wrap justify-center gap-4 md:justify-start">
               {SOCIALS.map((social) => (
                 <li key={social.href}>

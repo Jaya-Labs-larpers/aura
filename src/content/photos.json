@@ -112,6 +112,15 @@
       800
     ]
   },
+  "events/private-event-garden-party.jpg": {
+    "src": "/images/photos/events/private-event-garden-party",
+    "width": 1280,
+    "height": 853,
+    "widths": [
+      640,
+      1280
+    ]
+  },
   "events/private-event-grab-sangkran-night.jpg": {
     "src": "/images/photos/events/private-event-grab-sangkran-night",
     "width": 2400,
@@ -423,6 +432,15 @@
       1920,
       2560,
       3200
+    ]
+  },
+  "site/pok-cham-roeun.jpg": {
+    "src": "/images/photos/site/pok-cham-roeun",
+    "width": 1100,
+    "height": 1374,
+    "widths": [
+      640,
+      1100
     ]
   },
   "site/private-event-celebration.jpg": {

@@ -19,8 +19,8 @@ interface LocationProps {
 
 /**
  * Full-bleed aerial photo that zooms in on scroll. A glaze panel sits
- * bottom left: address/hours/getting-up/directions beside the Tripadvisor
- * award badge and Google rating.
+ * bottom left: the Tripadvisor award badge and Google rating, then
+ * address/hours/getting-up/directions.
  */
 export function Location({ eyebrow, title, slot, cta, gettingUp }: LocationProps) {
   const section = useRef<HTMLElement>(null);
@@ -56,7 +56,39 @@ export function Location({ eyebrow, title, slot, cta, gettingUp }: LocationProps
         </h2>
 
         <div>
-          <div className="grid gap-6 bg-glaze px-6 py-6 text-ink shadow-[0_4px_24px_rgba(4,32,26,0.35)] md:grid-cols-[1fr_auto] md:items-center md:gap-10 md:px-10 md:py-8">
+          <div className="grid gap-6 bg-glaze px-6 py-6 text-ink shadow-[0_4px_24px_rgba(4,32,26,0.35)] md:grid-cols-[auto_1fr] md:items-center md:gap-10 md:px-10 md:py-8">
+            <div className="flex items-center gap-6 border-b border-ink/15 pb-5 md:border-b-0 md:border-r md:pb-0 md:pr-10">
+              <a href={ta.href} target="_blank" rel="noreferrer" className="shrink-0 transition-opacity duration-500 ease-out-expo hover:opacity-80">
+                <Image
+                  src="/images/badges/tripadvisor-travelers-choice-2026.svg"
+                  alt={ta.award}
+                  width={395}
+                  height={446}
+                  className="h-20 w-auto md:h-24"
+                />
+              </a>
+              <a
+                href={ta.href}
+                target="_blank"
+                rel="noreferrer"
+                className="flex flex-col gap-1.5 text-sm font-medium transition-opacity duration-500 ease-out-expo hover:opacity-80"
+              >
+                <span className="text-[10px] font-medium tracking-[0.28em] text-ink/50 uppercase">Tripadvisor</span>
+                <span>★ {ta.score}</span>
+                <span className="text-[11px] font-normal text-ink/60">{ta.reviews} reviews</span>
+              </a>
+              <a
+                href={google.href}
+                target="_blank"
+                rel="noreferrer"
+                className="flex flex-col gap-1.5 text-sm font-medium transition-opacity duration-500 ease-out-expo hover:opacity-80"
+              >
+                <span className="text-[10px] font-medium tracking-[0.28em] text-ink/50 uppercase">Google</span>
+                <span>★ {google.score}</span>
+                <span className="text-[11px] font-normal text-ink/60">{google.reviews} reviews</span>
+              </a>
+            </div>
+
             <div>
               <dl className="grid gap-3.5 text-sm md:grid-cols-3 md:gap-6">
                 <div className="border-t border-ink/15 pt-2.5">
@@ -84,28 +116,6 @@ export function Location({ eyebrow, title, slot, cta, gettingUp }: LocationProps
               <Pill tone="dark" href={CONTACT.googleMaps} className="mt-6">
                 {cta.label}
               </Pill>
-            </div>
-
-            <div className="flex items-center gap-6 border-t border-ink/15 pt-5 md:border-t-0 md:border-l md:pt-0 md:pl-10">
-              <a href={ta.href} target="_blank" rel="noreferrer" className="shrink-0 transition-opacity duration-500 ease-out-expo hover:opacity-80">
-                <Image
-                  src="/images/badges/tripadvisor-travelers-choice-2026.svg"
-                  alt={ta.award}
-                  width={395}
-                  height={500}
-                  className="h-20 w-auto md:h-24"
-                />
-              </a>
-              <a
-                href={google.href}
-                target="_blank"
-                rel="noreferrer"
-                className="flex flex-col gap-1.5 text-sm font-medium transition-opacity duration-500 ease-out-expo hover:opacity-80"
-              >
-                <span className="text-[10px] font-medium tracking-[0.28em] text-ink/50 uppercase">Google</span>
-                <span>★ {google.score}</span>
-                <span className="text-[11px] font-normal text-ink/60">{google.reviews} reviews</span>
-              </a>
             </div>
           </div>
         </div>

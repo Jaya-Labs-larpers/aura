@@ -1,29 +1,34 @@
 "use client";
 
 import { useLenis } from "lenis/react";
-import { Pill, PillButton } from "@/components/ui/Buttons";
+import { Pill, PillButton, TextLink } from "@/components/ui/Buttons";
 import { CONTACT } from "@/content/site";
+import { cn } from "@/lib/cn";
 import { prefersReducedMotion } from "@/lib/scroll";
 
 /** Id of the enquiry form section on the Events page. */
 export const ENQUIRE_ID = "enquire";
 
 /**
- * Private Dining's buttons, side by side on every breakpoint, same Pill
- * styling as the main page: Enquire scrolls to the enquiry form (through
- * Lenis when it is running), Brochure opens the PDF (placeholder link for
- * now), Call Now dials the venue. On mobile `flex-1` makes the three share
- * the line evenly instead of overflowing or wrapping; from `sm` up they go
- * back to their natural, unequal widths.
+ * Private Dining's CTAs, weighted by priority rather than treated as three
+ * equal pills: Enquire (scrolls to the enquiry form, through Lenis when it's
+ * running) is the solid primary action, Call Now a secondary outline pill,
+ * and Brochure (PDF, placeholder link for now) a plain text link — the same
+ * demoted treatment used elsewhere on the site (Bands, FarmFloat, MediaCard).
+ * On mobile Enquire and Call split one row (Enquire first, or full width
+ * alone) and Brochure sits underneath, to keep the block short enough for
+ * the first screen. From `sm` up everything sits in one row.
  */
 export function EventActions({
   enquire,
   brochure,
   call,
+  className,
 }: {
   enquire: string;
   brochure?: string;
   call?: string;
+  className?: string;
 }) {
   const lenis = useLenis();
   const toForm = () => {
@@ -36,28 +41,18 @@ export function EventActions({
       });
   };
   return (
-    <div className="mt-3 flex flex-nowrap justify-center gap-2 sm:mt-6 sm:justify-start sm:gap-3 md:mt-12">
-      <PillButton
-        onClick={toForm}
-        tone="outline"
-        className="flex-1 hover:border-forest hover:bg-forest sm:flex-none"
-      >
-        {enquire}
-      </PillButton>
-      {brochure && (
-        <Pill href="#" tone="dark" className="flex-1 hover:bg-cream hover:text-jungle sm:flex-none">
-          {brochure}
-        </Pill>
-      )}
-      {call && (
-        <Pill
-          href={CONTACT.phoneHref}
-          tone="solid"
-          className="flex-1 hover:border-bloom hover:bg-bloom hover:text-cream sm:flex-none"
-        >
-          {call}
-        </Pill>
-      )}
+    <div className={cn("mt-4 flex flex-col gap-4 sm:mt-6 sm:flex-row sm:items-center md:mt-8", className)}>
+      <div className="flex gap-3 sm:gap-4">
+        <PillButton onClick={toForm} tone="solid" className="flex-1 justify-center px-6 sm:flex-none">
+          {enquire}
+        </PillButton>
+        {call && (
+          <Pill href={CONTACT.phoneHref} tone="outline" className="flex-1 justify-center px-6 sm:flex-none">
+            {call}
+          </Pill>
+        )}
+      </div>
+      {brochure && <TextLink href="#" className="self-start sm:self-auto">{brochure}</TextLink>}
     </div>
   );
 }

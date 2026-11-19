@@ -8,16 +8,16 @@ import {
   CarIcon,
   ClipboardIcon,
   FlowerIcon,
+  LayoutIcon,
   MicIcon,
   ScreenIcon,
   SignpostIcon,
   SpeakerIcon,
-  UsersIcon,
   WifiIcon,
 } from "@/components/ui/Icons";
 import { Reveal } from "@/components/ui/Reveal";
 
-/** Service icons as in AURA's corporate events deck, slide "Event services". Shared with `OccasionStrip`. */
+/** Service icons as in AURA's corporate events deck, slide "Event services". */
 export const ICONS: Record<EventGridIcon, BadgeIcon> = {
   wifi: WifiIcon,
   screen: ScreenIcon,
@@ -25,7 +25,7 @@ export const ICONS: Record<EventGridIcon, BadgeIcon> = {
   sound: SpeakerIcon,
   karaoke: MicIcon,
   camera: CameraIcon,
-  layout: UsersIcon,
+  layout: LayoutIcon,
   styling: FlowerIcon,
   menus: BookIcon,
   signage: SignpostIcon,
@@ -48,7 +48,7 @@ interface EventGridProps {
  */
 export function EventGrid({ eyebrow, title, text, items }: EventGridProps) {
   return (
-    <section className="relative overflow-hidden px-5 py-[clamp(60px,calc(-8.38px+8.9153vw),120px)] text-cream">
+    <section className="relative overflow-clip px-5 py-[clamp(60px,calc(-8.38px+8.9153vw),120px)] text-cream">
       <div className="ground" aria-hidden />
       <div className="relative mx-auto max-w-6xl">
         <Reveal variant="fade" className="mx-auto max-w-2xl text-center">
@@ -87,7 +87,7 @@ export function EventGrid({ eyebrow, title, text, items }: EventGridProps) {
                 className="flex flex-row items-center gap-3 border-t border-cream/15 pt-5"
               >
                 <IconBadge icon={Icon} />
-                <p className="line-clamp-2 font-display text-base leading-tight text-cream md:text-lg">
+                <p className="font-display text-base leading-tight text-balance text-cream md:text-[15px] lg:text-base">
                   {item.title}
                 </p>
               </Reveal>

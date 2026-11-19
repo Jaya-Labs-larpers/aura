@@ -32,7 +32,7 @@ export function EventSplit({ title, tags, capacityNote, body, bestFor, slides, f
   return (
     <section
       className={cn(
-        "relative grid overflow-hidden text-cream md:min-h-[calc(100svh-4rem)] md:grid-cols-2",
+        "relative grid overflow-clip text-cream md:min-h-[calc(100svh-4rem)] md:grid-cols-2",
         className,
       )}
     >

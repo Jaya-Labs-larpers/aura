@@ -1,5 +1,5 @@
-import { CONTACT, HOURS } from "./site";
-import type { ContactInfoItem, EventGridItem, Feature, Link, PageHero, Slot } from "./types";
+import { CONTACT, HOURS, SOCIALS } from "./site";
+import type { ContactInfoItem, Feature, Link, PageHero, PressItem, Slot, TeamMember } from "./types";
 
 export const OUR_STORY = {
   hero: {
@@ -19,8 +19,8 @@ export const OUR_STORY = {
     body: [
       "In 2023, Khmer and European entrepreneurs set out to build that table. That December, AURA welcomed its first guests on a rooftop above Bassac Lane, in the heart of BKK1.",
       "Word travelled fast. By our first birthday in December 2024, the rooftop belonged to live bands and local musicians as much as to our guests, and our kitchen had begun its quiet promise: produce drawn from Cambodian farms, dish by dish.",
-      "2025 opened behind the bar, where we raised a glass with two of Cambodia's own craft distilleries to pour their spirit into ours. Phnom Penh's professional community found a seat at our table too, from InterNations evenings to company toasts, and Tripadvisor crowned us with its Travelers' Choice.",
-      "In 2026, that promise finally found its name: Mekong Modern. Khmer flavour, modern technique, Wagyu grilled over charcoal from the pastures of Kampong Chhnang, and cocktails poured from local spirit. Tripadvisor returned with its Travelers' Choice, for the second year running.",
+      "2025 opened behind the bar, where we raised a glass with two of Cambodia's own craft distilleries to pour their spirit into ours. Phnom Penh's professional community found a seat at our table too, from InterNations evenings to company toasts.",
+      "In 2026, that promise finally found its name: Mekong Modern. Khmer flavour, modern technique, Wagyu grilled over charcoal from the pastures of Kampong Chhnang, and cocktails poured from local spirit.",
     ],
     slot: { label: "The founders on the AURA rooftop" },
   } satisfies Feature,
@@ -30,34 +30,37 @@ export const OUR_STORY = {
       "We honour Cambodian ingredients and traditions, and give them a contemporary voice that shares the best of Cambodia with the world.",
     ],
   },
-  identityStrip: [
-    { label: "Cambodian produce sourced for AURA's kitchen" },
-    { label: "AURA's charcoal grill at work" },
-    { label: "A plate from AURA's Mekong Modern menu" },
-    { label: "Craft cocktail poured at AURA's bar" },
-    { label: "AURA's rooftop dining room" },
-  ] satisfies Slot[],
-  pillars: {
-    eyebrow: "Mekong Modern, in practice",
-    title: "What it means at the table",
-    items: [
+  team: {
+    eyebrow: "Our Team",
+    title: "The people behind AURA",
+    members: [
       {
-        title: "Rooted in Cambodian soil",
-        text: "Produce from local farms and sustainable fisheries, including Wagyu raised in Kampong Chhnang.",
+        name: "[Executive Chef name]",
+        role: "Executive Chef",
+        text: "[One short paragraph about AURA's Executive Chef: client to supply. AURA is between chefs, so no name or photo goes live until the new chef is confirmed.]",
+        slot: { label: "AURA's Executive Chef" },
       },
       {
-        title: "Cooked with the world's techniques",
-        text: "Khmer flavours meet modern technique, from the charcoal grill to sharing plates.",
+        name: "Chamroeun Pok",
+        role: "General Manager",
+        text: "With over 20 years of experience in Cambodia's hospitality industry, Chamroeun brings expertise from renowned establishments including Raffles Hotel Le Royal, Malis and Hard Rock Cafe. As General Manager of AURA, she leads her team with warmth, professionalism and attention to detail, ensuring every guest enjoys a welcoming and memorable dining experience.",
+        slot: { label: "AURA's General Manager, Chamroeun Pok", photo: "site/pok-cham-roeun.jpg" },
       },
-      {
-        title: "Poured with local spirit",
-        text: "Craft cocktails from local distilleries, with native botanicals like lemongrass and Kampot pepper.",
-      },
-      {
-        title: "Served with Khmer warmth",
-        text: "A tropical rooftop of plants, marble and rattan, with Khmer hospitality at every table.",
-      },
-    ] satisfies EventGridItem[],
+    ] satisfies TeamMember[],
+  },
+  farm: {
+    title: "Farm to Table",
+    body: [
+      "Produce from local farms and sustainable fisheries, including Wagyu raised in Kampong Chhnang.",
+      "Craft cocktails from local distilleries, with native botanicals like lemongrass and Kampot pepper.",
+    ],
+    cta: { label: "See Menus", href: "/menu" } satisfies Link,
+    slots: [
+      { label: "A Cambodian farm that supplies AURA's kitchen" },
+      { label: "Fishers bringing in the catch from a sustainable fishery" },
+      { label: "Wagyu cattle on the farm in Kampong Chhnang" },
+      { label: "Lemongrass, Kampot pepper and other native botanicals" },
+    ],
   },
   sourceMap: {
     eyebrow: "A Cambodian Delicacy",
@@ -70,10 +73,9 @@ export const OUR_STORY = {
     eyebrow: "AURA, Phnom Penh",
     lead: "Recognised by our guests, on Tripadvisor and Google.",
     reviewsLabel: "reviews",
-    menu: {
-      label: "Main",
-      cta: { label: "See Menus", href: "/menu" } satisfies Link,
-    },
+    menu: { label: "Our Menus", cta: { label: "See Menus", href: "/menu" } satisfies Link },
+    // Print-media accolades, added when the client supplies them.
+    press: [] as PressItem[],
   },
   // Not rendered on Our Story any more (Option A storyline, 2026-11-17).
   // Kept for the Menu page's Wagyu story, which still needs client sign-off.
@@ -140,15 +142,69 @@ export const RESERVATION = {
   ],
 };
 
+const WHATSAPP = SOCIALS.find((social) => social.icon === "whatsapp")!;
+const TELEGRAM = SOCIALS.find((social) => social.icon === "telegram")!;
+
 export const CONTACT_PAGE = {
-  hero: {
-    eyebrow: "Contact",
-    title: "Get in Touch",
-    text: "Questions, feedback or special requests — our team is here to help.",
-    slot: { label: "Contact hero", photo: "venue/02-venue-image.jpg" },
-  } satisfies PageHero,
+  meta: {
+    title: "Contact",
+    description: "Find AURA Phnom Penh: address, opening hours, reservations, gift vouchers and careers.",
+  },
+  hero: { slot: { label: "Contact photo", photo: "venue/02-venue-image.jpg" } satisfies Slot },
+  findUs: [
+    {
+      title: "Find Us",
+      lines: [
+        CONTACT.addressLines[0],
+        CONTACT.addressLines[1],
+        [{ text: CONTACT.phone, href: CONTACT.phoneHref }],
+        [{ text: CONTACT.email, href: `mailto:${CONTACT.email}` }],
+        "Arriving by car? A member of our team is at the entrance to help you park.",
+      ],
+      actions: [
+        { kind: "link", label: "Get directions →", href: CONTACT.googleMaps, external: true },
+        { kind: "link", label: "WhatsApp", href: WHATSAPP.href, external: true },
+        { kind: "link", label: "Telegram", href: TELEGRAM.href, external: true },
+      ],
+    },
+    {
+      title: "Opening Hours",
+      lines: [
+        ...HOURS.map((hours) => `${hours.label}: ${hours.value}`),
+        "Our bar and rooftop lounge stay open until 1:00 AM every night.",
+        "Dine in our open-air garden, or settle in indoors.",
+      ],
+    },
+    {
+      title: "Reservations",
+      lines: ["Join us for lunch, dinner or drinks — reserve your table online, or let us help you plan a private celebration."],
+      actions: [
+        { kind: "reserve", label: "Book a Table" },
+        { kind: "pill", label: "Event Enquiries", href: "/events#enquire" },
+      ],
+    },
+    {
+      title: "Dress Code & Children",
+      lines: [
+        "There's no dress code at AURA — come as you are.",
+        "Children are always welcome, though ours is a restaurant and bar designed with grown-ups in mind.",
+      ],
+    },
+    {
+      title: "Gift Vouchers",
+      lines: [
+        "Share an evening at AURA with someone special. Gift vouchers are available to purchase — simply email us and our team will take care of the rest.",
+        "We also love to welcome guests back, and may offer a voucher after your meal — on a first visit, for example, or above a minimum spend.",
+      ],
+      actions: [{ kind: "link", label: "Email us about gift vouchers →", href: `mailto:${CONTACT.email}?subject=Gift%20voucher` }],
+    },
+    {
+      title: "Press & Media",
+      lines: [["For press and media enquiries, please write to us at ", { text: CONTACT.email, href: `mailto:${CONTACT.email}` }, "."]],
+    },
+  ] satisfies ContactInfoItem[],
+  map: { slot: { label: "Map: AURA on Bassac Lane, BKK1" } satisfies Slot },
   enquiry: {
-    eyebrow: "Contact",
     title: "Reach out to us",
     text: "We'll be in touch soon.",
     legend: "Contact Details",
@@ -166,39 +222,15 @@ export const CONTACT_PAGE = {
     terms: "I agree to the Terms & Conditions",
     submit: "Submit",
     sending: "Sending…",
-    contactLead: "Or call us directly via",
     done: {
       heading: "Message sent",
       nextStep: "We'll be in touch soon.",
       again: "Send another message",
     },
-    findUs: [
-      {
-        title: "Find Us",
-        lines: CONTACT.addressLines,
-        link: { label: "Get directions", href: CONTACT.googleMaps },
-      },
-      {
-        title: "Opening Hours",
-        lines: HOURS.map((hours) => `${hours.label}: ${hours.value}`),
-      },
-      {
-        title: "Good to Know",
-        lines: [
-          "Dinner service: 5:00 PM – 10:00 PM",
-          "Bar & rooftop lounge: open until 1:00 AM nightly",
-          "Open-air garden setting, indoor & outdoor seating",
-        ],
-      },
-      {
-        title: "Reservations & Enquiries",
-        lines: [CONTACT.phone, CONTACT.email],
-        cta: { label: "Planning an Event? Enquire Here", href: "/events#enquire" },
-      },
-      {
-        title: "Press & Media Enquiries",
-        lines: [`For press and media enquiries, contact ${CONTACT.email}.`],
-      },
-    ] satisfies ContactInfoItem[],
+  },
+  team: {
+    title: "Join the Team",
+    lines: ["If you're warm, curious and love looking after people, send us your CV and a few words about yourself."],
+    cta: { label: "Email your CV", href: `mailto:${CONTACT.email}?subject=Careers` } satisfies Link,
   },
 };

@@ -1,23 +1,23 @@
 import type { Metadata } from "next";
-import { GeneralEnquiry } from "@/components/features/contact/GeneralEnquiry";
+import { ContactEnquiry } from "@/components/features/contact/ContactEnquiry";
 import { Footer } from "@/components/layout/Footer";
-import { ReserveCard } from "@/components/sections/Bands";
+import { ContactSplit } from "@/components/sections/ContactSplit";
+import { JoinTeam } from "@/components/sections/JoinTeam";
 import { CONTACT_PAGE } from "@/content/pages";
-import { HOME } from "@/content/home";
 
 export const metadata: Metadata = {
-  title: CONTACT_PAGE.hero.title,
-  description: CONTACT_PAGE.hero.text,
+  title: CONTACT_PAGE.meta.title,
+  description: CONTACT_PAGE.meta.description,
 };
 
 export default function ContactPage() {
   return (
     <>
-      <GeneralEnquiry />
-      {/* Same trick as the main page: the reserve card + footer scroll up over the
-          sticky hero/form above. md:min-h clears the solid header's height. */}
+      <ContactSplit />
+      <ContactEnquiry />
+      {/* Join the Team + footer share the last screen, like the reserve card on other pages. */}
       <div className="flex flex-col md:min-h-[calc(100dvh-4rem)]">
-        <ReserveCard {...HOME.reserve} />
+        <JoinTeam />
         <Footer />
       </div>
     </>

@@ -86,13 +86,39 @@ export interface EventSpace {
   slides: Slot[];
 }
 
-/** One block in the Contact page's "Find us" column — a heading and a few lines, optionally ending in a link. */
+/** One piece of a Contact row's line: plain text, or a run of text with its own link (e.g. an email mid-sentence). */
+export type ContactLinePart = string | { text: string; href: string };
+
+/** A Contact row's line: a plain sentence, or a mix of text and inline links. */
+export type ContactLine = string | readonly ContactLinePart[];
+
+/** A CTA inside a Contact row: a link, a `Pill` button, or a `PillButton` that opens the reservation overlay. */
+export type ContactAction =
+  | { kind: "link"; label: string; href: string; external?: boolean }
+  | { kind: "pill"; label: string; href: string }
+  | { kind: "reserve"; label: string };
+
+/** One accordion row in the Contact page's "Find us" column. */
 export interface ContactInfoItem {
   title: string;
-  lines: readonly string[];
-  link?: Link;
-  /** Secondary CTA to another page/section, set apart from `link` (e.g. "Reservations" → the Events enquiry form). */
-  cta?: Link;
+  lines: readonly ContactLine[];
+  actions?: readonly ContactAction[];
+}
+
+/** A person in the Our Story team section. */
+export interface TeamMember {
+  name: string;
+  role: string;
+  text: string;
+  slot: Slot;
+}
+
+/** A print or online press mention in the Our Story credentials section. */
+export interface PressItem {
+  name: string;
+  href?: string;
+  /** Path under `public/`, e.g. a publication's logo. Name shows as text when absent. */
+  logo?: string;
 }
 
 export interface PageHero {

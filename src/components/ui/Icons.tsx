@@ -151,12 +151,12 @@ export function ScreenIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
-export function StageIcon({ className = "h-4 w-4" }: IconProps) {
+export function MusicIcon({ className = "h-4 w-4" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
-      <path d="M3.5 18.5h17" strokeLinecap="round" />
-      <path d="M5.5 18.5V13a6.5 6.5 0 0 1 13 0v5.5" strokeLinejoin="round" />
-      <path d="M9.5 10.3V7M14.5 10.3V7" strokeLinecap="round" />
+      <path d="M9 18V5l12-2v13" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="6" cy="18" r="3" />
+      <circle cx="18" cy="16" r="3" />
     </svg>
   );
 }
@@ -164,10 +164,11 @@ export function StageIcon({ className = "h-4 w-4" }: IconProps) {
 export function FanIcon({ className = "h-4 w-4" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
-      <circle cx="12" cy="12" r="1.6" />
-      <path d="M12 10.4c0-2.6-1.4-5.4-3.8-5.9-1.6-.3-2.3 1.3-1.4 2.6 1 1.6 3.2 2.9 5.2 3.3" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M13.6 12c2.6 0 5.4-1.4 5.9-3.8.3-1.6-1.3-2.3-2.6-1.4-1.6 1-2.9 3.2-3.3 5.2" strokeLinecap="round" strokeLinejoin="round" />
-      <path d="M12 13.6c0 2.6 1.4 5.4 3.8 5.9 1.6.3 2.3-1.3 1.4-2.6-1-1.6-3.2-2.9-5.2-3.3" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M10.8 16.4a6.1 6.1 0 0 1-8.6-7l5.4 1.4a6.1 6.1 0 0 1 7-8.6l-1.4 5.4a6.1 6.1 0 0 1 8.6 7l-5.4-1.4a6.1 6.1 0 0 1-7 8.6l1.4-5.4Z"
+        strokeLinejoin="round"
+      />
+      <circle cx="12" cy="12" r="0.9" fill="currentColor" stroke="none" />
     </svg>
   );
 }
@@ -189,6 +190,17 @@ export function ClipboardIcon({ className = "h-4 w-4" }: IconProps) {
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
       <rect x="5" y="4.5" width="14" height="17" rx="2" />
       <path d="M9 4.5V3.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v1M9 13.5l2 2 4-4.5" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+export function LayoutIcon({ className = "h-4 w-4" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} aria-hidden="true">
+      <rect x="3" y="3" width="7" height="9" rx="1" />
+      <rect x="14" y="3" width="7" height="5" rx="1" />
+      <rect x="14" y="12" width="7" height="9" rx="1" />
+      <rect x="3" y="16" width="7" height="5" rx="1" />
     </svg>
   );
 }

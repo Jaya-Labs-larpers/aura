@@ -24,11 +24,20 @@ export default function EventsPage() {
         <EventHero
           title={intro.title}
           slot={intro.slides[0]}
-          className="h-[42svh] min-h-[200px] sm:h-[48svh] md:h-[60svh] md:min-h-[320px] max-md:[@media(max-height:850px)]:h-[28svh] max-md:[@media(max-height:850px)]:min-h-[140px]"
+          className="min-h-[140px] flex-1 md:h-[60svh] md:min-h-[320px] md:flex-none"
         />
         <IntroCopy />
       </div>
-      <EventSplit {...spaces.buyout} className="z-10" />
+      <EventSplit
+        {...spaces.buyout}
+        className="z-10"
+        actions={
+          <div className="mt-6">
+            <p className="text-pretty text-cream">{spaces.buyout.tagline}</p>
+            <EventActions enquire={spaces.buyout.enquire} />
+          </div>
+        }
+      />
       {spaces.items.map((space, i) => (
         <EventSplit key={space.value} {...space} flip={i % 2 === 0} />
       ))}
@@ -40,35 +49,30 @@ export default function EventsPage() {
 }
 
 /**
- * Below the hero, laid out like Zuma's private dining intro: a short section
- * heading and lead paragraph on the left, Enquire / Call on the right. On
- * mobile the two stack and `justify-between` pins the bottom group (the
- * second line + CTA) toward the bottom of the screen at the same offset
- * (`pb-8`) as the main page hero's CTA. The lead line runs large on mobile
- * to fill the extra space; the second line moves down to sit right above
- * the CTA instead, so it's rendered twice (once per breakpoint) rather than
- * reflowed with CSS order. Desktop keeps the original two-column grid.
+ * Below the hero, laid out like Zuma's private dining intro. On mobile the
+ * copy and CTAs take only the height they need and the hero photo above
+ * absorbs the rest of the screen, so the CTAs always land inside the first
+ * screen whatever the phone's height; the second line is dropped there (the
+ * buyout section right below says the same). On desktop the lead line runs
+ * the full width so it holds to 3 lines, and the second line and the CTAs
+ * follow it in the same left-aligned column.
  */
 function IntroCopy() {
-  const { heading, body, enquire, brochure, call } = EVENTS.intro;
+  const { body, enquire, brochure, call } = EVENTS.intro;
   return (
-    <section className="flex min-h-0 flex-1 flex-col justify-between gap-6 overflow-hidden px-5 pt-6 pb-8 text-cream sm:gap-8 md:grid md:grid-cols-[3fr_2fr] md:content-center md:justify-normal md:gap-16 md:px-[30px] md:py-12 max-md:[@media(max-height:850px)]:gap-2 max-md:[@media(max-height:850px)]:pt-3 max-md:[@media(max-height:850px)]:pb-5">
+    <section className="flex flex-none flex-col gap-5 px-5 pt-4 pb-6 text-cream md:min-h-0 md:flex-1 md:justify-center md:gap-4 md:overflow-hidden md:px-[30px] md:py-6">
       <div>
-        <p className="text-[15px] font-medium tracking-[0.08em] text-cream/70 sm:text-[16px]">{heading}</p>
-        <p className="mt-4 text-balance font-display text-[clamp(26px,calc(14px+4vw),38px)] leading-[1.2] font-normal tracking-[0.01em] md:mt-3 md:text-[clamp(17px,calc(12px+1.1vw),26px)] md:leading-[1.25] max-md:[@media(max-height:850px)]:mt-2 max-md:[@media(max-height:850px)]:text-[clamp(20px,calc(10px+3vw),28px)] max-md:[@media(max-height:850px)]:leading-[1.15]">
+        <p className="text-pretty font-display text-[clamp(18px,calc(11px+2vw),22px)] leading-[1.35] font-normal tracking-[0.01em] md:text-balance md:text-[clamp(15px,1.45vw,22px)] md:leading-[1.25]">
           {body[0]}
         </p>
-        {body[1] && (
-          <p className="hidden text-pretty text-[15px] leading-[1.47] text-cream/60 md:mt-4 md:block">{body[1]}</p>
-        )}
       </div>
-      <div className="md:pt-2">
+      <div>
         {body[1] && (
-          <p className="mb-4 text-pretty text-[16px] leading-[1.45] text-cream/60 sm:text-[17px] md:hidden max-md:[@media(max-height:850px)]:hidden">
+          <p className="hidden text-pretty text-[15px] leading-[1.47] text-cream/60 md:block">
             {body[1]}
           </p>
         )}
-        <EventActions enquire={enquire} brochure={brochure} call={call} />
+        <EventActions enquire={enquire} brochure={brochure} call={call} className="md:mt-7" />
       </div>
     </section>
   );

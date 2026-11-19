@@ -11,7 +11,7 @@ export const HOME = {
   hero: {
     eyebrow: "Welcome to AURA",
     title: "Welcome to AURA",
-    text: "Mekong Modern Rooftop Dining",
+    text: "Mekong Modern Rooftop Dining in Phnom Penh",
     chips: ["Lunch", "Dinner", "Late drinks"],
     // Cross-fades through the slides in order, one slow Ken Burns zoom on each.
     slides: [
@@ -52,41 +52,41 @@ export const HOME = {
   offers: [
     {
       eyebrow: "Private Events",
-      title: "Host your private event on Bassac Lane's best rooftop.",
-      body: ["Buffet spreads, open-air seating and the charcoal grill, yours for the night."],
+      title: "Host your private event atop Bassac Lane.",
+      body: ["Buffet spreads and the charcoal grill, all yours."],
       slot: {
         label: "Guests posing for photos at a private rooftop event at AURA",
         photo: "events/private-event-rooftop-party.jpg",
       },
-      cta: { label: "Enquire", href: "/events" },
+      cta: { label: "Enquire", href: "/events#enquire" },
       cta2: { label: "Explore the Event Space", href: "/events" },
     },
     {
       eyebrow: "VIP Groups",
-      title: "Give your group an unforgettable Mekong Modern experience.",
-      body: ["Reserved seating, shareable plates and the charcoal grill, set up for your whole group."],
+      title: "Give your group its own Mekong Modern night.",
+      body: ["Reserved seating and shareable plates for your whole group."],
       slot: {
         label: "Guests celebrating at a private party at AURA",
         photo: "site/private-event-celebration.jpg",
         mobilePosition: "right",
       },
-      cta: { label: "Reserve Your Group", href: "/events" },
+      cta: { label: "Reserve Your Group", href: "/events#enquire" },
       cta2: { label: "View Group Perks", href: "/events" },
     },
     {
       eyebrow: "New Year's Eve",
-      title: "Watch the fireworks from the heart of Bassac Lane.",
-      body: ["Festive sharing plates and cocktails, among the plants high above Bassac Lane."],
+      title: "Watch the fireworks from Bassac Lane.",
+      body: ["Festive sharing plates and cocktails above Bassac Lane."],
       slot: { label: "Guests toasting at a festive celebration at AURA", photo: "events/14-meeting-and-event.jpg" },
-      cta: { label: "Book Now", href: "/reservation" },
+      cta: { label: "Book Now", href: "/events#enquire" },
       cta2: { label: "See NYE Highlights", href: "/events" },
     },
     {
       eyebrow: "Birthday Nights",
       title: "Give your birthday its own aura.",
-      body: ["Balloon arches, a candle-lit plate and a toast around the whole table."],
+      body: ["Balloon arches, a candle-lit plate and a toast."],
       slot: { label: "Staff presenting a birthday celebration at AURA", photo: "events/32-meeting-and-event.jpg" },
-      cta: { label: "Plan Your Birthday", href: "/reservation" },
+      cta: { label: "Plan Your Birthday", href: "/events#enquire" },
       cta2: { label: "Peek at the Setup", href: "/events" },
     },
   ] satisfies Feature[],
@@ -113,7 +113,7 @@ export const HOME = {
         position: "50% 85%",
         title: "Craft Cocktails with Khmer Soul",
         body: ["Taste our signatures - Khmer heritage with cosmopolitan twist. Poured from local award-winning distilleries with native botanicals like lemongrass and kampot pepper, echoing the spirit of modern Phnom Penh."],
-        cta: { label: "Discover our signature Cocktails", href: "/menu#menu-signature-cocktail" },
+        cta: { label: "Discover our Signature Cocktails", href: "/menu#menu-signature-cocktail" },
       },
       {
         label: "Grilled tiger prawns platter with garlic butter, plated rooftop at AURA",

@@ -319,6 +319,8 @@
 .ground {
   position: absolute;
   inset: 0;
+  /* Clip the oversized ::after here, so it never widens the section. */
+  overflow: clip;
   pointer-events: none;
 }
 .ground::before,

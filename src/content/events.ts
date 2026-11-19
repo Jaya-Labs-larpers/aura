@@ -11,8 +11,7 @@ const spaces = [
   {
     value: "pavilion",
     title: "AURA Pavilion",
-    tags: [`Up${NBSP}to${NBSP}25*`, "Air‑conditioned", "KTV", `TV${NBSP}Screen${NBSP}(75")`, `Custom${NBSP}Lighting`],
-    capacityNote: "*Standing capacity to be confirmed.",
+    tags: [`Up${NBSP}to${NBSP}25${NBSP}seated`, "Air‑conditioned", "KTV", `TV${NBSP}Screen${NBSP}(75")`, `Custom${NBSP}Lighting`],
     body: [
       `Our principal indoor private room, tucked away from the bustle. Set it as one long table or in cabaret-style clusters, with a screen for presentations and karaoke for later in the night.`,
     ],
@@ -26,7 +25,7 @@ const spaces = [
   {
     value: "terrasse",
     title: "The Terrasse",
-    tags: [`20${NBSP}seated`, `50${NBSP}standing`, "Covered", "Semi‑private"],
+    tags: [`20${NBSP}seated`, "Covered", "Semi‑private"],
     body: [
       "Long tables under a Khmer-timber pergola, just off the main dining floor, with a direct view of the event stage. Private enough for intimate conversations, and it combines seamlessly with the Main Deck for bigger nights.",
     ],
@@ -40,7 +39,7 @@ const spaces = [
   {
     value: "main-deck",
     title: "The Main Deck",
-    tags: [`60${NBSP}seated`, `100${NBSP}standing`, "Semi‑covered", "Fan‑cooled", `Band${NBSP}stage`],
+    tags: [`60${NBSP}seated`, "Semi‑covered", "Fan‑cooled", `Band${NBSP}stage`],
     body: [
       "The heart of AURA: our central dining floor, wrapped around the bar and the live band stage. It is built for bigger nights, with speeches, awards and music on one floor. Table setups are fully customizable to suit your event.",
     ],
@@ -53,7 +52,7 @@ const spaces = [
   {
     value: "upper-rooftop",
     title: "Upper Rooftop",
-    tags: [`41${NBSP}seated`, `80${NBSP}standing`, "Covered", "Fan‑cooled"],
+    tags: [`41${NBSP}seated`, "Covered", "Fan‑cooled"],
     body: [
       "One floor up, two covered wings sit apart from the main floor. Take one for an intimate business function, or both for a team party. If the weather turns, they become the rain plan.",
     ],
@@ -67,10 +66,9 @@ const spaces = [
   {
     value: "bar",
     title: "Bar Area",
-    tags: [`Up${NBSP}to${NBSP}10*`],
-    capacityNote: "*Standing capacity to be confirmed.",
+    tags: [`Up${NBSP}to${NBSP}10${NBSP}seated`, `50${NBSP}standing`],
     body: [
-      "The Main Deck bar, wrapped in greenery and city views. A relaxed, sociable setting built for drinks in hand and easy conversation.",
+      "The Main Deck bar, wrapped in greenery and city views. A relaxed, sociable setting built for drinks in hand and easy conversation, with a mix of bar seating, standing tables and customizable free space to mingle.",
     ],
     bestFor: "Happy hours, networking nights, cocktail receptions",
     slides: [
@@ -82,15 +80,17 @@ const spaces = [
 const buyout = {
   value: "whole-venue",
   title: "The whole venue",
-  tags: [`156${NBSP}seated`, `230${NBSP}standing`],
+  tags: [`160${NBSP}seated`, `250${NBSP}-${NBSP}300${NBSP}standing`],
   body: [
-    `Two levels, five spaces, from intimate dinners to 230${NBSP}standing${NBSP}guests.`,
+    `Two levels, five spaces, from intimate private dining functions to large scale corporate${NBSP}parties.`,
     "Every space on both levels, with the stage, the bar and the kitchen, reserved for your guests alone. Your logo at the door, and no other guests but yours.",
   ],
   slides: [
     { label: "AURA's rooftop restaurant and bar lit up at night, Bassac Lane", photo: "site/hero-slide-2.jpg" },
     { label: "Aerial view of AURA's rooftop restaurant and bar at night, Bassac Lane", photo: "site/hero-slide-3.jpg" },
   ] satisfies Slot[],
+  tagline: `Planning a large company party or celebration? Make the whole venue yours for a special${NBSP}night.`,
+  enquire: "Enquire on Venue Buyout",
 };
 
 const occasions = {
@@ -98,25 +98,21 @@ const occasions = {
   title: "Whatever the occasion",
   items: [
     {
-      icon: "screen",
       title: "Large corporate events",
       text: `Year-end and Christmas parties, festivals and company${NBSP}milestones.`,
       photo: "events/private-event-year-end-party-toast.jpg",
     },
     {
-      icon: "layout",
       title: "Business & networking",
       text: "Client dinners, appreciation nights and industry mixers.",
       photo: "events/private-event-bubbles-networking.png",
     },
     {
-      icon: "karaoke",
       title: "Team celebrations",
       text: "Welcome and farewell parties, onboarding and recruitment days.",
       photo: "events/private-event-team-dinner-table.jpg",
     },
     {
-      icon: "camera",
       title: "Promotional events",
       text: `Product launches, brand activations and${NBSP}announcements.`,
       photo: "events/private-event-grab-sangkran-night.jpg",
@@ -138,14 +134,14 @@ const included = {
     { icon: "valet", title: "Free Valet Parking", text: `A hassle‑free${NBSP}arrival` },
     { icon: "screen", title: "Flat Screen", text: "Large flat screen, for presentations & videos" },
     { icon: "planner", title: "Dedicated Event Planner", text: "Yours from start to finish" },
-    { icon: "sound", title: "Hi-Fi sound system", text: `Speakers and a${NBSP}microphone` },
-    { icon: "layout", title: "Customizable layout", text: `Your layout, plus a check-in${NBSP}desk` },
+    { icon: "sound", title: "Hi-Fi Sound System", text: `Speakers and a${NBSP}microphone` },
+    { icon: "layout", title: "Customizable Layout", text: `Your layout, plus a check-in${NBSP}desk` },
     { icon: "camera", title: "Event Photography", text: "Shots of the night to keep" },
     { icon: "karaoke", title: "In-House Karaoke (KTV)", text: `In the AURA${NBSP}Pavilion` },
     { icon: "styling", title: "Elegant Table Styling", text: `Decorative dining${NBSP}setting` },
-    { icon: "menus", title: "Curated Menus & Cards", text: "Personalised for each guest" },
+    { icon: "menus", title: "Custom Menu & Place Cards", text: "Personalised for each guest" },
     { icon: "signage", title: "Custom Logo Signage", text: `Your logo at${NBSP}the${NBSP}entrance` },
-    { icon: "lighting", title: "Personalised Venue Lighting", text: `The venue lit in${NBSP}your${NBSP}colours` },
+    { icon: "lighting", title: "Custom LED Venue Lighting", text: `The venue lit in${NBSP}your${NBSP}colours` },
   ] satisfies EventGridItem[],
 };
 
@@ -153,24 +149,22 @@ export const EVENTS = {
   meta: {
     title: "Private Events",
     description:
-      "Private dining, celebrations and corporate events at AURA, a rooftop garden restaurant above Bassac Lane in Phnom Penh, for up to 156 seated or 230 standing guests.",
+      "Private dining, celebrations and corporate events at AURA, a rooftop garden restaurant above Bassac Lane in Phnom Penh, for up to 160 seated or 250-300 standing guests.",
   },
   intro: {
     title: "Private Events",
-    // Zuma-style intro: a short section heading, then one short paragraph.
-    heading: "Corporate & Private Events",
     body: [
-      `From corporate and social luncheons and brunches to cocktail receptions, private dinners and celebrations, AURA's indoor and outdoor spaces adapt to every${NBSP}occasion.`,
-      `Full restaurant buyouts are available, and we also provide bespoke catering for private homes and${NBSP}events.`,
+      `At AURA, we craft private events that leave a lasting mark on every guest. From cocktail receptions and corporate parties to milestone celebrations to networking events, our indoor & open-air spaces and dedicated events team adapt to every occasion — a night of warm, Khmer-rooted hospitality in the heart of Phnom Penh's${NBSP}CBD.`,
+      `Full venue buyouts available. Check out our unique spaces${NBSP}below.`,
     ],
     slides: [
-      { label: "Guests celebrating New Year's countdown with champagne under AURA's neon sign", photo: "events/new-year-countdown-toast.png" },
+      { label: "Guests mingling at a private garden party at AURA, strung with colourful bunting", photo: "events/private-event-garden-party.jpg" },
       { label: "Guests celebrating at a private party at AURA", photo: "site/private-event-celebration.jpg", mobilePosition: "right" },
       { label: "Guests toasting at a festive celebration at AURA", photo: "events/14-meeting-and-event.jpg" },
       { label: "Staff presenting a birthday celebration at AURA", photo: "events/32-meeting-and-event.jpg" },
     ] satisfies Slot[],
     enquire: "Enquire",
-    brochure: "Brochure",
+    brochure: "View Brochure",
     call: "Call Now",
   },
   spaces: {

@@ -3,8 +3,6 @@
 import { useEffect, useRef } from "react";
 import type { OccasionCard } from "@/content/types";
 import { Eyebrow } from "@/components/ui/Buttons";
-import { ICONS } from "@/components/sections/EventGrid";
-import { IconBadge } from "@/components/ui/IconBadge";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import { prefersReducedMotion } from "@/lib/scroll";
@@ -21,7 +19,7 @@ interface OccasionStripProps {
 /**
  * The Events page's "Whatever the occasion" grid, rebuilt as `PhotoStrip`'s
  * endless drifting carousel: same loop/drag/hover mechanics, but each card
- * carries its own photo with the icon and copy overlaid, bottom-anchored
+ * carries its own photo with the copy overlaid, bottom-anchored
  * like `MediaCard`'s caption.
  */
 export function OccasionStrip({ eyebrow, title, text, items, speed = 0.22 }: OccasionStripProps) {
@@ -105,7 +103,7 @@ export function OccasionStrip({ eyebrow, title, text, items, speed = 0.22 }: Occ
   }, [speed]);
 
   return (
-    <section className="relative overflow-hidden py-[clamp(60px,calc(-8.38px+8.9153vw),120px)] text-cream">
+    <section className="relative overflow-clip py-[clamp(60px,calc(-8.38px+8.9153vw),120px)] text-cream">
       <div className="ground" aria-hidden />
       <Reveal variant="fade" className="relative mx-auto max-w-2xl px-5 text-center">
         <Eyebrow>{eyebrow}</Eyebrow>
@@ -132,31 +130,25 @@ export function OccasionStrip({ eyebrow, title, text, items, speed = 0.22 }: Occ
         className="relative mt-12 cursor-grab touch-pan-y select-none data-dragging:cursor-grabbing"
       >
         <div ref={track} className="flex w-max gap-4 will-change-transform">
-          {[...items, ...items].map((item, i) => {
-            const Icon = item.icon && ICONS[item.icon];
-            return (
-              <div
-                key={i}
-                aria-hidden={i >= items.length || undefined}
-                className="group relative aspect-[5/4] w-[72vw] shrink-0 overflow-hidden bg-moss sm:w-[44vw] lg:w-[34vw] lg:max-w-[560px]"
-              >
-                <Photo
-                  slot={{ label: item.title, photo: item.photo, position: item.position }}
-                  sizes="(min-width: 1024px) min(34vw, 560px), (min-width: 640px) 44vw, 72vw"
-                  bare
-                  className="h-full w-full transition-transform duration-1000 ease-out-expo group-hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-jungle/90 via-jungle/25 to-transparent" />
-                <div className="absolute inset-x-0 bottom-0 flex flex-col gap-3 p-5 md:p-6">
-                  {Icon && <IconBadge icon={Icon} />}
-                  <div>
-                    <p className="font-display text-xl leading-tight text-cream md:text-2xl">{item.title}</p>
-                    <p className="mt-1.5 text-pretty text-[14px] leading-[1.45] text-cream/70">{item.text}</p>
-                  </div>
-                </div>
+          {[...items, ...items].map((item, i) => (
+            <div
+              key={i}
+              aria-hidden={i >= items.length || undefined}
+              className="group relative aspect-[5/4] w-[72vw] shrink-0 overflow-hidden bg-moss sm:w-[44vw] lg:w-[34vw] lg:max-w-[560px]"
+            >
+              <Photo
+                slot={{ label: item.title, photo: item.photo, position: item.position }}
+                sizes="(min-width: 1024px) min(34vw, 560px), (min-width: 640px) 44vw, 72vw"
+                bare
+                className="h-full w-full transition-transform duration-1000 ease-out-expo group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-jungle/90 via-jungle/25 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
+                <p className="truncate font-display text-xl leading-tight text-cream md:text-2xl">{item.title}</p>
+                <p className="mt-1.5 truncate text-[14px] leading-[1.45] text-cream/70">{item.text}</p>
               </div>
-            );
-          })}
+            </div>
+          ))}
         </div>
       </div>
     </section>

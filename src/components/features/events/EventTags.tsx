@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
 
 /**
  * Matches a capacity/feature tag to its icon (capacity, air-conditioned, KTV,
- * presentation screen, covered, fan-cooled, band stage → music notes, custom
+ * screen/TV, covered, fan-cooled, band stage → music notes, custom
  * lighting, semi-private/private, outdoor).
  * Unrecognised tags render as text only.
  */
@@ -17,7 +17,7 @@ function iconFor(tag: string): BadgeIcon | null {
   if (t.startsWith("up to") || t.includes("seated") || t.includes("standing")) return UsersIcon;
   if (t.includes("air-conditioned")) return SnowflakeIcon;
   if (t.includes("ktv")) return MicIcon;
-  if (t.includes("screen")) return ScreenIcon;
+  if (t.includes("screen") || t.includes(" tv ") || t.endsWith(" tv")) return ScreenIcon;
   if (t.includes("covered")) return UmbrellaIcon;
   if (t.includes("fan")) return FanIcon;
   if (t.includes("stage")) return MusicIcon;

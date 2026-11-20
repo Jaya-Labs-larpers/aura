@@ -117,7 +117,7 @@ export function EventEnquiry({
   return (
     <section
       id={ENQUIRE_ID}
-      className="relative flex min-h-dvh scroll-mt-20 flex-col justify-center overflow-hidden bg-glaze px-5 py-10 text-ink sm:py-12 md:min-h-[calc(100dvh-4rem)] md:px-6 md:py-10"
+      className="relative flex min-h-dvh scroll-mt-20 flex-col justify-center overflow-hidden bg-glaze px-6 py-10 text-ink sm:py-12 md:min-h-[calc(100dvh-4rem)] md:px-8 md:py-10"
     >
       <LeafTone clear="radial-gradient(ellipse 60% 65% at 50% 48%, transparent 38%, #000 94%)" />
       <div className="relative mx-auto w-full max-w-[81rem]">
@@ -154,7 +154,7 @@ export function EventEnquiry({
               <div className="flex flex-col gap-5 md:gap-4">
                 <Eyebrow className="mb-4 text-[14px] font-semibold tracking-[0.18em] opacity-100">{columns.details}</Eyebrow>
 
-                <div className="grid grid-cols-2 items-end gap-4">
+                <div className="grid grid-cols-[3fr_2fr] items-end gap-4">
                   <Field label="Date">
                     <DatePicker
                       ref={dateFieldRef}

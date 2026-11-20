@@ -150,15 +150,13 @@ export const CONTACT_PAGE = {
     title: "Contact",
     description: "Find AURA Phnom Penh: address, opening hours, reservations, gift vouchers and careers.",
   },
-  hero: { slot: { label: "Contact photo", photo: "venue/02-venue-image.jpg" } satisfies Slot },
+  hero: { slot: { label: "Contact photo", photo: "site/contact-rooftop-dining.webp" } satisfies Slot },
   findUs: [
     {
       title: "Find Us",
       lines: [
         CONTACT.addressLines[0],
         CONTACT.addressLines[1],
-        [{ text: CONTACT.phone, href: CONTACT.phoneHref }],
-        [{ text: CONTACT.email, href: `mailto:${CONTACT.email}` }],
         "Arriving by car? A member of our team is at the entrance to help you park.",
       ],
       actions: [
@@ -203,7 +201,13 @@ export const CONTACT_PAGE = {
       lines: [["For press and media enquiries, please write to us at ", { text: CONTACT.email, href: `mailto:${CONTACT.email}` }, "."]],
     },
   ] satisfies ContactInfoItem[],
-  map: { slot: { label: "Map: AURA on Bassac Lane, BKK1" } satisfies Slot },
+  map: {
+    slot: { label: "Map: AURA on Bassac Lane, BKK1" } satisfies Slot,
+    ctas: [
+      { eyebrow: "Private Events", title: "Host something private?", label: "Event Enquiries", href: "/events#enquire" },
+      { eyebrow: "Reservations", title: "Join us for lunch or dinner.", label: "Book a Table" },
+    ],
+  },
   enquiry: {
     title: "Reach out to us",
     text: "We'll be in touch soon.",
@@ -211,7 +215,7 @@ export const CONTACT_PAGE = {
     fields: {
       name: "Full Name",
       email: "Email Address",
-      phone: "Phone Number",
+      subject: "Subject",
       message: "Message",
     },
     placeholders: {
@@ -219,6 +223,7 @@ export const CONTACT_PAGE = {
       email: "Your Email",
       message: "Your message",
     },
+    subjects: ["General Enquiry", "Events & Private Dining", "Press & Media", "Careers", "Feedback"],
     terms: "I agree to the Terms & Conditions",
     submit: "Submit",
     sending: "Sending…",

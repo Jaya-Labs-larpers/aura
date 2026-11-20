@@ -13,14 +13,15 @@ import { prefersReducedMotion } from "@/lib/scroll";
 // the shared underline-style INPUT used for the contact fields — the two field
 // treatments the Céla Vi VIP-table form mixes on a single narrow column.
 const FIELD_BOX =
-  "w-full rounded-xl border border-cream/15 bg-cream/[0.06] px-3.5 py-2 sm:py-2.5 text-[15px] text-cream placeholder:text-cream/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors focus:border-cream/70 focus:bg-cream/[0.1] focus:outline-none focus:ring-0 [color-scheme:dark]";
+  "w-full rounded-lg border border-cream/15 bg-cream/[0.06] px-3 py-1.5 sm:py-2 text-[14px] text-cream placeholder:text-cream/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors focus:border-cream/70 focus:bg-cream/[0.1] focus:outline-none focus:ring-0 [color-scheme:dark]";
 
 // Time shares an icon-left, chevron-right treatment on top of FIELD_BOX.
-const FIELD_BOX_ICON = cn(FIELD_BOX, "appearance-none pl-10 pr-9");
+const FIELD_BOX_ICON = cn(FIELD_BOX, "appearance-none pl-9 pr-8");
 
 // Side-by-side segmented toggle for the venue choice (Indoor / Outdoor) — a pair
 // of buttons in one row instead of a dropdown, to save vertical space.
-const TOGGLE_BTN = "flex h-full w-full items-center justify-center rounded-lg border px-3.5 py-2 sm:py-2.5 text-[15px] font-medium transition-colors";
+const TOGGLE_BTN =
+  "flex h-full w-full items-center justify-center rounded-lg border px-3 py-1.5 sm:py-2 text-[14px] font-medium transition-colors";
 
 // Small pill radios (Mobile / WhatsApp / Telegram): the Events form's contact-method pills at this form's scale.
 const PILL =
@@ -141,9 +142,9 @@ export function BookingForm() {
   if (summary) return <Confirmation summary={summary} onReset={() => setSummary(null)} />;
 
   return (
-    <form onSubmit={onSubmit} className="space-y-2 sm:space-y-3">
+    <form onSubmit={onSubmit} className="space-y-3 sm:space-y-4">
       <Field label={RESERVATION.spaceLabel}>
-        <div className="mt-1 grid grid-cols-2 gap-2">
+        <div className="mt-1.5 grid grid-cols-2 gap-2">
           {RESERVATION.spaces.map((option) => (
             <button
               key={option.value}
@@ -152,7 +153,9 @@ export function BookingForm() {
               onClick={() => setSpace(option.value)}
               className={cn(
                 TOGGLE_BTN,
-                space === option.value ? "border-cream bg-cream text-jungle" : "border-current/25 hover:border-current/50",
+                space === option.value
+                  ? "border-cream bg-cream text-jungle"
+                  : "border-current/25 hover:border-forest hover:bg-forest hover:text-cream",
               )}
             >
               {option.label}
@@ -171,7 +174,7 @@ export function BookingForm() {
 
         <Field label="Time">
           <div className="relative mt-1">
-            <ClockIcon className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 opacity-60" />
+            <ClockIcon className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 opacity-60" />
             <select name="time" required defaultValue="" className={FIELD_BOX_ICON}>
               <option value="" disabled className="bg-jungle">
                 Select
@@ -182,7 +185,7 @@ export function BookingForm() {
                 </option>
               ))}
             </select>
-            <ChevronIcon className="pointer-events-none absolute top-1/2 right-3.5 h-3.5 w-3.5 -translate-y-1/2 opacity-60" />
+            <ChevronIcon className="pointer-events-none absolute top-1/2 right-3 h-3.5 w-3.5 -translate-y-1/2 opacity-60" />
           </div>
         </Field>
       </div>
@@ -196,24 +199,26 @@ export function BookingForm() {
         </Field>
       </div>
 
-      <fieldset>
-        <legend className="text-[11px] font-medium tracking-[0.2em] uppercase opacity-60">Reach me on</legend>
-        <div className="mt-2 flex flex-wrap gap-2">
-          {RESERVATION.contactMethods.map((method) => (
-            <label key={method} className={PILL}>
-              <input
-                type="radio"
-                name="contactMethod"
-                value={method}
-                checked={contact === method}
-                onChange={() => setContact(method)}
-                className="sr-only"
-              />
-              {method}
-            </label>
-          ))}
-        </div>
-      </fieldset>
+      <div className="border-t border-cream/10 pt-3 sm:pt-4">
+        <fieldset>
+          <legend className="text-[11px] font-medium tracking-[0.2em] uppercase opacity-60">Reach me on</legend>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {RESERVATION.contactMethods.map((method) => (
+              <label key={method} className={PILL}>
+                <input
+                  type="radio"
+                  name="contactMethod"
+                  value={method}
+                  checked={contact === method}
+                  onChange={() => setContact(method)}
+                  className="sr-only"
+                />
+                {method}
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      </div>
 
       <div className="grid grid-cols-2 gap-3">
         <Field label="Full name">
@@ -275,7 +280,7 @@ function ReserveSubmit({ loading }: { loading: boolean }) {
     <button
       type="submit"
       disabled={loading}
-      className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-cream bg-cream px-7 text-[13px] font-medium text-jungle transition-colors duration-500 ease-out-expo hover:border-forest hover:bg-forest hover:text-cream disabled:cursor-wait disabled:opacity-70 sm:h-11"
+      className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-cream bg-cream px-7 text-[13px] font-medium text-jungle transition-colors duration-500 ease-out-expo hover:border-bloom hover:bg-bloom hover:text-cream disabled:cursor-wait disabled:opacity-70 sm:h-11"
     >
       {loading && <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />}
       {loading ? RESERVATION.sending : RESERVATION.submit}

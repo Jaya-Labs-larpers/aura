@@ -11,7 +11,7 @@ const spaces = [
   {
     value: "pavilion",
     title: "AURA Pavilion",
-    tags: [`Up${NBSP}to${NBSP}25${NBSP}seated`, "Air‑conditioned", "KTV", `TV${NBSP}Screen${NBSP}(75")`, `Custom${NBSP}Lighting`],
+    tags: [`Up${NBSP}to${NBSP}25${NBSP}seated`, "Air‑conditioned", "KTV", `Large${NBSP}LED${NBSP}TV${NBSP}(75")`, `Custom${NBSP}Lighting`],
     body: [
       `Our principal indoor private room, tucked away from the bustle. Set it as one long table or in cabaret-style clusters, with a screen for presentations and karaoke for later in the night.`,
     ],
@@ -158,7 +158,7 @@ export const EVENTS = {
       `Full venue buyouts available. Check out our unique spaces${NBSP}below.`,
     ],
     slides: [
-      { label: "Guests mingling at a private garden party at AURA, strung with colourful bunting", photo: "events/private-event-garden-party.jpg" },
+      { label: "Guests mingling at a private garden party at AURA, strung with colourful bunting", photo: "events/private-event-garden-party.jpg", position: "center 30%" },
       { label: "Guests celebrating at a private party at AURA", photo: "site/private-event-celebration.jpg", mobilePosition: "right" },
       { label: "Guests toasting at a festive celebration at AURA", photo: "events/14-meeting-and-event.jpg" },
       { label: "Staff presenting a birthday celebration at AURA", photo: "events/32-meeting-and-event.jpg" },

@@ -44,7 +44,7 @@ export function ReservationOverlay() {
       aria-hidden={!open}
       inert={!open}
       className={cn(
-        "fixed inset-0 z-[60] overflow-hidden bg-forest text-cream transition-[clip-path] duration-700 ease-in-out-quart",
+        "fixed inset-0 z-[60] overflow-hidden bg-jungle text-cream transition-[clip-path] duration-700 ease-in-out-quart",
         open ? "[clip-path:inset(0_0_0_0)]" : "pointer-events-none [clip-path:inset(0_0_100%_0)]",
       )}
     >

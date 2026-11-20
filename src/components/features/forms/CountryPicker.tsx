@@ -15,7 +15,7 @@ const hideOnError = (event: SyntheticEvent<HTMLImageElement>) => {
 };
 
 // Shown first, in this order, before the alphabetical list — AURA's main guest markets.
-const PRIORITY_ISO2 = ["KH", "VN", "SG", "TW", "TH", "LA", "AU", "US", "CN", "CA", "FR", "NZ"];
+const PRIORITY_ISO2 = ["KH", "CN", "VN", "SG", "TW", "TH", "LA", "AU", "US", "CA", "FR"];
 
 interface CountryPickerProps {
   name: string;
@@ -185,7 +185,7 @@ export function CountryPicker({ name, countries, value, onChange }: CountryPicke
                 role="listbox"
                 id="country-picker-listbox"
                 aria-label="Countries"
-                className="max-h-64 overflow-y-auto p-1.5 [scrollbar-width:thin] [scrollbar-color:rgba(16,35,30,0.3)_transparent]"
+                className="max-h-64 overflow-y-auto p-1.5 mb-1.5 [scrollbar-width:thin] [scrollbar-color:rgba(16,35,30,0.3)_transparent]"
               >
                 {filtered.length === 0 && <p className="px-3 py-4 text-center text-[13px] opacity-60">No countries found</p>}
                 {filtered.map((country, index) => (

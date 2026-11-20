@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useReservation } from "@/components/features/reservation/ReservationProvider";
 import { Pill, PillButton } from "@/components/ui/Buttons";
 import { ChevronIcon } from "@/components/ui/Icons";
@@ -48,15 +48,23 @@ function Actions({ actions }: { actions?: readonly ContactAction[] }) {
             </Pill>
           );
         }
+        const isChat = action.label === "WhatsApp" || action.label === "Telegram";
         return (
           <a
             key={action.label}
             href={action.href}
             target={action.external ? "_blank" : undefined}
             rel={action.external ? "noreferrer" : undefined}
-            className="text-[13px] font-medium tracking-wide underline underline-offset-4 decoration-cream/40 hover:decoration-cream"
+            className={cn(
+              "group relative inline-block pb-1 text-[13px] font-medium tracking-wide text-cream transition-colors duration-500 ease-out-expo after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-current after:opacity-35",
+              !isChat && "hover:text-bloom",
+            )}
           >
             {action.label}
+            <span
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-current transition-transform duration-500 ease-out-expo group-hover:scale-x-100"
+            />
           </a>
         );
       })}
@@ -69,8 +77,19 @@ function Actions({ actions }: { actions?: readonly ContactAction[] }) {
  * open on load. Height animates via the grid-template-rows trick so the
  * section can grow past one screen without clipping or scrolling.
  */
-export function ContactAccordion({ items }: { items: readonly ContactInfoItem[] }) {
+export function ContactAccordion({
+  items,
+  onOpenChange,
+}: {
+  items: readonly ContactInfoItem[];
+  /** Fires whenever a panel opens or closes, e.g. to zoom a related photo. */
+  onOpenChange?: (open: boolean) => void;
+}) {
   const [openIndex, setOpenIndex] = useState(0);
+
+  useEffect(() => {
+    onOpenChange?.(openIndex !== -1);
+  }, [openIndex, onOpenChange]);
 
   return (
     <div className="flex flex-col">
@@ -106,7 +125,7 @@ export function ContactAccordion({ items }: { items: readonly ContactInfoItem[] 
               )}
             >
               <div className="min-h-0 overflow-hidden">
-                <div className="-mt-2 flex flex-col gap-2 pb-6 text-[15px] leading-[22px] text-cream/60">
+                <div className="flex flex-col gap-2 pb-6 text-[15px] leading-[22px] text-cream/60">
                   {item.lines.map((line, lineIndex) => (
                     <Line key={lineIndex} line={line} />
                   ))}

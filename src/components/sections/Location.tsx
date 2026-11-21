@@ -1,13 +1,13 @@
 "use client";
 
 import Image from "next/image";
-import { useCallback, useRef } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import type { Link, Slot } from "@/content/types";
 import { CONTACT, HOURS, SITE } from "@/content/site";
 import { Eyebrow, Pill } from "@/components/ui/Buttons";
 import { CORNER, Placeholder, SlotCaption } from "@/components/ui/Placeholder";
 import { Photo, hasPhoto } from "@/components/ui/Photo";
-import { useScrollProgress } from "@/lib/scroll";
+import { clamp, prefersReducedMotion, subscribeScroll, useScrollProgress } from "@/lib/scroll";
 
 interface LocationProps {
   eyebrow: string;
@@ -20,17 +20,30 @@ interface LocationProps {
 /**
  * Full-bleed aerial photo that zooms in on scroll. A glaze panel sits
  * bottom left: the Tripadvisor award badge and Google rating, then
- * address/hours/getting-up/directions.
+ * address/hours/getting-up/directions. As the reserve card and footer
+ * (#reserve-close) slide up over the pinned photo, the panel rises with them,
+ * keeping its bottom padding as a gap, and leaves the top as they settle.
  */
 export function Location({ eyebrow, title, slot, cta, gettingUp }: LocationProps) {
   const section = useRef<HTMLElement>(null);
   const media = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
 
   const onFrame = useCallback((progress: number) => {
     const scale = 1 + progress * 0.22;
     if (media.current) media.current.style.transform = `scale(${scale})`;
   }, []);
   useScrollProgress(section, onFrame);
+
+  useEffect(() => {
+    const close = document.getElementById("reserve-close");
+    if (!close || prefersReducedMotion()) return;
+    return subscribeScroll(() => {
+      const vh = window.innerHeight;
+      const push = clamp(vh - close.getBoundingClientRect().top, 0, vh);
+      if (panel.current) panel.current.style.transform = `translateY(${-push}px)`;
+    });
+  }, []);
 
   const ta = SITE.tripadvisor;
   const google = SITE.rating;
@@ -55,7 +68,7 @@ export function Location({ eyebrow, title, slot, cta, gettingUp }: LocationProps
           {title}
         </h2>
 
-        <div>
+        <div ref={panel} className="will-change-transform">
           <div className="grid gap-6 bg-glaze px-6 py-6 text-ink shadow-[0_4px_24px_rgba(4,32,26,0.35)] md:grid-cols-[auto_1fr] md:items-center md:gap-10 md:px-10 md:py-8">
             <div className="flex items-center gap-6 border-b border-ink/15 pb-5 md:border-b-0 md:border-r md:pb-0 md:pr-10">
               <a href={ta.href} target="_blank" rel="noreferrer" className="shrink-0 transition-opacity duration-500 ease-out-expo hover:opacity-80">

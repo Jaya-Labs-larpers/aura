@@ -149,7 +149,7 @@ export function EventEnquiry({
           ) : (
             <form
               onSubmit={onSubmit}
-              className="mt-8 grid grid-cols-1 gap-y-8 sm:mt-10 md:mt-9 md:grid-cols-[0.7fr_1.3fr_1fr] md:gap-x-6 md:gap-y-0"
+              className="mt-8 grid grid-cols-1 gap-y-8 sm:mt-10 md:mt-9 md:grid-cols-[0.7fr_1.3fr_0.7fr] md:gap-x-6 md:gap-y-0 md:px-8"
             >
               <div className="flex flex-col gap-5 md:gap-4">
                 <Eyebrow className="mb-4 text-[14px] font-semibold tracking-[0.18em] opacity-100">{columns.details}</Eyebrow>

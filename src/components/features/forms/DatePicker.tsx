@@ -32,7 +32,7 @@ const parseIso = (iso: string) => {
 const formatDisplay = (iso: string) => {
   const date = parseIso(iso);
   if (!date) return "";
-  return `${WEEKDAY_SHORT[date.getDay()]} ${date.getDate()} ${MONTH_SHORT[date.getMonth()]} ${date.getFullYear()}`;
+  return `${WEEKDAY_SHORT[date.getDay()]}, ${date.getDate()} ${MONTH_SHORT[date.getMonth()]} ${date.getFullYear()}`;
 };
 
 // Mon-start 6x7 grid, padded with the adjacent months' days so the height never shifts.

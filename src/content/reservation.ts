@@ -12,10 +12,9 @@ export const RESERVATION = {
     { value: "outdoor", label: "Outdoor" },
   ],
   contactMethods: ["Mobile", "WhatsApp", "Telegram"],
-  dietary: {
-    label: "Any dietary restrictions or allergies?",
-    detailLabel: "Please list them",
-    placeholder: "e.g. nut allergy, vegetarian, no pork",
+  notes: {
+    label: "Message (optional)",
+    placeholder: "e.g. nut allergy, vegetarian, seating preference, occasion…",
   },
   submit: "Submit Booking Request",
   sending: "Sending…",

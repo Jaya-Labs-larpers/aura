@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { DatePicker } from "@/components/features/forms/DatePicker";
 import { Field, INPUT, fakeSubmit } from "@/components/features/forms/Field";
 import { ChevronIcon, ClockIcon } from "@/components/ui/Icons";
@@ -72,35 +72,12 @@ interface Summary {
   email: string;
 }
 
-// Reveal with a height/opacity transition; skipped entirely under reduced motion.
-function Disclosure({ children }: { children: ReactNode }) {
-  const reducedMotion = prefersReducedMotion();
-  const [visible, setVisible] = useState(reducedMotion);
-  useEffect(() => {
-    if (reducedMotion) return;
-    const id = requestAnimationFrame(() => setVisible(true));
-    return () => cancelAnimationFrame(id);
-  }, [reducedMotion]);
-  return (
-    <div
-      className={cn(
-        "overflow-hidden",
-        !reducedMotion && "transition-[opacity,max-height] duration-500 ease-out-expo",
-        visible ? "max-h-24 opacity-100" : "max-h-0 opacity-0",
-      )}
-    >
-      {children}
-    </div>
-  );
-}
-
 export function BookingForm() {
   const clock = useSyncExternalStore(subscribeClock, clockSnapshot, () => "");
   const [today = "", nowMinutes = "0"] = clock.split(" ");
   const [date, setDate] = useState("");
   const [space, setSpace] = useState<string>(RESERVATION.spaces[0].value);
   const [contact, setContact] = useState("");
-  const [dietary, setDietary] = useState(false);
   const [loading, setLoading] = useState(false);
   const [summary, setSummary] = useState<Summary | null>(null);
   const selectedDate = date || today;
@@ -135,7 +112,6 @@ export function BookingForm() {
       setDate("");
       setSpace(RESERVATION.spaces[0].value);
       setContact("");
-      setDietary(false);
     });
   };
 
@@ -236,36 +212,8 @@ export function BookingForm() {
         </Field>
       </div>
 
-      <div>
-        <label className="group flex cursor-pointer items-center gap-3 py-1 text-[14px]">
-          <input
-            type="checkbox"
-            name="dietary"
-            checked={dietary}
-            onChange={(event) => setDietary(event.target.checked)}
-            className="peer sr-only"
-          />
-          <span
-            aria-hidden="true"
-            className="flex h-4 w-4 shrink-0 items-center justify-center rounded-sm border border-cream/40 transition-colors duration-300 group-hover:border-cream peer-checked:border-cream peer-checked:bg-cream peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-bloom [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100"
-          >
-            <svg viewBox="0 0 16 16" className="h-3 w-3 text-jungle transition-opacity" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M3.5 8.5l3 3 6-7" />
-            </svg>
-          </span>
-          <span className="opacity-85">{RESERVATION.dietary.label}</span>
-        </label>
-        {dietary && (
-          <Disclosure>
-            <Field label={RESERVATION.dietary.detailLabel}>
-              <input type="text" name="dietaryDetail" required placeholder={RESERVATION.dietary.placeholder} className={INPUT} />
-            </Field>
-          </Disclosure>
-        )}
-      </div>
-
-      <Field label="Special requests (optional)">
-        <textarea name="requests" rows={1} placeholder="Occasions, seating, timing…" className={TEXTAREA} />
+      <Field label={RESERVATION.notes.label}>
+        <textarea name="notes" rows={2} placeholder={RESERVATION.notes.placeholder} className={TEXTAREA} />
       </Field>
 
       <ReserveSubmit loading={loading} />

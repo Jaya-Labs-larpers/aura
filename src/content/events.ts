@@ -13,7 +13,7 @@ const spaces = [
     title: "AURA Pavilion",
     tags: [`Up${NBSP}to${NBSP}25${NBSP}seated`, "Air‑conditioned", "KTV", `Large${NBSP}LED${NBSP}TV${NBSP}(75")`, `Custom${NBSP}Lighting`],
     body: [
-      `Our principal indoor private room, tucked away from the bustle. Set it as one long table or in cabaret-style clusters, with a screen for presentations and karaoke for later in the night.`,
+      `Our principal indoor private room, tucked away from the bustle. Set it as one long table or in cabaret-style clusters, with a 75" LED TV for presentations and karaoke for later in the night.`,
     ],
     bestFor: "Private dining, VIP groups, business dinners, intimate celebrations, karaoke nights, banquets",
     slides: [
@@ -117,6 +117,16 @@ const occasions = {
       text: `Product launches, brand activations and${NBSP}announcements.`,
       photo: "events/private-event-grab-sangkran-night.jpg",
     },
+    {
+      title: "VIP Private Dining",
+      text: `Reserved seating and shareable plates for your whole${NBSP}group.`,
+      photo: "site/private-event-celebration.jpg",
+    },
+    {
+      title: "Birthday Nights",
+      text: `Give your birthday its own${NBSP}aura.`,
+      photo: "events/32-meeting-and-event.jpg",
+    },
   ] satisfies OccasionCard[],
 };
 
@@ -132,7 +142,7 @@ const included = {
   items: [
     { icon: "wifi", title: "Free WiFi", text: "Fast connection for all guests" },
     { icon: "valet", title: "Free Valet Parking", text: `A hassle‑free${NBSP}arrival` },
-    { icon: "screen", title: "Flat Screen", text: "Large flat screen, for presentations & videos" },
+    { icon: "screen", title: `Large${NBSP}LED${NBSP}TV${NBSP}(75")`, text: "For presentations & videos" },
     { icon: "planner", title: "Dedicated Event Planner", text: "Yours from start to finish" },
     { icon: "sound", title: "Hi-Fi Sound System", text: `Speakers and a${NBSP}microphone` },
     { icon: "layout", title: "Customizable Layout", text: `Your layout, plus a check-in${NBSP}desk` },

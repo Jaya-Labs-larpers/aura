@@ -30,7 +30,7 @@ export function EventHero({ title, slot, className }: EventHeroProps) {
       </div>
       {/* Zuma measures 38px from the title's line box to the photo's bottom edge; our masked fade makes the
           visible edge read higher, so the title sits a little further up than Zuma's number alone would. */}
-      <div className="relative px-5 pb-[38px] md:px-[30px] md:pb-[56px]">
+      <div className="relative px-5 py-16 md:pl-16 md:pr-[30px] md:py-24">
         <RevealText
           as="h1"
           text={title}

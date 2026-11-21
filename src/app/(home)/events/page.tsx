@@ -39,7 +39,12 @@ export default function EventsPage() {
         }
       />
       {spaces.items.map((space, i) => (
-        <EventSplit key={space.value} {...space} flip={i % 2 === 0} />
+        <EventSplit
+          key={space.value}
+          {...space}
+          flip={i % 2 === 0}
+          fadeOut={i === spaces.items.length - 1}
+        />
       ))}
       <OccasionStrip {...occasions} />
       <EventGrid {...included} />
@@ -60,7 +65,7 @@ export default function EventsPage() {
 function IntroCopy() {
   const { body, enquire, brochure, call } = EVENTS.intro;
   return (
-    <section className="flex flex-none flex-col gap-5 px-5 pt-4 pb-6 text-cream md:min-h-0 md:flex-1 md:justify-center md:gap-4 md:overflow-hidden md:px-[30px] md:py-6">
+    <section className="flex flex-none flex-col gap-5 px-5 pt-4 pb-6 text-cream md:min-h-0 md:flex-1 md:justify-center md:gap-4 md:overflow-hidden md:pl-16 md:pr-[30px] md:py-6">
       <div>
         <p className="text-pretty font-display text-[clamp(18px,calc(11px+2vw),22px)] leading-[1.35] font-normal tracking-[0.01em] md:text-balance md:text-[clamp(15px,1.45vw,22px)] md:leading-[1.25]">
           {body[0]}

@@ -1,8 +1,11 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useCallback, useRef, type ReactNode } from "react";
 import type { Slot } from "@/content/types";
 import { EventTags } from "@/components/features/events/EventTags";
 import { SplitSlider } from "@/components/features/events/SplitSlider";
 import { cn } from "@/lib/cn";
+import { clamp, useScrollProgress } from "@/lib/scroll";
 
 interface EventSplitProps {
   title: string;
@@ -18,6 +21,8 @@ interface EventSplitProps {
   flip?: boolean;
   /** Buttons under the copy, each spaced like Amazónico's (42px apart). */
   actions?: ReactNode;
+  /** Eases and fades the section out as it scrolls past, the same exit as the Our Story hero into its next section. Set on the last split before `OccasionStrip`. */
+  fadeOut?: boolean;
   className?: string;
 }
 
@@ -28,19 +33,55 @@ interface EventSplitProps {
  * on a desktop screen; below it the photo stacks on top at 26:21. The copy
  * is static (no scroll reveals).
  */
-export function EventSplit({ title, tags, capacityNote, body, bestFor, slides, flip, actions, className }: EventSplitProps) {
+export function EventSplit({
+  title,
+  tags,
+  capacityNote,
+  body,
+  bestFor,
+  slides,
+  flip,
+  actions,
+  fadeOut,
+  className,
+}: EventSplitProps) {
+  const section = useRef<HTMLElement>(null);
+  const media = useRef<HTMLDivElement>(null);
+  const content = useRef<HTMLDivElement>(null);
+
+  const onFrame = useCallback(
+    (_: number, rect: DOMRect) => {
+      if (!fadeOut) return;
+      const out = clamp(-rect.top / rect.height);
+      if (media.current) media.current.style.transform = `translate3d(0, ${out * 30}%, 0)`;
+      if (content.current) {
+        content.current.style.transform = `translate3d(0, ${out * -24}%, 0)`;
+        content.current.style.opacity = String(1 - out * 1.4);
+      }
+    },
+    [fadeOut],
+  );
+  useScrollProgress(section, onFrame);
+
   return (
     <section
+      ref={section}
       className={cn(
         "relative grid overflow-clip text-cream md:min-h-[calc(100svh-4rem)] md:grid-cols-2",
         className,
       )}
     >
       <div className="ground" aria-hidden />
-      <div className={cn("relative aspect-[26/21] overflow-hidden md:aspect-auto", flip && "md:order-2")}>
+      <div
+        ref={media}
+        className={cn("relative aspect-[26/21] overflow-hidden md:aspect-auto", flip && "md:order-2", fadeOut && "will-change-transform")}
+      >
         <SplitSlider slides={slides} />
       </div>
-      <div className="relative flex items-center px-5 py-[68px] md:justify-center md:px-6 md:py-16 lg:px-[30px] lg:py-[90px]">
+      <div
+        ref={content}
+        className="relative flex items-center px-5 py-[68px] will-change-transform md:justify-center md:px-6 md:py-16 lg:px-[30px] lg:py-[90px]"
+      >
         {/* One type scale on every breakpoint; only the column width changes. */}
         <div className="w-full text-[15px] leading-[1.5] text-cream/60 md:max-w-[360px] lg:max-w-[500px]">
           <h2 className="font-display text-[clamp(30px,calc(24px+0.8vw),38px)] leading-[1.2] font-normal tracking-[0.01em] text-balance text-cream">

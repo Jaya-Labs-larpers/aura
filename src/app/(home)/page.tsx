@@ -47,7 +47,7 @@ export default function HomePage() {
           phone included. md:min-h is 100dvh minus the solid header's height
           (py-3 + h-10 button = 4rem), so the close stops flush under the
           header instead of sliding behind it. */}
-      <div className="flex flex-col md:min-h-[calc(100dvh-4rem)]">
+      <div id="reserve-close" className="flex flex-col md:min-h-[calc(100dvh-4rem)]">
         <ReserveCard {...HOME.reserve} />
         <Footer />
       </div>

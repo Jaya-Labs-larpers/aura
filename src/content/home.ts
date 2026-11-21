@@ -156,7 +156,7 @@ export const HOME = {
   },
 
   location: {
-    eyebrow: "Bassac Lane",
+    eyebrow: "",
     title: "",
     slot: {
       label: "AURA storefront on Bassac Lane, street view with signage",

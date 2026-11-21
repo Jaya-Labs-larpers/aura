@@ -14,10 +14,11 @@ import { cn } from "@/lib/cn";
  * included). The X closes it with the same fade/rise used to open it, back to
  * that page exactly as it was left — nothing underneath ever unmounts.
  *
- * The image/form split and its breakpoints mirror the Céla Vi VIP-table modal:
- * side-by-side with the photo filling the row's height from 1024px up, a
- * 16:9 banner stacked above the form below that, and a close button pinned to
- * the viewport corner (not to the scrolling content) at every size.
+ * The image/form split mirrors the contact page's photo embed: a fixed-aspect
+ * banner stacked above the form below 1024px (the form scrolls under it, so a
+ * bigger photo never crowds it out), and side-by-side with the photo filling
+ * the row's height from 1024px up. A close button stays pinned to the
+ * viewport corner (not to the scrolling content) at every size.
  */
 export function ReservationOverlay() {
   const { open, hide } = useReservation();
@@ -64,11 +65,11 @@ export function ReservationOverlay() {
 
       <div className="h-full overflow-hidden">
         <div className="grid h-full grid-rows-[auto_1fr] lg:grid-cols-2 lg:grid-rows-1">
-          <div className="relative h-20 sm:h-32 md:h-40 lg:h-full">
+          <div className="relative aspect-[26/21] overflow-hidden lg:aspect-auto lg:h-full">
             <Photo
               slot={RESERVATION.hero}
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="absolute inset-0 h-full w-full"
+              className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
 

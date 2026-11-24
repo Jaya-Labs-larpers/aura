@@ -142,7 +142,7 @@ export function CountryPicker({ name, countries, value, onChange }: CountryPicke
         aria-haspopup="listbox"
         aria-expanded={open}
         aria-label={`Country code, ${selected.name} ${selected.dial}`}
-        className="flex h-full items-center gap-1.5 py-3 pr-2 text-[15px]"
+        className="flex h-full items-center gap-1 py-3 pr-1.5 text-[15px]"
       >
         <img src={flagUrl(selected.iso2)} alt="" className="h-[14px] w-5 shrink-0 rounded-[2px] object-cover" onError={hideOnError} />
         <span className="whitespace-nowrap">{selected.dial}</span>

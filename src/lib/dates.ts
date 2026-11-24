@@ -7,6 +7,32 @@ export interface TimeSlots {
 export const isoDate = (date: Date) =>
   `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
 
+export const addDays = (iso: string, days: number) => {
+  const [y, m, d] = iso.split("-").map(Number);
+  return isoDate(new Date(y, m - 1, d + days));
+};
+
+const PHNOM_PENH_TZ = "Asia/Phnom_Penh";
+
+// AURA's clock, not the visitor's device — a guest abroad must see Phnom Penh's
+// slots for "today", not their own local time's.
+export const phnomPenhNow = () => {
+  const parts = new Intl.DateTimeFormat("en-CA", {
+    timeZone: PHNOM_PENH_TZ,
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "2-digit",
+    minute: "2-digit",
+    hour12: false,
+  }).formatToParts(new Date());
+  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "00";
+  return {
+    iso: `${get("year")}-${get("month")}-${get("day")}`,
+    minutes: (Number(get("hour")) % 24) * 60 + Number(get("minute")),
+  };
+};
+
 export const toMinutes = (hhmm: string) => {
   const [h, m] = hhmm.split(":").map(Number);
   return h * 60 + m;

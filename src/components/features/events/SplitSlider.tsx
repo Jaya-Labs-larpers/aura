@@ -2,6 +2,7 @@
 
 import { useRef, useState, type PointerEvent } from "react";
 import type { Slot } from "@/content/types";
+import { ChevronIcon } from "@/components/ui/Icons";
 import { Photo } from "@/components/ui/Photo";
 import { cn } from "@/lib/cn";
 
@@ -62,15 +63,23 @@ export function SplitSlider({ slides }: { slides: readonly Slot[] }) {
             type="button"
             aria-label="Previous photo"
             onClick={() => go(-1)}
-            className="absolute inset-y-0 left-0 w-[15%] cursor-pointer opacity-0 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-cream"
-          />
+            className="absolute inset-y-0 left-0 flex w-[15%] cursor-pointer items-center justify-start pl-3 opacity-0 transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-cream [@media(hover:none)]:opacity-70"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-jungle/50 text-cream backdrop-blur-sm">
+              <ChevronIcon className="h-4 w-4 rotate-90" />
+            </span>
+          </button>
           <button
             type="button"
             aria-label="Next photo"
             onClick={() => go(1)}
-            className="absolute inset-y-0 right-0 w-[15%] cursor-pointer opacity-0 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-cream"
-          />
-          <ol className="absolute inset-x-0 bottom-10 flex justify-center gap-1.5">
+            className="absolute inset-y-0 right-0 flex w-[15%] cursor-pointer items-center justify-end pr-3 opacity-0 transition-opacity duration-300 hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-cream [@media(hover:none)]:opacity-70"
+          >
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-jungle/50 text-cream backdrop-blur-sm">
+              <ChevronIcon className="h-4 w-4 -rotate-90" />
+            </span>
+          </button>
+          <ol className="absolute inset-x-0 bottom-10 flex justify-center">
             {slides.map((slot, i) => (
               <li key={slot.label}>
                 <button
@@ -78,11 +87,16 @@ export function SplitSlider({ slides }: { slides: readonly Slot[] }) {
                   aria-label={`Photo ${i + 1} of ${count}`}
                   aria-current={i === index}
                   onClick={() => setIndex(i)}
-                  className={cn(
-                    "block size-1.5 rounded-full cursor-pointer transition-colors duration-300",
-                    i === index ? "bg-cream" : "bg-cream/35 hover:bg-cream/60",
-                  )}
-                />
+                  className="group flex h-6 w-6 cursor-pointer items-center justify-center"
+                >
+                  <span
+                    aria-hidden="true"
+                    className={cn(
+                      "size-1.5 rounded-full transition-colors duration-300",
+                      i === index ? "bg-cream" : "bg-cream/35 group-hover:bg-cream/60",
+                    )}
+                  />
+                </button>
               </li>
             ))}
           </ol>

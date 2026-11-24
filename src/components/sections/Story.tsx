@@ -54,7 +54,7 @@ export function Story({ eyebrow, lead, reviewsLabel, menu, press }: StoryProps) 
       <LeafTone clear="radial-gradient(ellipse 70% 75% at 50% 58%, transparent 45%, #000 100%)" />
       <PlateLeaf
         sizes="(min-width: 768px) 220px, 160px"
-        className="absolute top-20 right-4 h-auto w-24 rotate-[-14deg] opacity-40 mix-blend-multiply md:top-24 md:right-10 md:w-[200px]"
+        className="absolute top-20 right-4 h-auto w-24 rotate-[-14deg] opacity-15 mix-blend-multiply md:top-24 md:right-10 md:w-[200px] md:opacity-40"
       />
       <div className="relative mx-auto flex h-full max-w-7xl flex-col content-center px-6 pt-20 pb-16 md:pt-16 md:pb-0 md:justify-center md:px-12">
         <div className="grid gap-12 md:grid-cols-12 md:items-center md:gap-8">

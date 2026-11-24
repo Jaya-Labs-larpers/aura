@@ -125,7 +125,7 @@ export function EventEnquiry({
           {/* Clear band above the title and divider — the only space with no text or form fields to overlap. */}
           <PlateLeaf
             sizes="(min-width: 768px) 14vw, 90px"
-            className="pointer-events-none absolute -top-6 right-0 h-auto w-20 rotate-[8deg] opacity-40 mix-blend-multiply sm:-top-8 sm:w-28 md:-top-10 md:w-36"
+            className="pointer-events-none absolute -top-14 right-0 h-auto w-16 rotate-[8deg] opacity-40 mix-blend-multiply sm:-top-8 sm:w-28 md:-top-10 md:w-36"
           />
           <div className="mx-auto flex max-w-xl flex-col items-center text-center">
             <Eyebrow>{eyebrow}</Eyebrow>
@@ -264,8 +264,8 @@ export function EventEnquiry({
                 {CONTACT.phone}
               </a>
             </span>{" "}
-            ·{" "}
             <span className="whitespace-nowrap">
+              ·{" "}
               <a href={`mailto:${CONTACT.email}`} className="underline underline-offset-4 decoration-ink/40 hover:decoration-ink">
                 {CONTACT.email}
               </a>

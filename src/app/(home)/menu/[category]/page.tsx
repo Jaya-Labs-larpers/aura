@@ -64,7 +64,7 @@ export default async function CategoryMenuPage({ params }: PageProps<"/menu/[cat
               className="pointer-events-none absolute top-6 right-6 w-14 rotate-[-12deg] opacity-45 mix-blend-multiply md:top-10 md:right-10 md:w-16"
             />
             <div className="relative">
-              <h1 className="font-display text-4xl leading-[1.1] md:text-5xl">{category.title}</h1>
+              <h1 id="menu-category-heading" className="font-display text-4xl leading-[1.1] md:text-5xl">{category.title}</h1>
               {category.note && <p className="mt-4 text-sm italic opacity-60">{category.note}</p>}
 
               <ul className="mt-10">
@@ -125,10 +125,10 @@ export default async function CategoryMenuPage({ params }: PageProps<"/menu/[cat
                 ))}
               </p>
               {/* Bleeds past the card's own side padding (negative margin, matched to the
-                  footer's own px-* above) so this one line has room to stay unbroken; the
+                  footer's own px-* above) so this has the most room to stay on one line; the
                   left padding adds that same px-* back so its text starts at the same point
-                  as the two rows' marks above. */}
-              <p className="-mx-4 truncate pt-2 pl-4 pr-1 text-[9px] tracking-tighter italic opacity-55 md:-mx-12 md:pl-12 lg:-mx-16 lg:pl-16">
+                  as the two rows' marks above. Wraps rather than truncating where it doesn't fit. */}
+              <p className="-mx-4 pt-2 pl-4 pr-1 text-[11px] tracking-tight italic opacity-55 md:-mx-12 md:pl-12 lg:-mx-16 lg:pl-16">
                 {DATA.legend.note}
               </p>
             </div>

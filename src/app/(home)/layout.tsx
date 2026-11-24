@@ -4,6 +4,7 @@ import { ReservationInert } from "@/components/features/reservation/ReservationI
 import { ReservationOverlay } from "@/components/features/reservation/ReservationOverlay";
 import { ReservationProvider } from "@/components/features/reservation/ReservationProvider";
 import { Header } from "@/components/layout/Header";
+import { MobileMenuInert, MobileMenuProvider } from "@/components/layout/MobileMenuProvider";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { HOME } from "@/content/home";
 import { SITE } from "@/content/site";
@@ -34,11 +35,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <style>{`[data-reveal],[data-reveal]>*{opacity:1!important;transform:none!important;clip-path:none!important;filter:none!important}.word>span{transform:none!important}`}</style>
         </noscript>
         <ReservationProvider>
-          <SmoothScroll />
-          <ReservationInert>
-            <Header />
-            <main>{children}</main>
-          </ReservationInert>
+          <MobileMenuProvider>
+            <SmoothScroll />
+            <ReservationInert>
+              <Header />
+              <MobileMenuInert>
+                <main>{children}</main>
+              </MobileMenuInert>
+            </ReservationInert>
+          </MobileMenuProvider>
           <ReservationOverlay />
         </ReservationProvider>
       </body>

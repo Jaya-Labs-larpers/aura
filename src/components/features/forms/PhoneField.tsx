@@ -5,7 +5,7 @@ import { COUNTRIES } from "@/content/countries";
 export function PhoneField({
   countryIso2,
   onCountryChange,
-  placeholder = "12 345 678",
+  placeholder = "12 345678",
 }: {
   countryIso2: string;
   onCountryChange: (iso2: string) => void;

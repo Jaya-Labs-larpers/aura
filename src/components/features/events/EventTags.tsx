@@ -84,7 +84,7 @@ export function EventTags({ tags, className, tone = "bright" }: EventTagsProps) 
             {Icon && <IconBadge icon={Icon} tone={tone} />}
             <span
               className={cn(
-                "min-w-0 text-[clamp(9px,2.8vw,10px)] leading-[1.35] font-medium tracking-[0.1em] text-balance uppercase md:text-[12px] md:leading-normal md:tracking-[0.18em] md:whitespace-nowrap",
+                "min-w-0 text-[clamp(11px,2.8vw,12px)] leading-[1.35] font-medium tracking-[0.1em] text-balance uppercase md:text-[12px] md:leading-normal md:tracking-[0.18em] md:whitespace-nowrap",
                 tone === "ink" ? "text-ink/70" : tone === "muted" ? "text-cream/70" : "text-cream",
               )}
             >

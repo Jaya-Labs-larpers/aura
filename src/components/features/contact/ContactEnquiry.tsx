@@ -105,7 +105,9 @@ export function ContactEnquiry() {
                 </Field>
 
                 <label className="flex items-start gap-2 text-[13px] opacity-70">
-                  <input type="checkbox" name="terms" required className="mt-0.5 h-4 w-4 shrink-0 accent-cream" />
+                  <span className="flex h-6 w-6 shrink-0 items-center justify-center">
+                    <input type="checkbox" name="terms" required className="h-4 w-4 accent-cream" />
+                  </span>
                   {ENQUIRY.terms}
                 </label>
 

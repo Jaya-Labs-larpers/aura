@@ -74,13 +74,13 @@ export function Offers({ heading, offers }: { heading?: string; offers: Feature[
           <Eyebrow className="text-cream/75">{offer.eyebrow}</Eyebrow>
         </Reveal>
         <Reveal variant="soft" delay={60}>
-          <h2 className="mt-4 line-clamp-2 max-w-xl font-display text-4xl leading-[1.1] md:max-w-[min(36rem,calc(100vw/3-3rem))] md:text-5xl">
+          <h2 className="mt-4 max-w-xl font-display text-4xl leading-[1.1] md:max-w-[min(36rem,calc(100vw/3-3rem))] md:text-5xl">
             {offer.title}
           </h2>
         </Reveal>
         {offer.body?.map((line, i) => (
           <Reveal key={line} variant="soft" delay={120 + i * 60} className="mt-4 max-w-sm text-[15px] leading-relaxed opacity-85">
-            <p className="line-clamp-1">{line}</p>
+            <p>{line}</p>
           </Reveal>
         ))}
         {(offer.cta || offer.cta2) && (
@@ -93,7 +93,7 @@ export function Offers({ heading, offers }: { heading?: string; offers: Feature[
               <Pill
                 href={offer.cta2.href}
                 tone="white"
-                className="h-8 whitespace-nowrap px-3 text-[10px] sm:h-11 sm:px-6 sm:text-[13px]"
+                className="h-8 whitespace-nowrap px-3 text-[11px] sm:h-11 sm:px-6 sm:text-[13px]"
               >
                 {offer.cta2.label}
               </Pill>
@@ -102,7 +102,7 @@ export function Offers({ heading, offers }: { heading?: string; offers: Feature[
               <Pill
                 href={offer.cta.href}
                 tone="outline"
-                className="h-8 whitespace-nowrap px-3 text-[10px] hover:border-forest hover:bg-forest sm:h-11 sm:px-6 sm:text-[13px]"
+                className="h-8 whitespace-nowrap px-3 text-[11px] hover:border-forest hover:bg-forest sm:h-11 sm:px-6 sm:text-[13px]"
               >
                 {offer.cta.label}
               </Pill>
@@ -113,7 +113,7 @@ export function Offers({ heading, offers }: { heading?: string; offers: Feature[
 
       {offers.length > 1 && (
         <div className="relative z-10 flex justify-end px-6 pb-8 md:px-12 md:pb-10">
-          <div className="flex gap-1.5">
+          <div className="flex">
             {offers.map((o, i) => (
               <button
                 key={`${o.title}-${i}`}
@@ -121,11 +121,16 @@ export function Offers({ heading, offers }: { heading?: string; offers: Feature[
                 aria-label={`Show ${o.title}`}
                 aria-current={i === active}
                 onClick={() => goTo(i)}
-                className={cn(
-                  "h-1.5 w-1.5 rounded-full transition-colors duration-300",
-                  i === active ? "bg-cream" : "bg-cream/35 hover:bg-cream/60",
-                )}
-              />
+                className="group flex h-6 w-6 items-center justify-center"
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "h-1.5 w-1.5 rounded-full transition-colors duration-300",
+                    i === active ? "bg-cream" : "bg-cream/35 group-hover:bg-cream/60",
+                  )}
+                />
+              </button>
             ))}
           </div>
         </div>

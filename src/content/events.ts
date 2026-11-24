@@ -56,7 +56,7 @@ const spaces = [
     body: [
       "One floor up, two covered wings sit apart from the main floor. Take one for an intimate business function, or both for a team party. If the weather turns, they become the rain plan.",
     ],
-    bestFor: "Private groups, intimate business dinners, team parties, banquets, flexible table set-ups",
+    bestFor: `Private groups, intimate business dinners, team parties, banquets, flexible table${NBSP}set-ups`,
     slides: [
       { label: "A covered wing of the Upper Rooftop under its timber roof, with rattan lanterns, frangipani trees and planters", photo: "spaces/upper-rooftop-wing-day.jpg" },
       { label: "A covered wing of the Upper Rooftop with marble tables under timber louvres", photo: "spaces/upper-rooftop-wing-louvres.jpg" },
@@ -83,7 +83,7 @@ const buyout = {
   tags: [`160${NBSP}seated`, `250${NBSP}-${NBSP}300${NBSP}standing`],
   body: [
     `Two levels, five spaces, from intimate private dining functions to large scale corporate${NBSP}parties.`,
-    "Every space on both levels, with the stage, the bar and the kitchen, reserved for your guests alone. Your logo at the door, and no other guests but yours.",
+    `Every space on both levels, with the stage, the bar and the kitchen, reserved for your guests alone. Your logo at the door, and no other guests but${NBSP}yours.`,
   ],
   slides: [
     { label: "AURA's rooftop restaurant and bar lit up at night, Bassac Lane", photo: "site/hero-slide-2.jpg" },

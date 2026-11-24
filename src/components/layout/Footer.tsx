@@ -17,7 +17,7 @@ export function Footer() {
       <LeafTone clear="radial-gradient(ellipse 52% 62% at 50% 46%, transparent 35%, #000 92%)" />
       <PlateLeaf
         sizes="42vmin"
-        className="absolute top-1/2 left-1/2 h-[42vmin] w-[42vmin] -translate-x-1/2 -translate-y-1/2 opacity-45 mix-blend-multiply"
+        className="absolute top-1/2 left-1/2 h-[42vmin] w-[42vmin] -translate-x-1/2 -translate-y-1/2 opacity-20 mix-blend-multiply"
       />
       <div className="relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-5 pt-20 pb-10 md:px-8 md:pt-5 md:pb-2">
         <div className="grid justify-items-center gap-14 text-center md:grid-cols-[1.3fr_1fr_0.9fr] md:justify-items-start md:gap-x-20 md:gap-y-3 md:text-left">
@@ -69,7 +69,9 @@ export function Footer() {
             <p>
               <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
             </p>
-            <p>{CONTACT.phoneAlt}</p>
+            <p>
+              <a href={CONTACT.phoneAltHref}>{CONTACT.phoneAlt}</a>
+            </p>
             <p className="mt-6 text-[11px] font-semibold tracking-[0.28em] uppercase opacity-70">Follow Us on Social Media</p>
             <ul className="mt-3 flex flex-wrap justify-center gap-4 md:justify-start">
               {SOCIALS.map((social) => (
@@ -97,7 +99,7 @@ export function Footer() {
             <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 md:justify-start">
               {NAV.map((item) => (
                 <li key={item.href}>
-                  <Link href={item.href} className="hover:underline">
+                  <Link href={item.href} className="inline-block py-2 hover:underline">
                     {item.label}
                   </Link>
                 </li>

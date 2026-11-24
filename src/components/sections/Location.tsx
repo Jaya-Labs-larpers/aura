@@ -86,7 +86,7 @@ export function Location({ eyebrow, title, slot, cta, gettingUp }: LocationProps
                 rel="noreferrer"
                 className="flex flex-col gap-1.5 text-sm font-medium transition-opacity duration-500 ease-out-expo hover:opacity-80"
               >
-                <span className="text-[10px] font-medium tracking-[0.28em] text-ink/50 uppercase">Tripadvisor</span>
+                <span className="text-[11px] font-medium tracking-[0.2em] text-ink/50 uppercase">Tripadvisor</span>
                 <span>★ {ta.score}</span>
                 <span className="text-[11px] font-normal text-ink/60">{ta.reviews} reviews</span>
               </a>
@@ -96,7 +96,7 @@ export function Location({ eyebrow, title, slot, cta, gettingUp }: LocationProps
                 rel="noreferrer"
                 className="flex flex-col gap-1.5 text-sm font-medium transition-opacity duration-500 ease-out-expo hover:opacity-80"
               >
-                <span className="text-[10px] font-medium tracking-[0.28em] text-ink/50 uppercase">Google</span>
+                <span className="text-[11px] font-medium tracking-[0.2em] text-ink/50 uppercase">Google</span>
                 <span>★ {google.score}</span>
                 <span className="text-[11px] font-normal text-ink/60">{google.reviews} reviews</span>
               </a>
@@ -105,7 +105,7 @@ export function Location({ eyebrow, title, slot, cta, gettingUp }: LocationProps
             <div>
               <dl className="grid gap-3.5 text-sm md:grid-cols-3 md:gap-6">
                 <div className="border-t border-ink/15 pt-2.5">
-                  <dt className="text-[10px] font-medium tracking-[0.28em] text-ink/50 uppercase">Address</dt>
+                  <dt className="text-[11px] font-medium tracking-[0.2em] text-ink/50 uppercase">Address</dt>
                   <dd className="text-ink/80">
                     {CONTACT.addressLines.map((line) => (
                       <span key={line} className="block">
@@ -115,14 +115,14 @@ export function Location({ eyebrow, title, slot, cta, gettingUp }: LocationProps
                   </dd>
                 </div>
                 <div className="border-t border-ink/15 pt-2.5">
-                  <dt className="text-[10px] font-medium tracking-[0.28em] text-ink/50 uppercase">Hours</dt>
+                  <dt className="text-[11px] font-medium tracking-[0.2em] text-ink/50 uppercase">Hours</dt>
                   <dd className="text-ink/80">
                     <span className="block">{HOURS[0].label}</span>
                     <span className="block">{HOURS[0].value}</span>
                   </dd>
                 </div>
                 <div className="border-t border-ink/15 pt-2.5">
-                  <dt className="text-[10px] font-medium tracking-[0.28em] text-ink/50 uppercase">Getting up</dt>
+                  <dt className="text-[11px] font-medium tracking-[0.2em] text-ink/50 uppercase">Getting up</dt>
                   <dd className="text-ink/80">{gettingUp}</dd>
                 </div>
               </dl>

@@ -10,8 +10,8 @@ export const HOME = {
 
   hero: {
     eyebrow: "Welcome to AURA",
-    title: "Welcome to AURA",
-    text: "Mekong Modern Rooftop Dining in Phnom Penh",
+    title: "Welcome to AURA",
+    text: "Mekong Modern Rooftop Dining in Phnom Penh",
     chips: ["Lunch", "Dinner", "Late drinks"],
     // Cross-fades through the slides in order, one slow Ken Burns zoom on each.
     slides: [
@@ -105,7 +105,7 @@ export const HOME = {
         position: "50% 55%",
         title: "Khmer-bred Wagyu, Farm to Flame",
         body: ["Discover Cambodia's first home-bred Wagyu, raised on a specialty farm in Kampong Chhnang province. Patiently aged and seared over local charcoal for buttery, richly marbled steak cuts."],
-        cta: { label: "Explore our Steak Menu", href: "/menu#menu-signature" },
+        cta: { label: "Explore our Steak Menu", href: "/menu/steaks" },
       },
       {
         label: "Bartender pouring bitters over a line of signature cocktails in coupe glasses",
@@ -113,7 +113,7 @@ export const HOME = {
         position: "50% 85%",
         title: "Craft Cocktails with Khmer Soul",
         body: ["Taste our signatures - Khmer heritage with cosmopolitan twist. Poured from local award-winning distilleries with native botanicals like lemongrass and kampot pepper, echoing the spirit of modern Phnom Penh."],
-        cta: { label: "Discover our Signature Cocktails", href: "/menu#menu-signature-cocktail" },
+        cta: { label: "Discover our Signature Cocktails", href: "/menu/bar-menu" },
       },
       {
         label: "Grilled tiger prawns platter with garlic butter, plated rooftop at AURA",
@@ -121,7 +121,7 @@ export const HOME = {
         position: "58% 50%",
         title: "A Mekong Modern Culinary Experience",
         body: ["Savour Khmer Royal cuisine classics with a modern hand — from fish amok to beef lok lak — paired with a curated selection Pan-Asian specialties. Rooted in Cambodia, open to the world."],
-        cta: { label: "See Our Local Specialties", href: "/menu#menu-main-course" },
+        cta: { label: "See Our Local Specialties", href: "/menu/mains" },
       },
     ],
   } satisfies MediaCard,
@@ -165,14 +165,14 @@ export const HOME = {
     } satisfies Slot,
     cta: { label: "Get directions" } satisfies Omit<Link, "href">,
     // TODO before push: hours conflict — HOURS[0] in site.ts says "11:30 AM – 01:00 AM"
-    // but src/app/(classic)/reservation/page.tsx:52 says "11:30 AM – 10:00 PM". AURA to
-    // confirm the real closing time; this section uses HOURS[0] until then.
+    // but the legacy site said "11:30 AM – 10:00 PM". AURA to confirm the real closing
+    // time; this section uses HOURS[0] until then.
     // TODO before push: AURA to confirm which floor, lift or stairs, and where to
     // enter. Placeholder below is not real.
     gettingUp: "Ground floor, street entrance on St 308.",
   },
 
   reserve: {
-    title: "Plan Your AURA Experience",
+    title: "Plan Your AURA Experience",
   },
 };

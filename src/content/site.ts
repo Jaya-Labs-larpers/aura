@@ -51,6 +51,7 @@ export const CONTACT = {
   phone: "+855 92 663 389",
   phoneAlt: "+855 98 663 389",
   phoneHref: "tel:+85592663389",
+  phoneAltHref: "tel:+85598663389",
   email: "sales@auracambodia.asia",
   googleMaps: "https://maps.app.goo.gl/NYRN24Ri7BGRSwZ6A",
 } as const;

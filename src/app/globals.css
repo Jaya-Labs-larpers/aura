@@ -1,6 +1,4 @@
-/* source(none): the (classic) route group has its own stylesheet (classic.css) with
-   the old clone's hex colors. Scanning only the new design's own files keeps the two
-   bundles from bleeding into each other. */
+/* source(none): scan only the paths listed below, not the whole project. */
 @import "tailwindcss" source(none);
 @source "./(home)";
 @source "./global-not-found.tsx";

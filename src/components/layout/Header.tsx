@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useLenis } from "lenis/react";
 import { useLayoutEffect, useEffect, useRef, useState, type CSSProperties } from "react";
 import { useReservation } from "@/components/features/reservation/ReservationProvider";
+import { useMobileMenu } from "@/components/layout/MobileMenuProvider";
 import { NAV, RESERVE, SITE, SOCIALS } from "@/content/site";
 import { CloseIcon, SocialIcon } from "@/components/ui/Icons";
 import { cn } from "@/lib/cn";
@@ -20,8 +21,11 @@ export function Header() {
   const lenis = useLenis();
   const { show } = useReservation();
   const headerRef = useRef<HTMLElement>(null);
-  const [solid, setSolid] = useState(false);
-  const [open, setOpen] = useState(false);
+  // Contact's hero photo is bright and blurred, too low-contrast for a transparent nav —
+  // that page's header starts solid instead of waiting for a scroll past the top.
+  const isContact = pathname === "/contact";
+  const [solid, setSolid] = useState(isContact);
+  const { open, setOpen } = useMobileMenu();
   const [openedAt, setOpenedAt] = useState(pathname);
 
   // Close the menu after navigating.
@@ -33,14 +37,14 @@ export function Header() {
     () =>
       subscribeScroll(() => {
         if (!isHome) {
-          setSolid(window.scrollY > 40);
+          setSolid(isContact || window.scrollY > 40);
           return;
         }
         const identity = document.getElementById("identity");
         const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0;
         setSolid(identity ? identity.getBoundingClientRect().top <= headerBottom : window.scrollY > 40);
       }),
-    [isHome],
+    [isHome, isContact],
   );
 
   useEffect(() => {
@@ -54,11 +58,11 @@ export function Header() {
     const onKey = (event: KeyboardEvent) => event.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, setOpen]);
 
   const toggle = () => {
     setOpenedAt(pathname);
-    setOpen((value) => !value);
+    setOpen(!open);
   };
 
   return (

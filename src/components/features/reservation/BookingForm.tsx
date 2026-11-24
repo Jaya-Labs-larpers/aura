@@ -6,6 +6,7 @@ import { Field, INPUT, fakeSubmit } from "@/components/features/forms/Field";
 import { ChevronIcon, ClockIcon } from "@/components/ui/Icons";
 import { RESERVATION } from "@/content/reservation";
 import { CONTACT } from "@/content/site";
+import { addDays, displayDate, phnomPenhNow, toMinutes } from "@/lib/dates";
 import { cn } from "@/lib/cn";
 import { prefersReducedMotion } from "@/lib/scroll";
 
@@ -44,23 +45,16 @@ const label = (time: string) => {
   return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`;
 };
 
-const isoDate = (date: Date) =>
-  `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-
-const displayDate = (iso: string) => {
-  const [y, m, d] = iso.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
-};
-
-// The visitor's clock, refreshed every 30s. The server snapshot is empty so the
-// static HTML never bakes in the build date.
+// Phnom Penh's clock, refreshed every 30s. The server snapshot is empty so the
+// static HTML never bakes in the build date, and a guest abroad still sees
+// AURA's local time rather than their own device clock's.
 const subscribeClock = (onChange: () => void) => {
   const id = window.setInterval(onChange, 30_000);
   return () => window.clearInterval(id);
 };
 const clockSnapshot = () => {
-  const now = new Date();
-  return `${isoDate(now)} ${now.getHours() * 60 + now.getMinutes()}`;
+  const { iso, minutes } = phnomPenhNow();
+  return `${iso} ${minutes}`;
 };
 
 interface Summary {
@@ -80,15 +74,16 @@ export function BookingForm() {
   const [contact, setContact] = useState("");
   const [loading, setLoading] = useState(false);
   const [summary, setSummary] = useState<Summary | null>(null);
-  const selectedDate = date || today;
 
-  // On today's date, only offer slots that are still ahead.
+  // Once today's last slot has passed, today is no longer offerable — the
+  // picker's floor moves to tomorrow so it's blocked there too.
+  const todayHasSlots = !clock || TIMES.some((time) => toMinutes(time) > Number(nowMinutes));
+  const minDate = todayHasSlots ? today : addDays(today, 1);
+  const selectedDate = date || minDate;
+
   const times = useMemo(() => {
     if (!clock || selectedDate !== today) return TIMES;
-    return TIMES.filter((time) => {
-      const [h, m] = time.split(":").map(Number);
-      return h * 60 + m > Number(nowMinutes);
-    });
+    return TIMES.filter((time) => toMinutes(time) > Number(nowMinutes));
   }, [clock, selectedDate, today, nowMinutes]);
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -144,7 +139,7 @@ export function BookingForm() {
       <div className="grid grid-cols-2 gap-3">
         <Field label="Date">
           <div className="mt-1">
-            <DatePicker name="date" value={selectedDate} today={today} onChange={setDate} variant="dark" className={FIELD_BOX} />
+            <DatePicker name="date" value={selectedDate} today={minDate} onChange={setDate} variant="dark" className={FIELD_BOX} />
           </div>
         </Field>
 
@@ -168,7 +163,7 @@ export function BookingForm() {
 
       <div className="grid grid-cols-2 gap-3">
         <Field label="Guests">
-          <input type="number" name="guests" min={1} max={120} required placeholder="2" className={FIELD_BOX} />
+          <input type="number" name="guests" min={1} max={120} required placeholder="2" className={INPUT} />
         </Field>
         <Field label={contact ? "Phone" : "Phone (optional)"}>
           <input type="tel" name="phone" autoComplete="tel" required={!!contact} placeholder="+855" className={INPUT} />

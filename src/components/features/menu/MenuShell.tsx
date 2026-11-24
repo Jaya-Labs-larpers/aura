@@ -27,7 +27,12 @@ export function MenuShell({ data, children }: { data: MenuData; children: ReactN
       isFirstRender.current = false;
       return;
     }
-    lenis?.scrollTo(0, { immediate: true });
+    // Below md, the category list and a 45vh photo sit above the pane, so landing at the
+    // page's very top leaves the category heading off-screen — land on the heading instead.
+    const mobile = window.matchMedia("(max-width: 767px)").matches;
+    const heading = mobile ? document.getElementById("menu-category-heading") : null;
+    if (heading) lenis?.scrollTo(heading, { immediate: true });
+    else lenis?.scrollTo(0, { immediate: true });
   }, [pathname, lenis]);
 
   const pathCategory = data.categories.find((category) => pathname.endsWith(`/menu/${category.key}`));
@@ -73,7 +78,6 @@ export function MenuShell({ data, children }: { data: MenuData; children: ReactN
     if (paneKey === renderedKey) return;
     // Starts the fade-out transition in response to the pane change; the matching fade-in
     // happens via setContent/setContentVisible(true) once the timer below completes.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     setContentVisible(false);
     const timer = setTimeout(() => {
       setRenderedKey(paneKey);
@@ -100,7 +104,7 @@ export function MenuShell({ data, children }: { data: MenuData; children: ReactN
               onClick={() => setMenuKey(menu.key)}
               aria-current={menuKey === menu.key || undefined}
               className={cn(
-                "whitespace-nowrap font-mono text-xs tracking-[0.15em] uppercase transition-colors duration-300 ease-out-expo md:text-base md:tracking-[0.2em]",
+                "whitespace-nowrap py-2 font-mono text-xs tracking-[0.15em] uppercase transition-colors duration-300 ease-out-expo md:text-base md:tracking-[0.2em]",
                 menuKey === menu.key ? "text-cream" : "text-cream/40 hover:text-cream/70",
               )}
             >

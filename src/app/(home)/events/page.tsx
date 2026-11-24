@@ -34,7 +34,7 @@ export default function EventsPage() {
         actions={
           <div className="mt-6">
             <p className="text-pretty text-cream">{spaces.buyout.tagline}</p>
-            <EventActions enquire={spaces.buyout.enquire} />
+            <EventActions enquire={spaces.buyout.enquire} className="mt-6" />
           </div>
         }
       />

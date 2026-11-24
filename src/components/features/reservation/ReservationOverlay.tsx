@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useLenis } from "lenis/react";
 import { BookingForm } from "@/components/features/reservation/BookingForm";
 import { useReservation } from "@/components/features/reservation/ReservationProvider";
@@ -21,8 +21,9 @@ import { cn } from "@/lib/cn";
  * viewport corner (not to the scrolling content) at every size.
  */
 export function ReservationOverlay() {
-  const { open, hide } = useReservation();
+  const { open, hide, triggerRef } = useReservation();
   const lenis = useLenis();
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (open) lenis?.stop();
@@ -30,15 +31,26 @@ export function ReservationOverlay() {
     document.documentElement.style.overflow = open ? "hidden" : "";
   }, [open, lenis]);
 
+  // The button that opened the overlay becomes inert (and loses focus) the moment it opens,
+  // so move focus into the dialog; on close, hand it back to that button rather than <body>.
+  useEffect(() => {
+    if (open) dialogRef.current?.focus();
+    else triggerRef.current?.focus();
+  }, [open, triggerRef]);
+
   useEffect(() => {
     if (!open) return;
-    const onKey = (event: KeyboardEvent) => event.key === "Escape" && hide();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape" && !event.defaultPrevented) hide();
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open, hide]);
 
   return (
     <div
+      ref={dialogRef}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-label={RESERVATION.title}
@@ -65,7 +77,7 @@ export function ReservationOverlay() {
 
       <div className="h-full overflow-hidden">
         <div className="grid h-full grid-rows-[auto_1fr] lg:grid-cols-2 lg:grid-rows-1">
-          <div className="relative aspect-[26/21] overflow-hidden lg:aspect-auto lg:h-full">
+          <div className="relative aspect-[16/10] overflow-hidden max-lg:mask-b-from-50% max-lg:mask-b-to-100% lg:aspect-auto lg:h-full">
             <Photo
               slot={RESERVATION.hero}
               sizes="(min-width: 1024px) 50vw, 100vw"
@@ -73,9 +85,14 @@ export function ReservationOverlay() {
             />
           </div>
 
-          {/* Scrolls natively (Lenis is stopped while open) when the form outgrows a short viewport. */}
-          <div className="relative flex min-h-0 flex-col overflow-y-auto px-4 pt-2 pb-3 sm:px-6 sm:py-5 md:px-10 lg:px-16 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.25)_transparent]">
-            <div className="my-auto">
+          {/* Scrolls natively (Lenis is stopped while open) when the form outgrows a short viewport.
+              data-lenis-prevent: Lenis still calls preventDefault on wheel/touch while stopped
+              (lenis.mjs onVirtualScroll), which would otherwise block this native scroll entirely. */}
+          <div
+            data-lenis-prevent
+            className="relative flex min-h-0 flex-col overflow-y-auto px-4 pt-2 pb-3 sm:px-6 sm:py-5 md:px-10 lg:px-16 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.25)_transparent]"
+          >
+            <div className="lg:my-auto">
               <p className="text-[11px] font-medium tracking-[0.28em] uppercase opacity-70">{RESERVATION.eyebrow}</p>
               <h2 className="mt-1 font-display text-lg leading-tight uppercase sm:text-2xl lg:text-4xl">
                 {RESERVATION.title}
@@ -84,7 +101,7 @@ export function ReservationOverlay() {
                 {RESERVATION.text}
               </p>
 
-              <div className="mt-2 sm:mt-5">
+              <div className="mt-3 sm:mt-7">
                 <BookingForm />
               </div>
             </div>

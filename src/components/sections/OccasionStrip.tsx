@@ -145,7 +145,7 @@ export function OccasionStrip({ eyebrow, title, text, items, speed = 0.9 }: Occa
               <div className="absolute inset-0 bg-linear-to-t from-jungle/90 via-jungle/25 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
                 <p className="truncate font-display text-xl leading-tight text-cream md:text-2xl">{item.title}</p>
-                <p className="mt-1.5 truncate text-[14px] leading-[1.45] text-cream/70">{item.text}</p>
+                <p className="mt-1.5 line-clamp-2 text-[14px] leading-[1.45] text-cream/70 sm:truncate">{item.text}</p>
               </div>
             </div>
           ))}

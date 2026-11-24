@@ -36,13 +36,18 @@ export function Placeholder({ slot, className, bare, kind = "photo" }: Placehold
  * placeholder and pin this caption to a corner so it stays readable.
  */
 export function SlotCaption({ slot, kind = "photo", className }: { slot: Slot; kind?: Kind; className?: string }) {
+  // A dark chip with its own light text, not `currentColor` — legible on any ground the
+  // placeholder happens to sit on (a glaze pane, a dark card, a photo) without guessing it.
   return (
-    <div aria-hidden="true" className={cn("flex flex-col gap-1.5 opacity-70", className)}>
-      <span className="w-fit rounded-full border border-current/25 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.2em] uppercase">
+    <div
+      aria-hidden="true"
+      className={cn("flex w-fit flex-col gap-1.5 rounded-lg bg-ink/75 px-3 py-2 text-cream", className)}
+    >
+      <span className="w-fit rounded-full border border-cream/30 px-2.5 py-0.5 font-mono text-[10px] tracking-[0.2em] uppercase opacity-90">
         {kind}
       </span>
-      <span className="text-xs font-medium tracking-wide">{slot.label}</span>
-      {slot.photo && <span className="font-mono text-[10px] opacity-60">{slot.photo}</span>}
+      <span className="text-xs font-medium tracking-wide opacity-90">{slot.label}</span>
+      {slot.photo && <span className="font-mono text-[10px] opacity-70">{slot.photo}</span>}
     </div>
   );
 }

@@ -175,7 +175,7 @@ export const CONTACT_PAGE = {
     },
     {
       title: "Reservations",
-      lines: ["Join us for lunch, dinner or drinks — reserve your table online, or let us help you plan a private celebration."],
+      lines: ["Join us for lunch, dinner or drinks — reserve your table online, or let us help you plan a private celebration."],
       actions: [
         { kind: "reserve", label: "Book a Table" },
         { kind: "pill", label: "Event Enquiries", href: "/events#enquire" },
@@ -184,14 +184,14 @@ export const CONTACT_PAGE = {
     {
       title: "Dress Code & Children",
       lines: [
-        "There's no dress code at AURA — come as you are.",
-        "Children are always welcome, though ours is a restaurant and bar designed with grown-ups in mind.",
+        "There's no dress code at AURA — come as you are.",
+        "Children are always welcome, though ours is a restaurant and bar designed with grown-ups in mind.",
       ],
     },
     {
       title: "Gift Vouchers",
       lines: [
-        "Share an evening at AURA with someone special. Gift vouchers are available to purchase — simply email us and our team will take care of the rest.",
+        "Share an evening at AURA with someone special. Gift vouchers are available to purchase — simply email us and our team will take care of the rest.",
         "We also love to welcome guests back, and may offer a voucher after your meal — on a first visit, for example, or above a minimum spend.",
       ],
       actions: [{ kind: "link", label: "Email us about gift vouchers →", href: `mailto:${CONTACT.email}?subject=Gift%20voucher` }],

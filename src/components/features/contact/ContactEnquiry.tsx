@@ -222,13 +222,13 @@ export function ContactEnquiry() {
           <div className="flex shrink-0 flex-col justify-center gap-5">
             {ctas.map((cta) => (
               <div key={cta.label} className="flex flex-row items-center justify-between gap-3 md:gap-4">
-                <p className="min-w-0 flex-1 font-display text-[13px] text-cream/70 leading-[1.25] md:w-auto md:flex-none md:text-2xl md:text-cream">{cta.title}</p>
+                <p className="min-w-0 flex-1 font-display text-[13px] text-cream/70 leading-[1.25] md:text-lg md:text-cream lg:w-auto lg:flex-none lg:text-2xl">{cta.title}</p>
                 {cta.href ? (
-                  <Pill href={cta.href} tone="white" className="h-9 w-36 shrink-0 justify-center px-4 text-[12px] md:h-11 md:w-44 md:px-6 md:text-[13px]">
+                  <Pill href={cta.href} tone="white" className="h-9 w-36 shrink-0 justify-center px-4 text-[12px] md:h-10 md:w-40 md:px-5 lg:h-11 lg:w-44 lg:px-6 lg:text-[13px]">
                     {cta.label}
                   </Pill>
                 ) : (
-                  <PillButton tone="white" onClick={show} className="h-9 w-36 shrink-0 justify-center px-4 text-[12px] md:h-11 md:w-44 md:px-6 md:text-[13px]">
+                  <PillButton tone="white" onClick={show} className="h-9 w-36 shrink-0 justify-center px-4 text-[12px] md:h-10 md:w-40 md:px-5 lg:h-11 lg:w-44 lg:px-6 lg:text-[13px]">
                     {cta.label}
                   </PillButton>
                 )}

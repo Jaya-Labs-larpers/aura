@@ -34,7 +34,7 @@ export function ContactSplit() {
   return (
     <section
       ref={section}
-      className="relative flex h-svh flex-col overflow-hidden text-cream md:grid md:min-h-svh md:grid-cols-2"
+      className="relative flex h-svh flex-col overflow-hidden text-cream md:grid md:h-svh md:grid-cols-2"
     >
       <div
         ref={media}
@@ -52,7 +52,7 @@ export function ContactSplit() {
       </div>
       <div
         ref={content}
-        className="relative flex shrink-0 flex-col overflow-y-auto px-5 pb-4 will-change-transform md:flex-none md:items-center md:justify-center md:overflow-visible md:px-8 md:py-24"
+        className="relative flex shrink-0 flex-col overflow-y-auto px-5 pb-4 will-change-transform md:h-full md:flex-none md:items-center md:justify-center md:px-8 md:py-12"
       >
         <div className="relative w-full md:max-w-[22rem]">
           <h1 className="sr-only">Contact AURA</h1>

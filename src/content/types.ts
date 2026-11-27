@@ -55,7 +55,7 @@ export type EventGridIcon =
   | "layout"
   | "styling"
   | "menus"
-  | "signage"
+  | "stage"
   | "lighting"
   | "valet";
 

@@ -10,8 +10,8 @@ import {
   FlowerIcon,
   LayoutIcon,
   MicIcon,
+  MusicIcon,
   ScreenIcon,
-  SignpostIcon,
   SpeakerIcon,
   WifiIcon,
 } from "@/components/ui/Icons";
@@ -28,7 +28,7 @@ export const ICONS: Record<EventGridIcon, BadgeIcon> = {
   layout: LayoutIcon,
   styling: FlowerIcon,
   menus: BookIcon,
-  signage: SignpostIcon,
+  stage: MusicIcon,
   lighting: BulbIcon,
   valet: CarIcon,
 };

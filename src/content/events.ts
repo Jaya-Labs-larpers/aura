@@ -150,7 +150,7 @@ const included = {
     { icon: "karaoke", title: "In-House Karaoke (KTV)", text: `In the AURA${NBSP}Pavilion` },
     { icon: "styling", title: "Elegant Table Styling", text: `Decorative dining${NBSP}setting` },
     { icon: "menus", title: "Custom Menu & Place Cards", text: "Personalised for each guest" },
-    { icon: "signage", title: "Custom Logo Signage", text: `Your logo at${NBSP}the${NBSP}entrance` },
+    { icon: "stage", title: "Live Music / MC Stage", text: `A dedicated spot for performers` },
     { icon: "lighting", title: "Bespoke LED Venue Lighting", text: `The venue lit in${NBSP}your${NBSP}colours` },
   ] satisfies EventGridItem[],
 };

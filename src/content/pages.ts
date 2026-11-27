@@ -150,14 +150,14 @@ export const CONTACT_PAGE = {
     title: "Contact",
     description: "Find AURA Phnom Penh: address, opening hours, reservations, gift vouchers and careers.",
   },
-  hero: { slot: { label: "Contact photo", photo: "site/contact-rooftop-dining.webp" } satisfies Slot },
+  hero: { slot: { label: "Contact photo", photo: "site/rooftop-bar-signage-guests.jpg" } satisfies Slot },
   findUs: [
     {
       title: "Find Us",
       lines: [
         CONTACT.addressLines[0],
         CONTACT.addressLines[1],
-        "Arriving by car? A member of our team is at the entrance to help you park.",
+        "Arriving by car? We offer free valet parking — our team will welcome you at AURA.",
       ],
       actions: [
         { kind: "link", label: "Get directions →", href: CONTACT.googleMaps, external: true },
@@ -185,16 +185,17 @@ export const CONTACT_PAGE = {
       title: "Dress Code & Children",
       lines: [
         "There's no dress code at AURA — come as you are.",
-        "Children are always welcome, though ours is a restaurant and bar designed with grown-ups in mind.",
+        "Children are always welcome. As a rooftop lounge and bar, the music lifts as the evening goes on, so earlier is the easy time to bring little ones.",
       ],
     },
     {
       title: "Gift Vouchers",
-      lines: [
-        "Share an evening at AURA with someone special. Gift vouchers are available to purchase — simply email us and our team will take care of the rest.",
-        "We also love to welcome guests back, and may offer a voucher after your meal — on a first visit, for example, or above a minimum spend.",
+      lines: ["Treat someone special — let your partner or loved ones experience Mekong Modern Dining at AURA."],
+      actions: [
+        { kind: "link", label: "WhatsApp", href: WHATSAPP.href, external: true },
+        { kind: "link", label: "Telegram", href: TELEGRAM.href, external: true },
+        { kind: "link", label: "Email", href: `mailto:${CONTACT.email}?subject=Gift%20voucher` },
       ],
-      actions: [{ kind: "link", label: "Email us about gift vouchers →", href: `mailto:${CONTACT.email}?subject=Gift%20voucher` }],
     },
     {
       title: "Press & Media",
@@ -202,27 +203,31 @@ export const CONTACT_PAGE = {
     },
   ] satisfies ContactInfoItem[],
   map: {
+    title: "Looking for AURA?",
     slot: { label: "Map: AURA on Bassac Lane, BKK1" } satisfies Slot,
     ctas: [
       { eyebrow: "Private Events", title: "Host something private?", label: "Event Enquiries", href: "/events#enquire" },
-      { eyebrow: "Reservations", title: "Join us for lunch or dinner.", label: "Book a Table" },
     ],
   },
   enquiry: {
-    title: "Reach out to us",
+    title: "Contact Us",
     text: "We'll be in touch soon.",
     legend: "Contact Details",
     fields: {
       name: "Full Name",
       email: "Email Address",
+      phone: "Phone Number",
       subject: "Subject",
       message: "Message",
     },
     placeholders: {
       name: "Full Name",
       email: "Your Email",
+      phone: "12 345678",
       message: "Your message",
     },
+    reachMeOn: "Reach me on",
+    contactMethods: ["Email", "Phone", "WhatsApp", "Telegram"],
     subjects: ["General Enquiry", "Events & Private Dining", "Press & Media", "Careers", "Feedback"],
     terms: "I agree to the Terms & Conditions",
     submit: "Submit",
@@ -235,7 +240,11 @@ export const CONTACT_PAGE = {
   },
   team: {
     title: "Join the Team",
-    lines: ["If you're warm, curious and love looking after people, send us your CV and a few words about yourself."],
-    cta: { label: "Email your CV", href: `mailto:${CONTACT.email}?subject=Careers` } satisfies Link,
+    slot: { label: "AURA's kitchen team at the pass, plating a dish together", photo: "site/kitchen-team-pass-window.jpg" } satisfies Slot,
+    lines: [
+      "We're always on the lookout for exceptional people. Whether it's the kitchen, front of house, or our support office, there's a place for you here.",
+      "Start your AURA journey and help shape something special in Phnom Penh.",
+    ],
+    cta: { label: "Get in Touch", href: `mailto:${CONTACT.email}?subject=Careers` } satisfies Link,
   },
 };

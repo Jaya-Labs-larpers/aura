@@ -21,10 +21,7 @@ export function Header() {
   const lenis = useLenis();
   const { show } = useReservation();
   const headerRef = useRef<HTMLElement>(null);
-  // Contact's hero photo is bright and blurred, too low-contrast for a transparent nav —
-  // that page's header starts solid instead of waiting for a scroll past the top.
-  const isContact = pathname === "/contact";
-  const [solid, setSolid] = useState(isContact);
+  const [solid, setSolid] = useState(false);
   const { open, setOpen } = useMobileMenu();
   const [openedAt, setOpenedAt] = useState(pathname);
 
@@ -37,14 +34,14 @@ export function Header() {
     () =>
       subscribeScroll(() => {
         if (!isHome) {
-          setSolid(isContact || window.scrollY > 40);
+          setSolid(window.scrollY > 40);
           return;
         }
         const identity = document.getElementById("identity");
         const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0;
         setSolid(identity ? identity.getBoundingClientRect().top <= headerBottom : window.scrollY > 40);
       }),
-    [isHome, isContact],
+    [isHome],
   );
 
   useEffect(() => {

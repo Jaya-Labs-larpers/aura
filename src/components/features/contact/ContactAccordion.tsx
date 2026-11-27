@@ -32,7 +32,7 @@ function Actions({ actions }: { actions?: readonly ContactAction[] }) {
   const { show } = useReservation();
   if (!actions?.length) return null;
   return (
-    <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2.5">
+    <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2.5 md:mt-3">
       {actions.map((action) => {
         if (action.kind === "reserve") {
           return (
@@ -105,7 +105,7 @@ export function ContactAccordion({
               aria-expanded={open}
               aria-controls={panelId}
               onClick={() => setOpenIndex(open ? -1 : index)}
-              className="grid w-full grid-cols-[1fr_30px] items-center py-6 text-left"
+              className="grid w-full grid-cols-[1fr_30px] items-center py-2.5 text-left md:py-6"
             >
               <span className="font-display text-[18px] leading-[1.2] md:text-2xl">{item.title}</span>
               <ChevronIcon
@@ -125,7 +125,7 @@ export function ContactAccordion({
               )}
             >
               <div className="min-h-0 overflow-hidden">
-                <div className="flex flex-col gap-2 pb-6 text-[15px] leading-[22px] text-cream/60">
+                <div className="flex flex-col gap-1.5 pb-3 text-[15px] leading-[22px] text-cream/60 md:gap-2 md:pb-6">
                   {item.lines.map((line, lineIndex) => (
                     <Line key={lineIndex} line={line} />
                   ))}

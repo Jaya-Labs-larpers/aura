@@ -34,7 +34,7 @@ export const NAV: Link[] = [
   { href: "/our-story", label: "Our Story" },
   { href: "/menu", label: "Menu" },
   { href: "/events", label: "Private Events" },
-  { href: "/contact", label: "Contact" },
+  { href: "/contact", label: "Contact Us" },
 ];
 
 export const RESERVE: Link = { href: "/reservation", label: "Reservations" };
@@ -59,7 +59,7 @@ export const CONTACT = {
 export const HOURS = [
   { label: "Monday – Sunday", value: "11:30 AM – 01:00 AM" },
   { label: "Lunch", value: "11:30 AM – 03:30 PM" },
-  { label: "Dinner", value: "05:00 PM – 10:00 PM" },
+  { label: "Dinner", value: "05:00 PM – 01:00 AM" },
 ] as const;
 
 export type SocialIcon = "facebook" | "instagram" | "tiktok" | "whatsapp" | "telegram" | "linkedin";

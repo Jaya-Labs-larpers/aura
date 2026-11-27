@@ -98,22 +98,22 @@ const occasions = {
   title: "Whatever the occasion",
   items: [
     {
-      title: "Large corporate events",
+      title: "Large Corporate Events",
       text: `Year-end and Christmas parties, festivals and company${NBSP}milestones.`,
       photo: "events/private-event-year-end-party-toast.jpg",
     },
     {
-      title: "Business & networking",
+      title: "Business & Networking",
       text: "Client dinners, appreciation nights and industry mixers.",
       photo: "events/private-event-bubbles-networking.png",
     },
     {
-      title: "Team celebrations",
+      title: "Team Celebrations",
       text: "Welcome and farewell parties, onboarding and recruitment days.",
       photo: "events/private-event-team-dinner-table.jpg",
     },
     {
-      title: "Promotional events",
+      title: "Promotional Events",
       text: `Product launches, brand activations and${NBSP}announcements.`,
       photo: "events/private-event-grab-sangkran-night.jpg",
     },
@@ -151,7 +151,7 @@ const included = {
     { icon: "styling", title: "Elegant Table Styling", text: `Decorative dining${NBSP}setting` },
     { icon: "menus", title: "Custom Menu & Place Cards", text: "Personalised for each guest" },
     { icon: "signage", title: "Custom Logo Signage", text: `Your logo at${NBSP}the${NBSP}entrance` },
-    { icon: "lighting", title: "Custom LED Venue Lighting", text: `The venue lit in${NBSP}your${NBSP}colours` },
+    { icon: "lighting", title: "Bespoke LED Venue Lighting", text: `The venue lit in${NBSP}your${NBSP}colours` },
   ] satisfies EventGridItem[],
 };
 
@@ -164,7 +164,7 @@ export const EVENTS = {
   intro: {
     title: "Private Events",
     body: [
-      `At AURA, we craft private events that leave a lasting mark on every guest. From cocktail receptions and corporate parties to milestone celebrations to networking events, our indoor & open-air spaces and dedicated events team adapt to every occasion — a night of warm, Khmer-rooted hospitality in the heart of Phnom Penh's${NBSP}CBD.`,
+      `At AURA, we craft private events that leave a lasting mark on every guest. From cocktail receptions and corporate parties to milestone celebrations to networking events, our indoor & open-air spaces and dedicated events team adapt to every occasion — Discover a night of warm, Khmer-rooted hospitality in the heart of Phnom Penh's${NBSP}CBD.`,
       `Full venue buyouts available. Check out our unique spaces${NBSP}below.`,
     ],
     slides: [
@@ -207,8 +207,8 @@ export const EVENTS = {
     guestsLabel: `Group Size (# of${NBSP}Guests)`,
     contactViaLabel: "Contact via",
     contactLead: `Or call us directly${NBSP}via`,
-    typePlaceholder: "e.g. year-end party, client dinner, birthday",
-    contactMethods: ["WhatsApp", "Telegram", "Email"],
+    typePlaceholder: "e.g. year-end party, client dinner",
+    contactMethods: ["Mobile", "WhatsApp", "Telegram", "Email"],
     defaultGuests: 10,
     timeSlots: { from: "11:00", to: "23:00", stepMinutes: 15 },
     message: `Let us know what you have in mind — occasion, agenda, food & drinks, special${NBSP}requests…`,

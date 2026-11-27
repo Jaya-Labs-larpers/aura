@@ -22,7 +22,7 @@ interface OccasionStripProps {
  * carries its own photo with the copy overlaid, bottom-anchored
  * like `MediaCard`'s caption.
  */
-export function OccasionStrip({ eyebrow, title, text, items, speed = 0.9 }: OccasionStripProps) {
+export function OccasionStrip({ eyebrow, title, text, items, speed = 0.72 }: OccasionStripProps) {
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
 

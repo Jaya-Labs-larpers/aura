@@ -2,7 +2,7 @@ import type { Slot } from "./types";
 
 /** Copy and options for the reservation overlay (`<ReservationOverlay>`). */
 export const RESERVATION = {
-  hero: { label: "Spiral staircase to the rooftop bar at night", photo: "site/rooftop-bar-spiral-staircase-night.jpg" } satisfies Slot,
+  hero: { label: "Tropical courtyard bar at night", photo: "site/rooftop-bar-courtyard-night.png" } satisfies Slot,
   eyebrow: "Reservations",
   title: "Reserve your table",
   text: "Pick your space, date and party size. We'll confirm by email.",
@@ -11,7 +11,7 @@ export const RESERVATION = {
     { value: "indoor", label: "Indoor" },
     { value: "outdoor", label: "Outdoor" },
   ],
-  contactMethods: ["Mobile", "WhatsApp", "Telegram"],
+  contactMethods: ["Mobile", "WhatsApp", "Telegram", "Email"],
   notes: {
     label: "Message (optional)",
     placeholder: "e.g. nut allergy, vegetarian, seating preference, occasion…",

@@ -434,6 +434,15 @@
       3200
     ]
   },
+  "site/kitchen-team-pass-window.jpg": {
+    "src": "/images/photos/site/kitchen-team-pass-window",
+    "width": 996,
+    "height": 660,
+    "widths": [
+      640,
+      996
+    ]
+  },
   "site/lunch-lounge-table-setting.webp": {
     "src": "/images/photos/site/lunch-lounge-table-setting",
     "width": 4672,
@@ -466,6 +475,16 @@
       2048
     ]
   },
+  "site/rooftop-bar-courtyard-night.png": {
+    "src": "/images/photos/site/rooftop-bar-courtyard-night",
+    "width": 1536,
+    "height": 1024,
+    "widths": [
+      640,
+      1280,
+      1536
+    ]
+  },
   "site/rooftop-bar-day.jpg": {
     "src": "/images/photos/site/rooftop-bar-day",
     "width": 2000,
@@ -485,6 +504,16 @@
       640,
       1280,
       1716
+    ]
+  },
+  "site/rooftop-bar-signage-guests.jpg": {
+    "src": "/images/photos/site/rooftop-bar-signage-guests",
+    "width": 1537,
+    "height": 2048,
+    "widths": [
+      640,
+      1280,
+      1537
     ]
   },
   "site/rooftop-bar-spiral-staircase-night.jpg": {

@@ -34,9 +34,12 @@ export function ContactSplit() {
   return (
     <section
       ref={section}
-      className="relative grid min-h-svh overflow-hidden text-cream md:grid-cols-2"
+      className="relative flex h-svh flex-col overflow-hidden text-cream md:grid md:min-h-svh md:grid-cols-2"
     >
-      <div ref={media} className="relative aspect-[26/21] overflow-hidden will-change-transform md:aspect-auto">
+      <div
+        ref={media}
+        className="relative min-h-[96px] flex-1 overflow-hidden will-change-transform max-md:mask-b-from-50% max-md:mask-b-to-100%"
+      >
         <Photo
           slot={CONTACT_PAGE.hero.slot}
           sizes="(min-width: 768px) 50vw, 100vw"
@@ -49,9 +52,9 @@ export function ContactSplit() {
       </div>
       <div
         ref={content}
-        className="relative flex flex-col px-5 py-10 will-change-transform md:items-center md:justify-center md:px-8 md:py-24"
+        className="relative flex shrink-0 flex-col overflow-y-auto px-5 pb-4 will-change-transform md:flex-none md:items-center md:justify-center md:overflow-visible md:px-8 md:py-24"
       >
-        <div className="relative w-full max-w-[22rem]">
+        <div className="relative w-full md:max-w-[22rem]">
           <h1 className="sr-only">Contact AURA</h1>
           <ContactAccordion items={CONTACT_PAGE.findUs} onOpenChange={setPanelOpen} />
         </div>

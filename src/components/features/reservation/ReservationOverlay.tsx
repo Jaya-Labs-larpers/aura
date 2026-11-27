@@ -14,11 +14,15 @@ import { cn } from "@/lib/cn";
  * included). The X closes it with the same fade/rise used to open it, back to
  * that page exactly as it was left — nothing underneath ever unmounts.
  *
- * The image/form split mirrors the contact page's photo embed: a fixed-aspect
- * banner stacked above the form below 1024px (the form scrolls under it, so a
- * bigger photo never crowds it out), and side-by-side with the photo filling
- * the row's height from 1024px up. A close button stays pinned to the
- * viewport corner (not to the scrolling content) at every size.
+ * The image/form split mirrors the contact page's hero+accordion screen: below
+ * 1180px the photo is a flexible band (flex-1, floored at a min-height) that
+ * yields space to the form instead of claiming a fixed aspect ratio, so the two
+ * fit one screen together whenever the form is short enough, and the form's own
+ * overflow-y-auto is only a fallback once it isn't. Side-by-side with the photo
+ * filling the row's height from 1180px up — past every tablet's width, including
+ * iPad Pro 12.9" portrait (1024px), so only genuinely wide screens get the desktop
+ * split. A close button stays pinned to the viewport corner (not to the scrolling
+ * content) at every size.
  */
 export function ReservationOverlay() {
   const { open, hide, triggerRef } = useReservation();
@@ -76,25 +80,26 @@ export function ReservationOverlay() {
       </button>
 
       <div className="h-full overflow-hidden">
-        <div className="grid h-full grid-rows-[auto_1fr] lg:grid-cols-2 lg:grid-rows-1">
-          <div className="relative aspect-[16/10] overflow-hidden max-lg:mask-b-from-50% max-lg:mask-b-to-100% lg:aspect-auto lg:h-full">
+        <div className="flex h-full flex-col min-[1180px]:grid min-[1180px]:grid-cols-2 min-[1180px]:grid-rows-1">
+          <div className="relative min-h-[96px] flex-1 overflow-hidden max-[1179px]:mask-b-from-50% max-[1179px]:mask-b-to-100% min-[1180px]:aspect-auto min-[1180px]:h-full">
             <Photo
               slot={RESERVATION.hero}
-              sizes="(min-width: 1024px) 50vw, 100vw"
+              sizes="(min-width: 1180px) 50vw, 100vw"
               className="absolute inset-0 h-full w-full object-cover"
             />
           </div>
 
-          {/* Scrolls natively (Lenis is stopped while open) when the form outgrows a short viewport.
+          {/* shrink-0 below 1024px: sized by its own content so the photo (flex-1 above)
+              yields space to it first. Scrolls natively (Lenis is stopped while open) only
+              once the form still outgrows what's left of a short viewport.
               data-lenis-prevent: Lenis still calls preventDefault on wheel/touch while stopped
               (lenis.mjs onVirtualScroll), which would otherwise block this native scroll entirely. */}
           <div
             data-lenis-prevent
-            className="relative flex min-h-0 flex-col overflow-y-auto px-4 pt-2 pb-3 sm:px-6 sm:py-5 md:px-10 lg:px-16 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.25)_transparent]"
+            className="relative flex shrink-0 flex-col overflow-y-auto px-4 pt-2 pb-3 sm:px-6 sm:py-5 md:px-10 min-[1180px]:min-h-0 min-[1180px]:px-16 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.25)_transparent]"
           >
-            <div className="lg:my-auto">
-              <p className="text-[11px] font-medium tracking-[0.28em] uppercase opacity-70">{RESERVATION.eyebrow}</p>
-              <h2 className="mt-1 font-display text-lg leading-tight uppercase sm:text-2xl lg:text-4xl">
+            <div className="min-[1180px]:my-auto">
+              <h2 className="font-display text-lg leading-tight uppercase sm:text-2xl min-[1180px]:text-4xl">
                 {RESERVATION.title}
               </h2>
               <p className="mt-1 max-w-lg truncate text-[12px] opacity-80 sm:overflow-visible sm:text-[15px] sm:whitespace-normal">

@@ -3,7 +3,9 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { DatePicker } from "@/components/features/forms/DatePicker";
 import { Field, INPUT, fakeSubmit } from "@/components/features/forms/Field";
+import { PhoneField } from "@/components/features/forms/PhoneField";
 import { ChevronIcon, ClockIcon } from "@/components/ui/Icons";
+import { DEFAULT_COUNTRY } from "@/content/countries";
 import { RESERVATION } from "@/content/reservation";
 import { CONTACT } from "@/content/site";
 import { addDays, displayDate, phnomPenhNow, toMinutes } from "@/lib/dates";
@@ -72,6 +74,7 @@ export function BookingForm() {
   const [date, setDate] = useState("");
   const [space, setSpace] = useState<string>(RESERVATION.spaces[0].value);
   const [contact, setContact] = useState("");
+  const [countryIso2, setCountryIso2] = useState(DEFAULT_COUNTRY.iso2);
   const [loading, setLoading] = useState(false);
   const [summary, setSummary] = useState<Summary | null>(null);
 
@@ -107,6 +110,7 @@ export function BookingForm() {
       setDate("");
       setSpace(RESERVATION.spaces[0].value);
       setContact("");
+      setCountryIso2(DEFAULT_COUNTRY.iso2);
     });
   };
 
@@ -161,16 +165,44 @@ export function BookingForm() {
         </Field>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
-        <Field label="Guests">
-          <input type="number" name="guests" min={1} max={120} required placeholder="2" className={INPUT} />
+      <div className="grid grid-cols-[1fr_auto] gap-3">
+        <Field label="Full name">
+          <input type="text" name="name" autoComplete="name" required placeholder="Your name" className={INPUT} />
         </Field>
-        <Field label={contact ? "Phone" : "Phone (optional)"}>
-          <input type="tel" name="phone" autoComplete="tel" required={!!contact} placeholder="+855" className={INPUT} />
+        <Field label="Guests">
+          <input
+            type="number"
+            name="guests"
+            min={1}
+            max={120}
+            required
+            placeholder="2"
+            className={cn(INPUT, "w-16")}
+          />
         </Field>
       </div>
 
-      <div className="border-t border-cream/10 pt-3 sm:pt-4">
+      <div className="grid grid-cols-2 gap-3">
+        <Field label={contact && contact !== "Email" ? "Phone" : "Phone (optional)"}>
+          <PhoneField
+            countryIso2={countryIso2}
+            onCountryChange={setCountryIso2}
+            required={!!contact && contact !== "Email"}
+          />
+        </Field>
+        <Field label="Email">
+          <input
+            type="email"
+            name="email"
+            autoComplete="email"
+            required
+            placeholder="you@example.com"
+            className={INPUT}
+          />
+        </Field>
+      </div>
+
+      <div>
         <fieldset>
           <legend className="text-[11px] font-medium tracking-[0.2em] uppercase opacity-60">Reach me on</legend>
           <div className="mt-2 flex flex-wrap gap-2">
@@ -191,22 +223,6 @@ export function BookingForm() {
         </fieldset>
       </div>
 
-      <div className="grid grid-cols-2 gap-3">
-        <Field label="Full name">
-          <input type="text" name="name" autoComplete="name" required placeholder="Your name" className={INPUT} />
-        </Field>
-        <Field label="Email">
-          <input
-            type="email"
-            name="email"
-            autoComplete="email"
-            required
-            placeholder="you@example.com"
-            className={INPUT}
-          />
-        </Field>
-      </div>
-
       <Field label={RESERVATION.notes.label}>
         <textarea name="notes" rows={2} placeholder={RESERVATION.notes.placeholder} className={TEXTAREA} />
       </Field>
@@ -217,17 +233,19 @@ export function BookingForm() {
 }
 
 // Fixed-height pill rather than the shared full-hugging SubmitButton —
-// the Céla Vi form's submit sits left-aligned, not full width.
+// the Céla Vi form's submit sits right-aligned, not full width.
 function ReserveSubmit({ loading }: { loading: boolean }) {
   return (
-    <button
-      type="submit"
-      disabled={loading}
-      className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-cream bg-cream px-7 text-[13px] font-medium text-jungle transition-colors duration-500 ease-out-expo hover:border-bloom hover:bg-bloom hover:text-cream disabled:cursor-wait disabled:opacity-70 sm:h-11"
-    >
-      {loading && <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />}
-      {loading ? RESERVATION.sending : RESERVATION.submit}
-    </button>
+    <div className="flex justify-end">
+      <button
+        type="submit"
+        disabled={loading}
+        className="inline-flex h-10 items-center justify-center gap-2 rounded-full border border-cream bg-cream px-7 text-[13px] font-medium text-jungle transition-colors duration-500 ease-out-expo hover:border-bloom hover:bg-bloom hover:text-cream disabled:cursor-wait disabled:opacity-70 sm:h-11"
+      >
+        {loading && <span className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />}
+        {loading ? RESERVATION.sending : RESERVATION.submit}
+      </button>
+    </div>
   );
 }
 

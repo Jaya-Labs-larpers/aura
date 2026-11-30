@@ -20,25 +20,21 @@ export function JoinTeam() {
     >
       <h2 className="shrink-0 font-display text-3xl leading-[1.1] md:text-5xl">{title}</h2>
 
-      <div className="mt-6 min-h-[160px] w-full max-w-[1200px] flex-1 md:mt-6 md:max-h-[420px]">
-        <div className="relative h-full w-full overflow-hidden">
-          <Photo slot={slot} sizes="(min-width: 768px) 1200px, 100vw" className="absolute inset-0 h-full w-full" />
-        </div>
-      </div>
-
       <div className="mt-6 max-w-[800px] shrink-0">
         <p className="font-display text-base italic text-cream md:text-lg">{lines[0]}</p>
         <p className="mt-2 text-[14px] leading-[1.5] text-cream/70">{lines[1]}</p>
       </div>
 
       <div className="mt-5 shrink-0">
-        <Pill
-          href={cta.href}
-          tone="white"
-          className="h-auto rounded-none px-4 py-[13px] text-xs uppercase tracking-wide hover:border-bloom hover:bg-bloom hover:text-cream"
-        >
+        <Pill href={cta.href} tone="white">
           {cta.label}
         </Pill>
+      </div>
+
+      <div className="mt-6 min-h-[120px] w-full max-w-[1200px] flex-1 max-h-[260px] md:mt-6 md:max-h-[340px]">
+        <div className="relative h-full w-full overflow-hidden">
+          <Photo slot={slot} sizes="(min-width: 768px) 1200px, 100vw" className="absolute inset-0 h-full w-full" />
+        </div>
       </div>
     </section>
   );

@@ -75,6 +75,13 @@ export function BookingForm() {
   const [space, setSpace] = useState<string>(RESERVATION.spaces[0].value);
   const [contact, setContact] = useState("");
   const [countryIso2, setCountryIso2] = useState(DEFAULT_COUNTRY.iso2);
+  const [hasPhone, setHasPhone] = useState(false);
+  const phoneContactMethods = RESERVATION.contactMethods.filter((method) => method !== "Email");
+
+  const onPhoneChange = (digits: string) => {
+    setHasPhone(digits.length > 0);
+    if (!digits && contact !== "Email") setContact("");
+  };
   const [loading, setLoading] = useState(false);
   const [summary, setSummary] = useState<Summary | null>(null);
 
@@ -111,6 +118,7 @@ export function BookingForm() {
       setSpace(RESERVATION.spaces[0].value);
       setContact("");
       setCountryIso2(DEFAULT_COUNTRY.iso2);
+      setHasPhone(false);
     });
   };
 
@@ -188,6 +196,7 @@ export function BookingForm() {
             countryIso2={countryIso2}
             onCountryChange={setCountryIso2}
             required={!!contact && contact !== "Email"}
+            onChange={onPhoneChange}
           />
         </Field>
         <Field label="Email">
@@ -205,20 +214,40 @@ export function BookingForm() {
       <div>
         <fieldset>
           <legend className="text-[11px] font-medium tracking-[0.2em] uppercase opacity-60">Reach me on</legend>
-          <div className="mt-2 flex flex-wrap gap-2">
-            {RESERVATION.contactMethods.map((method) => (
-              <label key={method} className={PILL}>
-                <input
-                  type="radio"
-                  name="contactMethod"
-                  value={method}
-                  checked={contact === method}
-                  onChange={() => setContact(method)}
-                  className="sr-only"
-                />
-                {method}
-              </label>
-            ))}
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <label className={PILL}>
+              <input
+                type="radio"
+                name="contactMethod"
+                value="Email"
+                checked={contact === "Email"}
+                onChange={() => setContact("Email")}
+                className="sr-only"
+              />
+              Email
+            </label>
+            <div
+              className={cn(
+                "grid transition-all duration-500 ease-out-expo",
+                hasPhone ? "grid-cols-[1fr] opacity-100" : "grid-cols-[0fr] opacity-0",
+              )}
+            >
+              <div className="flex items-center gap-2 overflow-hidden">
+                {phoneContactMethods.map((method) => (
+                  <label key={method} className={cn(PILL, "shrink-0")}>
+                    <input
+                      type="radio"
+                      name="contactMethod"
+                      value={method}
+                      checked={contact === method}
+                      onChange={() => setContact(method)}
+                      className="sr-only"
+                    />
+                    {method}
+                  </label>
+                ))}
+              </div>
+            </div>
           </div>
         </fieldset>
       </div>

@@ -80,11 +80,18 @@ export function EventEnquiry({
   const [start, setStart] = useState("");
   const [contactMethod, setContactMethod] = useState("");
   const [countryIso2, setCountryIso2] = useState(DEFAULT_COUNTRY.iso2);
+  const [hasPhone, setHasPhone] = useState(false);
   const [loading, setLoading] = useState(false);
   const [summary, setSummary] = useState<EnquirySummary | null>(null);
   const dateFieldRef = useRef<DatePickerHandle>(null);
 
   const slots = buildTimeSlots(timeSlots);
+  const visibleContactMethods = hasPhone ? contactMethods : contactMethods.filter((method) => method === "Email");
+
+  const onPhoneChange = (digits: string) => {
+    setHasPhone(digits.length > 0);
+    if (!digits && contactMethod !== "Email") setContactMethod("");
+  };
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -111,6 +118,7 @@ export function EventEnquiry({
       setStart("");
       setContactMethod("");
       setCountryIso2(DEFAULT_COUNTRY.iso2);
+      setHasPhone(false);
     });
   };
 
@@ -201,8 +209,8 @@ export function EventEnquiry({
                 </div>
 
                 <div className="grid grid-cols-2 items-end gap-4">
-                  <Field label="Phone number">
-                    <PhoneField countryIso2={countryIso2} onCountryChange={setCountryIso2} />
+                  <Field label={contactMethod && contactMethod !== "Email" ? "Phone number" : "Phone number (optional)"}>
+                    <PhoneField countryIso2={countryIso2} onCountryChange={setCountryIso2} required={false} onChange={onPhoneChange} />
                   </Field>
                   <Field label="Email address">
                     <input type="email" name="email" autoComplete="email" required placeholder="Your email" className={CONTROL} />
@@ -224,7 +232,7 @@ export function EventEnquiry({
                       <option value="" disabled className="bg-glaze text-ink">
                         Select
                       </option>
-                      {contactMethods.map((method) => (
+                      {visibleContactMethods.map((method) => (
                         <option key={method} value={method} className="bg-glaze text-ink">
                           {method}
                         </option>
@@ -239,7 +247,7 @@ export function EventEnquiry({
                 <textarea
                   name="message"
                   aria-label="Message"
-                  rows={4}
+                  rows={6}
                   placeholder={message}
                   className="flex-1 resize-none rounded-md border border-ink/15 bg-ink/5 px-4 py-3 text-[15px] placeholder:text-[13px] placeholder:text-current/40 placeholder:leading-[1.5] focus:border-ink/15 focus:outline-none [scrollbar-width:thin] [scrollbar-color:rgba(16,35,30,0.3)_transparent]"
                 />

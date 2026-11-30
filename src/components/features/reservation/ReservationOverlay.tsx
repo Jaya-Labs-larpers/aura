@@ -81,7 +81,7 @@ export function ReservationOverlay() {
 
       <div className="h-full overflow-hidden">
         <div className="flex h-full flex-col min-[1180px]:grid min-[1180px]:grid-cols-2 min-[1180px]:grid-rows-1">
-          <div className="relative min-h-[96px] flex-1 overflow-hidden max-[1179px]:mask-b-from-50% max-[1179px]:mask-b-to-100% min-[1180px]:aspect-auto min-[1180px]:h-full">
+          <div className="relative min-h-[96px] flex-1 overflow-hidden max-[1179px]:mask-b-from-50% max-[1179px]:mask-b-to-100% max-[1179px]:max-h-[36vh] min-[1180px]:aspect-auto min-[1180px]:h-full">
             <Photo
               slot={RESERVATION.hero}
               sizes="(min-width: 1180px) 50vw, 100vw"
@@ -96,7 +96,7 @@ export function ReservationOverlay() {
               (lenis.mjs onVirtualScroll), which would otherwise block this native scroll entirely. */}
           <div
             data-lenis-prevent
-            className="relative flex shrink-0 flex-col overflow-y-auto px-4 pt-2 pb-3 sm:px-6 sm:py-5 md:px-10 min-[1180px]:min-h-0 min-[1180px]:px-16 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.25)_transparent]"
+            className="relative flex shrink-0 flex-col overflow-y-auto px-4 pt-2 pb-6 sm:px-6 sm:pt-5 sm:pb-8 md:px-10 min-[1180px]:min-h-0 min-[1180px]:px-16 [scrollbar-width:thin] [scrollbar-color:rgba(255,255,255,0.25)_transparent]"
           >
             <div className="min-[1180px]:my-auto">
               <h2 className="font-display text-lg leading-tight uppercase sm:text-2xl min-[1180px]:text-4xl">

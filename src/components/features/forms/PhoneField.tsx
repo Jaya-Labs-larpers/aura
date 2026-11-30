@@ -7,11 +7,13 @@ export function PhoneField({
   onCountryChange,
   placeholder = "12 345678",
   required = true,
+  onChange,
 }: {
   countryIso2: string;
   onCountryChange: (iso2: string) => void;
   placeholder?: string;
   required?: boolean;
+  onChange?: (digits: string) => void;
 }) {
   return (
     <div className="flex items-stretch border-b border-current/25">
@@ -24,7 +26,9 @@ export function PhoneField({
         required={required}
         placeholder={placeholder}
         onInput={(event) => {
-          event.currentTarget.value = event.currentTarget.value.replace(/\D/g, "");
+          const digits = event.currentTarget.value.replace(/\D/g, "");
+          event.currentTarget.value = digits;
+          onChange?.(digits);
         }}
         className="h-12 w-full min-w-0 border-0 bg-transparent px-0 py-3 text-[15px] placeholder:text-current/40 focus:outline-none focus:ring-0"
       />

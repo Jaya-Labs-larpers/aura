@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useReservation } from "@/components/features/reservation/ReservationProvider";
 import { Pill, PillButton } from "@/components/ui/Buttons";
 import { ChevronIcon } from "@/components/ui/Icons";
@@ -77,19 +77,8 @@ function Actions({ actions }: { actions?: readonly ContactAction[] }) {
  * open on load. Height animates via the grid-template-rows trick so the
  * section can grow past one screen without clipping or scrolling.
  */
-export function ContactAccordion({
-  items,
-  onOpenChange,
-}: {
-  items: readonly ContactInfoItem[];
-  /** Fires whenever a panel opens or closes, e.g. to zoom a related photo. */
-  onOpenChange?: (open: boolean) => void;
-}) {
+export function ContactAccordion({ items }: { items: readonly ContactInfoItem[] }) {
   const [openIndex, setOpenIndex] = useState(0);
-
-  useEffect(() => {
-    onOpenChange?.(openIndex !== -1);
-  }, [openIndex, onOpenChange]);
 
   return (
     <div className="flex flex-col">
@@ -105,7 +94,7 @@ export function ContactAccordion({
               aria-expanded={open}
               aria-controls={panelId}
               onClick={() => setOpenIndex(open ? -1 : index)}
-              className="grid w-full grid-cols-[1fr_30px] items-center py-2.5 text-left md:py-6"
+              className="grid w-full grid-cols-[1fr_30px] items-center py-2 text-left md:py-4"
             >
               <span className="font-display text-[18px] leading-[1.2] md:text-2xl">{item.title}</span>
               <ChevronIcon
@@ -125,7 +114,7 @@ export function ContactAccordion({
               )}
             >
               <div className="min-h-0 overflow-hidden">
-                <div className="flex flex-col gap-1.5 pb-3 text-[15px] leading-[22px] text-cream/60 md:gap-2 md:pb-6">
+                <div className="flex flex-col gap-1 pb-2 text-[15px] leading-[22px] text-cream/60 md:gap-1.5 md:pb-4">
                   {item.lines.map((line, lineIndex) => (
                     <Line key={lineIndex} line={line} />
                   ))}

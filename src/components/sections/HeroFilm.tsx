@@ -62,7 +62,7 @@ export function HeroFilm({ title, text, slides, ctas }: HeroFilmProps) {
           <div
             key={i}
             className={cn(
-              "absolute inset-0 transition-opacity duration-[2000ms] ease-in-out motion-reduce:animate-none",
+              "absolute inset-0 transition-opacity duration-[800ms] ease-in-out motion-reduce:animate-none",
               i === active ? "opacity-100" : "opacity-0",
               (i === active || i === prev) && (slot.zoomOut ? "animate-kenburns-out" : "animate-kenburns"),
             )}

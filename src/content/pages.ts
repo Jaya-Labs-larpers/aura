@@ -157,7 +157,7 @@ export const CONTACT_PAGE = {
       lines: [
         CONTACT.addressLines[0],
         CONTACT.addressLines[1],
-        "Arriving by car? We offer free valet parking — our team will welcome you at AURA.",
+        "Arriving by car? We offer free valet parking — our team will welcome you at AURA's ground floor, west side of the building.",
       ],
       actions: [
         { kind: "link", label: "Get directions →", href: CONTACT.googleMaps, external: true },
@@ -170,7 +170,6 @@ export const CONTACT_PAGE = {
       lines: [
         ...HOURS.map((hours) => `${hours.label}: ${hours.value}`),
         "Our bar and rooftop lounge stay open until 1:00 AM every night.",
-        "Dine in our open-air garden, or settle in indoors.",
       ],
     },
     {
@@ -203,10 +202,16 @@ export const CONTACT_PAGE = {
     },
   ] satisfies ContactInfoItem[],
   map: {
-    title: "Looking for AURA?",
+    title: "Our Location",
     slot: { label: "Map: AURA on Bassac Lane, BKK1" } satisfies Slot,
     ctas: [
-      { eyebrow: "Private Events", title: "Host something private?", label: "Event Enquiries", href: "/events#enquire" },
+      {
+        eyebrow: "Private Events",
+        title: "Looking to Host a Private Event?",
+        label: "Event Enquiries",
+        href: "/events#enquire",
+        learnMore: { label: "Learn more", href: "/events" },
+      },
     ],
   },
   enquiry: {
@@ -226,7 +231,7 @@ export const CONTACT_PAGE = {
       phone: "12 345678",
       message: "Your message",
     },
-    reachMeOn: "Reach me on",
+    reachMeOn: "Preferred Way of Contact",
     contactMethods: ["Email", "Phone", "WhatsApp", "Telegram"],
     subjects: ["General Enquiry", "Events & Private Dining", "Press & Media", "Careers", "Feedback"],
     terms: "I agree to the Terms & Conditions",

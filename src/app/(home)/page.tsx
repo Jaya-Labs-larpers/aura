@@ -39,8 +39,6 @@ export default function HomePage() {
       <MediaCard id="taste" {...HOME.taste} />
       <MediaCard id="lunch" {...HOME.lunch} />
       <Offers heading={HOME.offersHeading} offers={HOME.offers} />
-      {/* Unset background: shows the body's patterned green ground. */}
-      <div className="h-6 md:h-8" aria-hidden="true" />
       <Location {...HOME.location} />
       {/* Location stays sticky (every breakpoint) and this block, which sits
           above it in z-order, scrolls up over it into one full-screen close —

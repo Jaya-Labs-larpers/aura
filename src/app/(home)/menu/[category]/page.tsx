@@ -72,7 +72,8 @@ export default async function CategoryMenuPage({ params }: PageProps<"/menu/[cat
                   <Fragment key={item.name}>
                     {item.group && item.group !== category.items[i - 1]?.group && (
                       <li aria-hidden="true" className="flex items-center gap-4 pt-10 pb-2 first:pt-0">
-                        <span className="font-display text-sm tracking-[0.08em] uppercase opacity-80">{item.group}</span>
+                        <span aria-hidden="true" className="h-px flex-1 bg-ink/15" />
+                        <span className="shrink-0 font-display text-sm tracking-[0.08em] uppercase opacity-80">{item.group}</span>
                         <span aria-hidden="true" className="h-px flex-1 bg-ink/15" />
                       </li>
                     )}
@@ -102,7 +103,7 @@ export default async function CategoryMenuPage({ params }: PageProps<"/menu/[cat
         </div>
 
         {DATA.legend && (
-          <div className="relative mt-auto border-t border-ink/8 bg-glaze px-4 py-6 font-mono text-[11px] leading-relaxed md:px-12 lg:px-16">
+          <div className="relative mt-auto border-t border-ink/8 bg-glaze px-4 pt-6 pb-4 font-mono text-[11px] leading-relaxed md:px-12 md:pb-12 lg:px-16 lg:pb-16">
             <LeafTone clear="linear-gradient(to top, #000 55%, transparent 100%)" />
             <div className="relative space-y-2">
               {/* Each mark sits in a fixed-width, left-aligned column so the two rows' marks

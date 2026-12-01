@@ -5,6 +5,7 @@ import { ENQUIRE_ID } from "@/components/features/events/EventActions";
 import { DatePicker, type DatePickerHandle } from "@/components/features/forms/DatePicker";
 import { EnquiryConfirmation } from "@/components/features/forms/EnquiryConfirmation";
 import { CONTROL, Field, SubmitButton, fakeSubmit } from "@/components/features/forms/Field";
+import { OptionPicker } from "@/components/features/forms/OptionPicker";
 import { PhoneField } from "@/components/features/forms/PhoneField";
 import { Eyebrow } from "@/components/ui/Buttons";
 import { LeafTone, PlateLeaf } from "@/components/ui/LeafMotif";
@@ -84,6 +85,8 @@ export function EventEnquiry({
   const [loading, setLoading] = useState(false);
   const [summary, setSummary] = useState<EnquirySummary | null>(null);
   const dateFieldRef = useRef<DatePickerHandle>(null);
+  const startRef = useRef<HTMLButtonElement>(null);
+  const contactMethodRef = useRef<HTMLButtonElement>(null);
 
   const slots = buildTimeSlots(timeSlots);
   const visibleContactMethods = hasPhone ? contactMethods : contactMethods.filter((method) => method === "Email");
@@ -97,6 +100,14 @@ export function EventEnquiry({
     event.preventDefault();
     if (!date && !today) {
       dateFieldRef.current?.focus();
+      return;
+    }
+    if (!start) {
+      startRef.current?.focus();
+      return;
+    }
+    if (!contactMethod) {
+      contactMethodRef.current?.focus();
       return;
     }
     const form = event.currentTarget;
@@ -174,16 +185,16 @@ export function EventEnquiry({
                     />
                   </Field>
                   <Field label="Start time">
-                    <select name="start" required value={start} onChange={(event) => setStart(event.target.value)} className={CONTROL}>
-                      <option value="" disabled className="bg-glaze text-ink">
-                        Select
-                      </option>
-                      {slots.map((slot) => (
-                        <option key={slot.value} value={slot.value} className="bg-glaze text-ink">
-                          {slot.label}
-                        </option>
-                      ))}
-                    </select>
+                    <OptionPicker
+                      ref={startRef}
+                      name="start"
+                      options={slots}
+                      value={start}
+                      onChange={setStart}
+                      ariaLabel="Choose a start time"
+                      variant="light"
+                      className={CONTROL}
+                    />
                   </Field>
                 </div>
 
@@ -222,22 +233,16 @@ export function EventEnquiry({
                     <input type="text" name="company" autoComplete="organization" placeholder="Company name" className={CONTROL} />
                   </Field>
                   <Field label={contactViaLabel}>
-                    <select
+                    <OptionPicker
+                      ref={contactMethodRef}
                       name="contactMethod"
-                      required
+                      options={visibleContactMethods.map((method) => ({ value: method, label: method }))}
                       value={contactMethod}
-                      onChange={(event) => setContactMethod(event.target.value)}
+                      onChange={setContactMethod}
+                      ariaLabel="Choose how to be reached"
+                      variant="light"
                       className={CONTROL}
-                    >
-                      <option value="" disabled className="bg-glaze text-ink">
-                        Select
-                      </option>
-                      {visibleContactMethods.map((method) => (
-                        <option key={method} value={method} className="bg-glaze text-ink">
-                          {method}
-                        </option>
-                      ))}
-                    </select>
+                    />
                   </Field>
                 </div>
               </div>

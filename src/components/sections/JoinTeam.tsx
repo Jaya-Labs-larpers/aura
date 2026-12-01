@@ -21,7 +21,7 @@ export function JoinTeam() {
       <h2 className="shrink-0 font-display text-3xl leading-[1.1] md:text-5xl">{title}</h2>
 
       <div className="mt-6 max-w-[800px] shrink-0">
-        <p className="font-display text-base italic text-cream md:text-lg">{lines[0]}</p>
+        <p className="font-display text-base text-cream md:text-lg">{lines[0]}</p>
         <p className="mt-2 text-[14px] leading-[1.5] text-cream/70">{lines[1]}</p>
       </div>
 

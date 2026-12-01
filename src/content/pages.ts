@@ -231,7 +231,7 @@ export const CONTACT_PAGE = {
       phone: "12 345678",
       message: "Your message",
     },
-    reachMeOn: "Preferred Way of Contact",
+    reachMeOn: "Preferred Contact Method",
     contactMethods: ["Email", "Phone", "WhatsApp", "Telegram"],
     subjects: ["General Enquiry", "Events & Private Dining", "Press & Media", "Careers", "Feedback"],
     terms: "I agree to the Terms & Conditions",

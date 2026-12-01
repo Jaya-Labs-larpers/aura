@@ -3,8 +3,9 @@
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { DatePicker } from "@/components/features/forms/DatePicker";
 import { Field, INPUT, fakeSubmit } from "@/components/features/forms/Field";
+import { OptionPicker } from "@/components/features/forms/OptionPicker";
 import { PhoneField } from "@/components/features/forms/PhoneField";
-import { ChevronIcon, ClockIcon } from "@/components/ui/Icons";
+import { ClockIcon } from "@/components/ui/Icons";
 import { DEFAULT_COUNTRY } from "@/content/countries";
 import { RESERVATION } from "@/content/reservation";
 import { CONTACT } from "@/content/site";
@@ -18,8 +19,9 @@ import { prefersReducedMotion } from "@/lib/scroll";
 const FIELD_BOX =
   "w-full rounded-lg border border-cream/15 bg-cream/[0.06] px-3 py-1.5 sm:py-2 text-[14px] text-cream placeholder:text-cream/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors focus:border-cream/70 focus:bg-cream/[0.1] focus:outline-none focus:ring-0 [color-scheme:dark]";
 
-// Time shares an icon-left, chevron-right treatment on top of FIELD_BOX.
-const FIELD_BOX_ICON = cn(FIELD_BOX, "appearance-none pl-9 pr-8");
+// Time shares an icon-left treatment on top of FIELD_BOX; OptionPicker
+// supplies its own chevron on the right.
+const FIELD_BOX_ICON = cn(FIELD_BOX, "pl-9");
 
 // Side-by-side segmented toggle for the venue choice (Indoor / Outdoor) — a pair
 // of buttons in one row instead of a dropdown, to save vertical space.
@@ -73,6 +75,8 @@ export function BookingForm() {
   const [today = "", nowMinutes = "0"] = clock.split(" ");
   const [date, setDate] = useState("");
   const [space, setSpace] = useState<string>(RESERVATION.spaces[0].value);
+  const [time, setTime] = useState("");
+  const timeRef = useRef<HTMLButtonElement>(null);
   const [contact, setContact] = useState("");
   const [countryIso2, setCountryIso2] = useState(DEFAULT_COUNTRY.iso2);
   const [hasPhone, setHasPhone] = useState(false);
@@ -98,6 +102,10 @@ export function BookingForm() {
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (!time) {
+      timeRef.current?.focus();
+      return;
+    }
     const form = event.currentTarget;
     const data = new FormData(form);
     const read = (key: string) => String(data.get(key) ?? "");
@@ -116,6 +124,7 @@ export function BookingForm() {
       form.reset();
       setDate("");
       setSpace(RESERVATION.spaces[0].value);
+      setTime("");
       setContact("");
       setCountryIso2(DEFAULT_COUNTRY.iso2);
       setHasPhone(false);
@@ -157,18 +166,17 @@ export function BookingForm() {
 
         <Field label="Time">
           <div className="relative mt-1">
-            <ClockIcon className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 opacity-60" />
-            <select name="time" required defaultValue="" className={FIELD_BOX_ICON}>
-              <option value="" disabled className="bg-jungle">
-                Select
-              </option>
-              {times.map((time) => (
-                <option key={time} value={time} className="bg-jungle">
-                  {label(time)}
-                </option>
-              ))}
-            </select>
-            <ChevronIcon className="pointer-events-none absolute top-1/2 right-3 h-3.5 w-3.5 -translate-y-1/2 opacity-60" />
+            <ClockIcon className="pointer-events-none absolute top-1/2 left-3 z-10 h-4 w-4 -translate-y-1/2 opacity-60" />
+            <OptionPicker
+              ref={timeRef}
+              name="time"
+              options={times.map((slot) => ({ value: slot, label: label(slot) }))}
+              value={time}
+              onChange={setTime}
+              ariaLabel="Choose a time"
+              variant="dark"
+              className={FIELD_BOX_ICON}
+            />
           </div>
         </Field>
       </div>

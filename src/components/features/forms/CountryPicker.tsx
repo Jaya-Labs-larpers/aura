@@ -60,20 +60,50 @@ export function CountryPicker({ name, countries, value, onChange }: CountryPicke
 
   const priorityCount = query.trim() ? 0 : PRIORITY_ISO2.length;
 
-  const openPopover = () => {
+  const computePosition = () => {
     const rect = buttonRef.current?.getBoundingClientRect();
-    if (rect) {
-      const width = Math.min(300, window.innerWidth - 24);
-      const left = Math.min(Math.max(rect.left, 12), window.innerWidth - width - 12);
-      const upward = rect.bottom + 360 > window.innerHeight && rect.top > 360;
-      setOpenUpward(upward);
-      setPosition({ left, width, top: upward ? rect.top - 8 : rect.bottom + 8 });
-    }
+    if (!rect) return;
+    const width = Math.min(300, window.innerWidth - 24);
+    const left = Math.min(Math.max(rect.left, 12), window.innerWidth - width - 12);
+    const upward = rect.bottom + 360 > window.innerHeight && rect.top > 360;
+    setOpenUpward(upward);
+    setPosition({ left, width, top: upward ? rect.top - 8 : rect.bottom + 8 });
+  };
+
+  const openPopover = () => {
+    computePosition();
     setQuery("");
     setHighlighted(Math.max(0, defaultOrder.findIndex((country) => country.iso2 === value)));
     setVisible(reducedMotion);
     setOpen(true);
   };
+
+  // Re-anchor to the trigger button on scroll/resize instead of staying
+  // pinned to the viewport spot it opened at; close once the trigger scrolls
+  // out of view entirely.
+  useEffect(() => {
+    if (!open) return;
+    let ticking = false;
+    const onTrack = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        ticking = false;
+        const rect = buttonRef.current?.getBoundingClientRect();
+        if (!rect || rect.bottom < 0 || rect.top > window.innerHeight) {
+          setOpen(false);
+          return;
+        }
+        computePosition();
+      });
+    };
+    window.addEventListener("scroll", onTrack, { passive: true, capture: true });
+    window.addEventListener("resize", onTrack);
+    return () => {
+      window.removeEventListener("scroll", onTrack, { capture: true });
+      window.removeEventListener("resize", onTrack);
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open || reducedMotion) return;

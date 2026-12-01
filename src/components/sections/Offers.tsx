@@ -52,7 +52,7 @@ export function Offers({ heading, offers }: { heading?: string; offers: Feature[
           className="px-3 pt-10 pb-10 text-center font-display text-4xl leading-[1.1] text-cream md:px-6 md:pt-14 md:pb-14 md:text-5xl"
         />
       )}
-      <section className="relative flex min-h-dvh max-w-full flex-col justify-end overflow-hidden bg-jungle text-cream aspect-[2/3] md:aspect-[3/2] md:min-h-0 lg:aspect-[1920/900]">
+      <section className="relative mb-4 flex min-h-dvh max-w-full flex-col justify-end overflow-hidden bg-jungle text-cream aspect-[2/3] md:aspect-[3/2] md:min-h-0 lg:aspect-[1920/900]">
       {offers.map((o, i) => (
         <div
           key={`${o.title}-${i}`}

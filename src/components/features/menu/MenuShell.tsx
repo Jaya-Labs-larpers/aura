@@ -31,8 +31,13 @@ export function MenuShell({ data, children }: { data: MenuData; children: ReactN
     // page's very top leaves the category heading off-screen — land on the heading instead.
     const mobile = window.matchMedia("(max-width: 767px)").matches;
     const heading = mobile ? document.getElementById("menu-category-heading") : null;
-    if (heading) lenis?.scrollTo(heading, { immediate: true });
-    else lenis?.scrollTo(0, { immediate: true });
+    if (heading) {
+      // scrollTo aligns the heading's top with the viewport's top by default, which puts it
+      // right behind the fixed header (it has no document-flow space reserved for it here,
+      // unlike the page's own pt-20). Offset by the header's real height so it lands below it.
+      const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
+      lenis?.scrollTo(heading, { offset: -(headerHeight + 16), immediate: true });
+    } else lenis?.scrollTo(0, { immediate: true });
   }, [pathname, lenis]);
 
   const pathCategory = data.categories.find((category) => pathname.endsWith(`/menu/${category.key}`));
@@ -95,22 +100,24 @@ export function MenuShell({ data, children }: { data: MenuData; children: ReactN
     // pane) scrolls. Mobile keeps normal page scroll and ends right at the pane, no trailing gap.
     <div className="flex flex-col pt-20 text-cream md:h-dvh md:overflow-hidden md:pt-24">
       <div className="px-5 text-center md:px-8 lg:px-16">
-        <Eyebrow>Menu</Eyebrow>
-        <div className="mx-auto mt-4 flex max-w-2xl flex-nowrap justify-center gap-x-4 gap-y-2 border-b border-cream/15 pb-4 md:gap-x-10">
-          {data.menus.map((menu) => (
-            <button
-              key={menu.key}
-              type="button"
-              onClick={() => setMenuKey(menu.key)}
-              aria-current={menuKey === menu.key || undefined}
-              className={cn(
-                "whitespace-nowrap py-2 font-mono text-xs tracking-[0.15em] uppercase transition-colors duration-300 ease-out-expo md:text-base md:tracking-[0.2em]",
-                menuKey === menu.key ? "text-cream" : "text-cream/40 hover:text-cream/70",
-              )}
-            >
-              {menu.label}
-            </button>
-          ))}
+        <Eyebrow className="text-sm md:text-[11px]">Menu</Eyebrow>
+        <div className="mt-4 border-b border-cream/15 pb-4">
+          <div className="mx-auto flex max-w-2xl flex-nowrap justify-center gap-x-3 gap-y-2 md:gap-x-10">
+            {data.menus.map((menu) => (
+              <button
+                key={menu.key}
+                type="button"
+                onClick={() => setMenuKey(menu.key)}
+                aria-current={menuKey === menu.key || undefined}
+                className={cn(
+                  "whitespace-nowrap py-2 font-mono text-sm tracking-[0.1em] uppercase transition-colors duration-300 ease-out-expo md:text-base md:tracking-[0.2em]",
+                  menuKey === menu.key ? "text-cream" : "text-cream/40 hover:text-cream/70",
+                )}
+              >
+                {menu.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

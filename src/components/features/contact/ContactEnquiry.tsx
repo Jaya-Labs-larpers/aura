@@ -1,20 +1,58 @@
 "use client";
 
-import { forwardRef, useEffect, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent } from "react";
+import {
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type PointerEvent as ReactPointerEvent,
+  type WheelEvent as ReactWheelEvent,
+} from "react";
 import { EnquiryConfirmation } from "@/components/features/forms/EnquiryConfirmation";
 import { CONTROL, Field, SubmitButton, fakeSubmit } from "@/components/features/forms/Field";
+import { OptionPicker } from "@/components/features/forms/OptionPicker";
 import { PhoneField } from "@/components/features/forms/PhoneField";
 import { useReservation } from "@/components/features/reservation/ReservationProvider";
 import { Eyebrow, Pill, PillButton } from "@/components/ui/Buttons";
-import { ChevronIcon, CheckIcon, CopyIcon } from "@/components/ui/Icons";
+import { CheckIcon, CopyIcon } from "@/components/ui/Icons";
 import { RevealText } from "@/components/ui/Reveal";
 import { DEFAULT_COUNTRY } from "@/content/countries";
 import { CONTACT_PAGE } from "@/content/pages";
 import { CONTACT } from "@/content/site";
 import { cn } from "@/lib/cn";
-import { prefersReducedMotion } from "@/lib/scroll";
 
 const ENQUIRY = CONTACT_PAGE.enquiry;
+
+// The embed's `!1d<meters>` segment sets the map's visible span; halving it
+// per step approximates one Google Maps zoom level, without a Maps JS API
+// key, by just reloading the iframe at a new value. The center never changes
+// — the map is pinned in place and can't be panned, only zoomed (mouse wheel
+// or pinch), via the pointer-events-none iframe + gesture overlay below.
+const MAP_SRC =
+  "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.9113582445484!2d104.92960147020452!3d11.55821209086198!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109512fcec13b39%3A0xe0ab8387945c330a!2sAURA%20-%20Phnom%20Penh!5e0!3m2!1sen!2skh!4v1795157484985!5m2!1sen!2skh";
+const MAP_BASE_SPAN = 3908.9113582445484;
+const ZOOM_MIN = -3;
+const ZOOM_MAX = 6;
+
+function spanAtStep(step: number) {
+  return MAP_BASE_SPAN * Math.pow(2, -step);
+}
+
+function mapSrcAt(step: number) {
+  return MAP_SRC.replace(/!1d[\d.]+/, `!1d${spanAtStep(step)}`);
+}
+
+interface Point {
+  x: number;
+  y: number;
+}
+
+function pointerDistance(a: Point, b: Point) {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+function pointerMidpoint(a: Point, b: Point): Point {
+  return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
+}
 
 interface EnquirySummary {
   name: string;
@@ -53,11 +91,80 @@ export function ContactEnquiry() {
   };
   const [subject, setSubject] = useState("");
   const [mapCopied, setMapCopied] = useState(false);
+  const [zoomStep, setZoomStep] = useState(0);
+  const [mapLoading, setMapLoading] = useState(false);
   const contactMethodRef = useRef<HTMLButtonElement>(null);
   const subjectRef = useRef<HTMLButtonElement>(null);
   const formColumnRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
+  const mapIframeRef = useRef<HTMLIFrameElement>(null);
   const mapTitleRef = useRef<HTMLDivElement>(null);
+  // Only wheel/pointer handlers read these; they never drive a render.
+  const wheelLockRef = useRef(false);
+  const pinchRef = useRef<{ pointers: Map<number, Point>; startDist: number }>({
+    pointers: new Map(),
+    startDist: 0,
+  });
+
+  const stepZoom = (delta: number) => {
+    setMapLoading(true);
+    setZoomStep((step) => Math.min(ZOOM_MAX, Math.max(ZOOM_MIN, step + delta)));
+  };
+
+  // Mouse wheel zooms in/out; throttled so one wheel tick is one step rather
+  // than flooding the iframe with reloads.
+  const onMapWheel = (e: ReactWheelEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    if (wheelLockRef.current) return;
+    wheelLockRef.current = true;
+    stepZoom(e.deltaY < 0 ? 1 : -1);
+    setTimeout(() => {
+      wheelLockRef.current = false;
+    }, 180);
+  };
+
+  // Two-finger pinch zooms (live scale preview while held, committed as a
+  // zoom step on release); a single finger or mouse drag does nothing, so
+  // the map's position never moves, only its zoom level.
+  const onMapPointerDown = (e: ReactPointerEvent<HTMLDivElement>) => {
+    e.currentTarget.setPointerCapture(e.pointerId);
+    const g = pinchRef.current;
+    g.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (g.pointers.size === 2) {
+      const pts = [...g.pointers.values()];
+      g.startDist = pointerDistance(pts[0], pts[1]);
+    }
+  };
+
+  const onMapPointerMove = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const g = pinchRef.current;
+    if (!g.pointers.has(e.pointerId) || g.pointers.size !== 2) return;
+    g.pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const rect = mapRef.current?.getBoundingClientRect();
+    const el = mapIframeRef.current;
+    if (!rect || !el) return;
+    const pts = [...g.pointers.values()];
+    const scale = pointerDistance(pts[0], pts[1]) / g.startDist;
+    const mid = pointerMidpoint(pts[0], pts[1]);
+    el.style.transformOrigin = `${mid.x - rect.left}px ${mid.y - rect.top}px`;
+    el.style.transform = `scale(${scale})`;
+  };
+
+  const onMapPointerUp = (e: ReactPointerEvent<HTMLDivElement>) => {
+    const g = pinchRef.current;
+    if (g.pointers.size === 2) {
+      const pts = [...g.pointers.values()];
+      const scale = pointerDistance(pts[0], pts[1]) / g.startDist;
+      stepZoom(Math.log2(scale));
+    }
+    g.pointers.delete(e.pointerId);
+    if (mapIframeRef.current) mapIframeRef.current.style.transform = "";
+  };
+
+  const onMapPointerCancel = (e: ReactPointerEvent<HTMLDivElement>) => {
+    pinchRef.current.pointers.delete(e.pointerId);
+    if (mapIframeRef.current) mapIframeRef.current.style.transform = "";
+  };
 
   const copyMapUrl = async () => {
     try {
@@ -180,10 +287,11 @@ export function ContactEnquiry() {
                     <OptionPicker
                       ref={contactMethodRef}
                       name="contactMethod"
-                      options={visibleMethods}
+                      options={visibleMethods.map((method) => ({ value: method, label: method }))}
                       value={contactMethod}
                       onChange={setContactMethod}
                       ariaLabel="Choose how to be reached"
+                      className={CONTROL}
                     />
                   </Field>
                 </div>
@@ -192,10 +300,11 @@ export function ContactEnquiry() {
                   <OptionPicker
                     ref={subjectRef}
                     name="subject"
-                    options={ENQUIRY.subjects}
+                    options={ENQUIRY.subjects.map((subjectOption) => ({ value: subjectOption, label: subjectOption }))}
                     value={subject}
                     onChange={setSubject}
                     ariaLabel="Choose a subject"
+                    className={CONTROL}
                   />
                 </Field>
 
@@ -214,11 +323,15 @@ export function ContactEnquiry() {
           <RevealText text={CONTACT_PAGE.map.title} className="font-display text-[28px] leading-[1.15] md:text-3xl" />
         </div>
         <div className="mt-8 flex flex-col gap-4 md:mt-12">
-          <div ref={mapRef} className="relative aspect-auto h-[55vh] w-full overflow-hidden rounded-sm shadow-[0_4px_24px_rgba(4,32,26,0.35)] md:h-auto md:min-h-[clamp(100px,22dvh,252px)] md:flex-1">
+          <div ref={mapRef} className="relative aspect-auto h-[55vh] w-full overflow-hidden rounded-sm border border-cream/10 shadow-[0_4px_24px_rgba(4,32,26,0.35)] md:h-auto md:min-h-[clamp(100px,22dvh,252px)] md:flex-1">
             <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3908.9113582445484!2d104.92960147020452!3d11.55821209086198!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3109512fcec13b39%3A0xe0ab8387945c330a!2sAURA%20-%20Phnom%20Penh!5e0!3m2!1sen!2skh!4v1795157484985!5m2!1sen!2skh"
+              src={mapSrcAt(zoomStep)}
+              onLoad={() => setMapLoading(false)}
               title="Map: AURA on Bassac Lane, BKK1"
-              className="absolute inset-0 h-full w-full border-0"
+              className={cn(
+                "pointer-events-none absolute inset-0 h-full w-full border-0 transition-[opacity,transform] duration-500 ease-out-expo motion-reduce:transition-none",
+                mapLoading ? "scale-105 opacity-0" : "scale-100 opacity-100",
+              )}
               loading="lazy"
               referrerPolicy="strict-origin-when-cross-origin"
               allowFullScreen
@@ -226,35 +339,64 @@ export function ContactEnquiry() {
             <button
               type="button"
               onClick={copyMapUrl}
-              className="absolute right-2 top-2 flex h-8 items-center gap-1.5 rounded-full bg-jungle/80 px-3 text-[11px] font-medium text-cream backdrop-blur-sm transition-colors duration-300 hover:bg-bloom/90"
+              className="absolute right-2 top-2 flex h-8 w-[136px] items-center justify-center gap-1.5 rounded-full bg-jungle/80 text-[11px] font-medium text-cream backdrop-blur-sm transition-colors duration-300 hover:bg-bloom/90"
             >
               {mapCopied ? <CheckIcon className="h-3.5 w-3.5" /> : <CopyIcon className="h-3.5 w-3.5" />}
               {mapCopied ? "Copied" : "Copy Location Link"}
             </button>
+            <div className="absolute bottom-2 right-2 flex flex-col overflow-hidden rounded-full bg-jungle/80 backdrop-blur-sm">
+              <button
+                type="button"
+                onClick={() => {
+                  setMapLoading(true);
+                  setZoomStep((step) => Math.min(ZOOM_MAX, step + 1));
+                }}
+                disabled={zoomStep >= ZOOM_MAX}
+                aria-label="Zoom in"
+                className="flex h-8 w-8 items-center justify-center text-[15px] font-medium text-cream transition-colors duration-300 hover:bg-bloom/90 disabled:opacity-40 disabled:hover:bg-transparent"
+              >
+                +
+              </button>
+              <div className="h-px bg-cream/20" />
+              <button
+                type="button"
+                onClick={() => {
+                  setMapLoading(true);
+                  setZoomStep((step) => Math.max(ZOOM_MIN, step - 1));
+                }}
+                disabled={zoomStep <= ZOOM_MIN}
+                aria-label="Zoom out"
+                className="flex h-8 w-8 items-center justify-center text-[15px] font-medium text-cream transition-colors duration-300 hover:bg-bloom/90 disabled:opacity-40 disabled:hover:bg-transparent"
+              >
+                −
+              </button>
+            </div>
           </div>
           <div className="flex shrink-0 flex-col justify-center gap-5">
             {ctas.map((cta) => (
-              <div key={cta.label} className="flex flex-row items-center justify-between gap-3 md:gap-4">
-                <div className="flex min-w-0 flex-1 flex-col gap-1.5 lg:w-auto lg:flex-none">
-                  <p className="font-display text-[13px] text-cream/70 leading-[1.25] md:text-lg md:text-cream lg:text-2xl">{cta.title}</p>
+              <div key={cta.label} className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between md:gap-4">
+                <p className="w-full min-w-0 whitespace-nowrap text-center font-display text-[clamp(15px,5vw,19px)] text-cream leading-[1.25] md:w-auto md:text-left md:text-[16px] lg:text-2xl">
+                  {cta.title}
+                </p>
+                <div className="flex w-full items-center justify-center gap-5 md:contents">
                   {cta.learnMore && (
                     <a
                       href={cta.learnMore.href}
-                      className="group relative inline-block self-start text-[12px] font-medium tracking-wide text-cream/70 underline underline-offset-4 decoration-cream/40 transition-colors duration-500 ease-out-expo hover:text-cream hover:decoration-cream md:text-[13px]"
+                      className="group relative inline-block shrink-0 text-[11px] font-medium tracking-wide text-cream/45 underline underline-offset-4 decoration-cream/30 transition-colors duration-500 ease-out-expo hover:text-cream hover:decoration-cream md:text-[13px] md:text-cream/70"
                     >
                       {cta.learnMore.label}
                     </a>
                   )}
+                  {cta.href ? (
+                    <Pill href={cta.href} tone="white" className="h-9 w-36 shrink-0 justify-center px-4 text-[12px] md:h-10 md:w-40 md:px-5 lg:h-11 lg:w-44 lg:px-6 lg:text-[13px]">
+                      {cta.label}
+                    </Pill>
+                  ) : (
+                    <PillButton tone="white" onClick={show} className="h-9 w-36 shrink-0 justify-center px-4 text-[12px] md:h-10 md:w-40 md:px-5 lg:h-11 lg:w-44 lg:px-6 lg:text-[13px]">
+                      {cta.label}
+                    </PillButton>
+                  )}
                 </div>
-                {cta.href ? (
-                  <Pill href={cta.href} tone="white" className="h-9 w-36 shrink-0 justify-center px-4 text-[12px] md:h-10 md:w-40 md:px-5 lg:h-11 lg:w-44 lg:px-6 lg:text-[13px]">
-                    {cta.label}
-                  </Pill>
-                ) : (
-                  <PillButton tone="white" onClick={show} className="h-9 w-36 shrink-0 justify-center px-4 text-[12px] md:h-10 md:w-40 md:px-5 lg:h-11 lg:w-44 lg:px-6 lg:text-[13px]">
-                    {cta.label}
-                  </PillButton>
-                )}
               </div>
             ))}
           </div>
@@ -263,143 +405,3 @@ export function ContactEnquiry() {
     </section>
   );
 }
-
-interface OptionPickerProps {
-  name: string;
-  options: readonly string[];
-  value: string;
-  onChange: (option: string) => void;
-  ariaLabel: string;
-}
-
-/**
- * Shared custom listbox for the subject and contact-method fields, in the
- * same spirit as the phone field's country picker: a label trigger that
- * opens a popover of label rows, rather than a plain native <select>. Keeps
- * both fields on the same popover coloring instead of relying on
- * browser-styled <option> elements.
- */
-const OptionPicker = forwardRef<HTMLButtonElement, OptionPickerProps>(function OptionPicker({ name, options, value, onChange, ariaLabel }, ref) {
-  const [open, setOpen] = useState(false);
-  const [visible, setVisible] = useState(false);
-  const [position, setPosition] = useState<{ top: number; left: number; width: number } | null>(null);
-  const [highlighted, setHighlighted] = useState(0);
-  const buttonRef = useRef<HTMLButtonElement>(null);
-  const popoverRef = useRef<HTMLDivElement>(null);
-  const reducedMotion = prefersReducedMotion();
-
-  const openPopover = () => {
-    const rect = buttonRef.current?.getBoundingClientRect();
-    if (rect) setPosition({ left: rect.left, width: rect.width, top: rect.bottom + 8 });
-    setHighlighted(Math.max(0, options.indexOf(value)));
-    setVisible(reducedMotion);
-    setOpen(true);
-  };
-
-  useEffect(() => {
-    if (!open || reducedMotion) return;
-    const id = requestAnimationFrame(() => setVisible(true));
-    return () => cancelAnimationFrame(id);
-  }, [open, reducedMotion]);
-
-  useEffect(() => {
-    if (!open) return;
-    const onPointerDown = (event: PointerEvent) => {
-      const target = event.target as Node;
-      if (popoverRef.current?.contains(target) || buttonRef.current?.contains(target)) return;
-      setOpen(false);
-    };
-    const onKeyDown = (event: globalThis.KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        setOpen(false);
-        buttonRef.current?.focus();
-      }
-    };
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [open]);
-
-  const pick = (option: string) => {
-    onChange(option);
-    setOpen(false);
-    buttonRef.current?.focus();
-  };
-
-  const onButtonKeyDown = (event: ReactKeyboardEvent<HTMLButtonElement>) => {
-    if (!open && (event.key === "ArrowDown" || event.key === "Enter" || event.key === " ")) {
-      event.preventDefault();
-      openPopover();
-      return;
-    }
-    if (!open) return;
-    if (event.key === "ArrowDown") {
-      event.preventDefault();
-      setHighlighted((i) => Math.min(i + 1, options.length - 1));
-    } else if (event.key === "ArrowUp") {
-      event.preventDefault();
-      setHighlighted((i) => Math.max(i - 1, 0));
-    } else if (event.key === "Enter") {
-      event.preventDefault();
-      pick(options[highlighted]);
-    }
-  };
-
-  return (
-    <div className="relative">
-      <button
-        type="button"
-        ref={(node) => {
-          buttonRef.current = node;
-          if (typeof ref === "function") ref(node);
-          else if (ref) ref.current = node;
-        }}
-        onClick={() => (open ? setOpen(false) : openPopover())}
-        onKeyDown={onButtonKeyDown}
-        aria-haspopup="listbox"
-        aria-expanded={open}
-        className={cn(CONTROL, "flex items-center gap-2 text-left")}
-      >
-        <span className={cn("flex-1 truncate", !value && "text-current/40")}>{value || "Select"}</span>
-        <ChevronIcon className="h-3.5 w-3.5 shrink-0 opacity-60" />
-      </button>
-      <input type="hidden" name={name} value={value} />
-
-      {open && position && (
-        <div style={{ position: "fixed", top: position.top, left: position.left, width: position.width }} className="z-20">
-          <div
-            ref={popoverRef}
-            role="listbox"
-            aria-label={ariaLabel}
-            className={cn(
-              "flex flex-col gap-0.5 overflow-hidden rounded-xl bg-jungle p-1.5 text-cream shadow-lg ring-1 ring-cream/15",
-              !reducedMotion && "transition-[opacity,transform] duration-300 ease-out-expo",
-              visible ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0",
-            )}
-          >
-            {options.map((option, index) => (
-              <button
-                key={option}
-                type="button"
-                role="option"
-                aria-selected={option === value}
-                onMouseEnter={() => setHighlighted(index)}
-                onClick={() => pick(option)}
-                className={cn(
-                  "flex w-full items-center gap-2.5 rounded-lg px-2.5 py-2 text-left text-[14px] transition-colors",
-                  index === highlighted ? "bg-cream/10" : "hover:bg-cream/5",
-                )}
-              >
-                <span className="flex-1 truncate">{option}</span>
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
-  );
-});

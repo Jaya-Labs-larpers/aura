@@ -47,7 +47,7 @@ if (files.length === 0) {
 const photos = new Set();
 for (const file of files) {
   const text = await readFile(file, "utf8");
-  for (const match of text.matchAll(/photo:\s*"([^"]+)"/g)) photos.add(match[1]);
+  for (const match of text.matchAll(/"?photo"?:\s*"([^"]+)"/g)) photos.add(match[1]);
 }
 
 const manifest = JSON.parse(await readFile(MANIFEST, "utf8").catch(() => "{}"));

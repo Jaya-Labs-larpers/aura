@@ -147,6 +147,8 @@ export interface MenuCategory {
   note?: string;
   /** Hover-preview photo shown over the hub's right pane; omitted categories keep the hub photo on hover. */
   photo?: string;
+  /** CSS `object-position`, for a published photo whose default crop cuts off the subject. */
+  position?: string;
   items: MenuItem[];
   /** Fine print at the end of the category, e.g. the steak breed note. */
   footnote?: string;

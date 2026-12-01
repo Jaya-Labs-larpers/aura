@@ -105,7 +105,7 @@ export const HOME = {
         position: "50% 55%",
         title: "Khmer-bred Wagyu, Farm to Flame",
         body: ["Discover Cambodia's first home-bred Wagyu, raised on a specialty farm in Kampong Chhnang province. Patiently aged and seared over local charcoal for buttery, richly marbled steak cuts."],
-        cta: { label: "Explore our Steak Menu", href: "/menu/steaks" },
+        cta: { label: "Explore our Steak Menu", href: "/menu/steak/steaks" },
       },
       {
         label: "Bartender pouring bitters over a line of signature cocktails in coupe glasses",
@@ -113,7 +113,7 @@ export const HOME = {
         position: "50% 85%",
         title: "Craft Cocktails with Khmer Soul",
         body: ["Taste our signatures - Khmer heritage with cosmopolitan twist. Poured from local award-winning distilleries with native botanicals like lemongrass and kampot pepper, echoing the spirit of modern Phnom Penh."],
-        cta: { label: "Discover our Signature Cocktails", href: "/menu/bar-menu" },
+        cta: { label: "Discover our Signature Cocktails", href: "/menu/bar/signature-cocktails" },
       },
       {
         label: "Grilled tiger prawns platter with garlic butter, plated rooftop at AURA",
@@ -121,7 +121,7 @@ export const HOME = {
         position: "58% 50%",
         title: "A Mekong Modern Culinary Experience",
         body: ["Savour Khmer Royal cuisine classics with a modern hand — from fish amok to beef lok lak — paired with a curated selection Pan-Asian specialties. Rooted in Cambodia, open to the world."],
-        cta: { label: "See Our Local Specialties", href: "/menu/mains" },
+        cta: { label: "See Our Local Specialties", href: "/menu/main/mains" },
       },
     ],
   } satisfies MediaCard,

@@ -68,6 +68,10 @@
 @layer base {
   html {
     color: var(--color-cream);
+    /* Fallback for the fixed jungle layers below (body::before/::after): on mobile the
+       URL bar collapsing mid-scroll can briefly outgrow their lvh sizing, flashing the
+       default white UA background as a sharp line at the viewport edge. */
+    background-color: var(--color-jungle);
     overflow-x: hidden;
     overscroll-behavior-y: none;
     -webkit-font-smoothing: antialiased;
@@ -214,14 +218,13 @@
 }
 
 /* ------------------------------------------------------------------
-   Menu paper's own scrollbar (/menu/[category]), styled in the glaze
+   Menu paper's own scrollbar (/menu/[menu]/[category]), styled in the glaze
    card's palette instead of the browser default.
    ------------------------------------------------------------------ */
 .menu-scroll {
   /* clip, not hidden: overflow-x:hidden paired with the (mobile) default overflow-y:visible
-     forces overflow-y to compute as auto too, turning this into its own scroll container —
-     combined with data-lenis-prevent's overscroll-behavior:contain, that trapped touch
-     scrolling on mobile instead of letting it reach the page. clip doesn't trigger that. */
+     forces overflow-y to compute as auto too, turning this into its own scroll container
+     that traps touch scrolling on mobile instead of letting it reach the page. clip doesn't. */
   overflow-x: clip;
   scrollbar-width: thin;
   scrollbar-color: var(--color-rim) transparent;

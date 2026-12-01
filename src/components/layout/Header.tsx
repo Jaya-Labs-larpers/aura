@@ -33,13 +33,18 @@ export function Header() {
   useLayoutEffect(
     () =>
       subscribeScroll(() => {
-        if (!isHome) {
-          setSolid(window.scrollY > 40);
-          return;
-        }
-        const identity = document.getElementById("identity");
-        const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0;
-        setSolid(identity ? identity.getBoundingClientRect().top <= headerBottom : window.scrollY > 40);
+        // Hysteresis: separate on/off thresholds so a hovering scroll position
+        // near the edge doesn't retrigger the fade back and forth.
+        setSolid((wasSolid) => {
+          if (!isHome) {
+            return window.scrollY > (wasSolid ? 24 : 56);
+          }
+          const identity = document.getElementById("identity");
+          if (!identity) return window.scrollY > (wasSolid ? 24 : 56);
+          const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0;
+          const edge = identity.getBoundingClientRect().top - (wasSolid ? 16 : -16);
+          return edge <= headerBottom;
+        });
       }),
     [isHome],
   );
@@ -67,7 +72,10 @@ export function Header() {
       <header
         ref={headerRef}
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter,padding] duration-500 ease-out-expo",
+          // padding isn't in the transition list: animating it reflows the fixed header's
+          // layout every frame of the 500ms fade, which forces a layout recalculation right
+          // as the user starts scrolling (worst on mobile) — padding instead snaps immediately.
+          "fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter] duration-500 ease-out-expo",
           solid && !open ? "bg-jungle/85 py-3 backdrop-blur-md" : "py-5",
         )}
       >

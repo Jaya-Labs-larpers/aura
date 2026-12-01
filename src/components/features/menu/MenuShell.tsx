@@ -10,7 +10,7 @@ import { MenuCover } from "@/components/features/menu/MenuCover";
 import { cn } from "@/lib/cn";
 
 /**
- * Shared frame for /menu and /menu/[category]: a sticky left list of
+ * Shared frame for /menu and /menu/[menu]/[category]: a sticky left list of
  * categories (Amazónico-style) and a right pane that shows `children` — the
  * hub's intro photo, or a category's items.
  */
@@ -20,27 +20,22 @@ export function MenuShell({ data, children }: { data: MenuData; children: ReactN
 
   // Each category is its own page, not a scroll position within one — land on top of it
   // instead of wherever Lenis's virtual scroll happened to be on the page you clicked from.
-  // Skips the first render so loading a menu page directly doesn't jump.
+  // Skips the first render so loading a menu page directly doesn't jump. This is the only
+  // thing that moves scroll on these navigations — the category `<Link>`s below pass
+  // `scroll={false}` so Next's own built-in scroll-restoration never runs. Next mounts the
+  // new page's scroll handler only once this shell's 300ms fade swap finishes (see `content`
+  // below), so its decision is always a navigation late and would otherwise fight this one,
+  // intermittently leaving the viewport wherever the previous category had scrolled to.
   const isFirstRender = useRef(true);
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
     }
-    // Below md, the category list and a 45vh photo sit above the pane, so landing at the
-    // page's very top leaves the category heading off-screen — land on the heading instead.
-    const mobile = window.matchMedia("(max-width: 767px)").matches;
-    const heading = mobile ? document.getElementById("menu-category-heading") : null;
-    if (heading) {
-      // scrollTo aligns the heading's top with the viewport's top by default, which puts it
-      // right behind the fixed header (it has no document-flow space reserved for it here,
-      // unlike the page's own pt-20). Offset by the header's real height so it lands below it.
-      const headerHeight = document.querySelector("header")?.getBoundingClientRect().height ?? 0;
-      lenis?.scrollTo(heading, { offset: -(headerHeight + 16), immediate: true });
-    } else lenis?.scrollTo(0, { immediate: true });
+    lenis?.scrollTo(0, { immediate: true });
   }, [pathname, lenis]);
 
-  const pathCategory = data.categories.find((category) => pathname.endsWith(`/menu/${category.key}`));
+  const pathCategory = data.categories.find((category) => pathname.endsWith(`/menu/${category.menu}/${category.key}`));
   const [menuKey, setMenuKey] = useState(
     pathCategory?.menu ?? data.menus.find((menu) => menu.default)?.key ?? data.menus[0]?.key,
   );
@@ -102,7 +97,7 @@ export function MenuShell({ data, children }: { data: MenuData; children: ReactN
       <div className="px-5 text-center md:px-8 lg:px-16">
         <Eyebrow className="text-sm md:text-[11px]">Menu</Eyebrow>
         <div className="mt-4 border-b border-cream/15 pb-4">
-          <div className="mx-auto flex max-w-2xl flex-nowrap justify-center gap-x-3 gap-y-2 md:gap-x-10">
+          <div className="mx-auto flex max-w-2xl flex-nowrap justify-center gap-x-5 gap-y-2 md:gap-x-10">
             {data.menus.map((menu) => (
               <button
                 key={menu.key}
@@ -110,7 +105,7 @@ export function MenuShell({ data, children }: { data: MenuData; children: ReactN
                 onClick={() => setMenuKey(menu.key)}
                 aria-current={menuKey === menu.key || undefined}
                 className={cn(
-                  "whitespace-nowrap py-2 font-mono text-sm tracking-[0.1em] uppercase transition-colors duration-300 ease-out-expo md:text-base md:tracking-[0.2em]",
+                  "whitespace-nowrap py-2 font-mono text-base tracking-[0.1em] uppercase transition-colors duration-300 ease-out-expo md:text-base md:tracking-[0.2em]",
                   menuKey === menu.key ? "text-cream" : "text-cream/40 hover:text-cream/70",
                 )}
               >
@@ -130,7 +125,8 @@ export function MenuShell({ data, children }: { data: MenuData; children: ReactN
             {categories.map((category) => (
               <li key={category.key}>
                 <Link
-                  href={`/menu/${category.key}`}
+                  href={`/menu/${category.menu}/${category.key}`}
+                  scroll={false}
                   aria-current={active === category.key || undefined}
                   className={cn(
                     "block font-display text-3xl leading-tight transition-colors duration-300 ease-out-expo md:border-l-[3px] md:py-1 md:pl-4 md:text-2xl",

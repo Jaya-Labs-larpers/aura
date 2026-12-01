@@ -191,7 +191,6 @@ export const CONTACT_PAGE = {
       title: "Gift Vouchers",
       lines: ["Treat someone special — let your partner or loved ones experience Mekong Modern Dining at AURA."],
       actions: [
-        { kind: "link", label: "WhatsApp", href: WHATSAPP.href, external: true },
         { kind: "link", label: "Telegram", href: TELEGRAM.href, external: true },
         { kind: "link", label: "Email", href: `mailto:${CONTACT.email}?subject=Gift%20voucher` },
       ],
@@ -247,8 +246,7 @@ export const CONTACT_PAGE = {
     title: "Join the Team",
     slot: { label: "AURA's kitchen team at the pass, plating a dish together", photo: "site/kitchen-team-pass-window.jpg" } satisfies Slot,
     lines: [
-      "We're always on the lookout for exceptional people. Whether it's the kitchen, front of house, or our support office, there's a place for you here.",
-      "Start your AURA journey and help shape something special in Phnom Penh.",
+      "We're always on the lookout for exceptional people. Whether it's the kitchen, front of house, or our support office, there's a place for you here. Start your AURA journey and help shape something special in Phnom Penh.",
     ],
     cta: { label: "Get in Touch", href: `mailto:${CONTACT.email}?subject=Careers` } satisfies Link,
   },

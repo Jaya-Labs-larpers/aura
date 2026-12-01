@@ -4,8 +4,8 @@ import { CONTACT_PAGE } from "@/content/pages";
 
 /**
  * Contact page screen of its own, Zuma's "join the team" section: a big
- * centered heading, a wide team photo, a short line and a paragraph below
- * it, and a centered CTA. The photo is the only flexible piece (flex-1,
+ * centered heading, a short paragraph, a centered CTA, and a wide team
+ * photo. The photo is the only flexible piece (flex-1,
  * capped height) so the whole block always fits inside one h-dvh screen,
  * shrinking the crop instead of clipping the heading or CTA on short
  * viewports. Sticky + z-0, like the main page's Location, so the Reserve
@@ -20,18 +20,17 @@ export function JoinTeam() {
     >
       <h2 className="shrink-0 font-display text-3xl leading-[1.1] md:text-5xl">{title}</h2>
 
-      <div className="mt-6 max-w-[800px] shrink-0">
-        <p className="font-display text-base text-cream md:text-lg">{lines[0]}</p>
-        <p className="mt-2 text-[14px] leading-[1.5] text-cream/70">{lines[1]}</p>
+      <div className="mt-6 max-w-[640px] shrink-0">
+        <p className="text-[14px] leading-[1.5] text-cream/70">{lines[0]}</p>
       </div>
 
-      <div className="mt-5 shrink-0">
+      <div className="mt-8 shrink-0">
         <Pill href={cta.href} tone="white">
           {cta.label}
         </Pill>
       </div>
 
-      <div className="mt-6 min-h-[120px] w-full max-w-[1200px] flex-1 max-h-[260px] md:mt-6 md:max-h-[340px]">
+      <div className="mt-8 min-h-[140px] w-full max-w-[1200px] flex-1 max-h-[300px] md:mt-8 md:max-h-[380px]">
         <div className="relative h-full w-full overflow-hidden">
           <Photo slot={slot} sizes="(min-width: 768px) 1200px, 100vw" className="absolute inset-0 h-full w-full" />
         </div>

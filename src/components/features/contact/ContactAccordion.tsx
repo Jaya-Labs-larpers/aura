@@ -32,7 +32,7 @@ function Actions({ actions }: { actions?: readonly ContactAction[] }) {
   const { show } = useReservation();
   if (!actions?.length) return null;
   return (
-    <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2.5 md:mt-3">
+    <div className="mt-1.5 flex flex-wrap items-center gap-x-5 gap-y-2 md:mt-3 md:gap-y-2.5">
       {actions.map((action) => {
         if (action.kind === "reserve") {
           return (
@@ -94,9 +94,9 @@ export function ContactAccordion({ items }: { items: readonly ContactInfoItem[] 
               aria-expanded={open}
               aria-controls={panelId}
               onClick={() => setOpenIndex(open ? -1 : index)}
-              className="grid w-full grid-cols-[1fr_30px] items-center py-2 text-left md:py-4"
+              className="grid w-full grid-cols-[1fr_30px] items-center py-1.5 text-left md:py-4"
             >
-              <span className="font-display text-[18px] leading-[1.2] md:text-2xl">{item.title}</span>
+              <span className="font-display text-[17px] leading-[1.2] md:text-2xl">{item.title}</span>
               <ChevronIcon
                 className={cn(
                   "h-4 w-4 justify-self-end opacity-70 transition-transform duration-300 ease-out-expo motion-reduce:transition-none",
@@ -109,12 +109,12 @@ export function ContactAccordion({ items }: { items: readonly ContactInfoItem[] 
               role="region"
               aria-labelledby={buttonId}
               className={cn(
-                "grid transition-[grid-template-rows] duration-500 ease-out-expo motion-reduce:transition-none",
+                "grid transform-gpu transition-[grid-template-rows] duration-500 ease-out-expo motion-reduce:transition-none",
                 open ? "grid-rows-[1fr]" : "grid-rows-[0fr]",
               )}
             >
               <div className="min-h-0 overflow-hidden">
-                <div className="flex flex-col gap-1 pb-2 text-[15px] leading-[22px] text-cream/60 md:gap-1.5 md:pb-4">
+                <div className="flex flex-col gap-1 pb-1.5 text-[14px] leading-[19px] text-cream/60 md:gap-1.5 md:pb-4 md:text-[15px] md:leading-[22px]">
                   {item.lines.map((line, lineIndex) => (
                     <Line key={lineIndex} line={line} />
                   ))}

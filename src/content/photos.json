@@ -177,6 +177,26 @@
       3200
     ]
   },
+  "menu/appetizers/fresh-oysters.jpg": {
+    "src": "/images/photos/menu/appetizers/fresh-oysters",
+    "width": 5333,
+    "height": 4000,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/beer/heineken-beer.jpg": {
+    "src": "/images/photos/menu/beer/heineken-beer",
+    "width": 512,
+    "height": 512,
+    "widths": [
+      512
+    ]
+  },
   "menu/chef-carving.jpg": {
     "src": "/images/photos/menu/chef-carving",
     "width": 1155,
@@ -186,10 +206,46 @@
       1155
     ]
   },
+  "menu/dessert/chocolate-fondant.jpg": {
+    "src": "/images/photos/menu/dessert/chocolate-fondant",
+    "width": 4790,
+    "height": 3592,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/dessert/fresh-fruits-platter.jpg": {
+    "src": "/images/photos/menu/dessert/fresh-fruits-platter",
+    "width": 4313,
+    "height": 3235,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
   "menu/dessert/kompot-pepper-cream-brulee.jpg": {
     "src": "/images/photos/menu/dessert/kompot-pepper-cream-brulee",
     "width": 4541,
     "height": 6050,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/main-course/authentic-beef-saraman.jpg": {
+    "src": "/images/photos/menu/main-course/authentic-beef-saraman",
+    "width": 4493,
+    "height": 6739,
     "widths": [
       640,
       1280,
@@ -246,10 +302,68 @@
       3200
     ]
   },
+  "menu/sharing-platters/khmer-platters-4-people.jpg": {
+    "src": "/images/photos/menu/sharing-platters/khmer-platters-4-people",
+    "width": 5251,
+    "height": 3938,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/sharing-platters/oven-baked-rosemary-chicken-half.jpg": {
+    "src": "/images/photos/menu/sharing-platters/oven-baked-rosemary-chicken-half",
+    "width": 4497,
+    "height": 6745,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/sides-sauces/hand-cut-fries.jpg": {
+    "src": "/images/photos/menu/sides-sauces/hand-cut-fries",
+    "width": 1500,
+    "height": 1500,
+    "widths": [
+      640,
+      1280,
+      1500
+    ]
+  },
+  "menu/signature-cocktail/aura-delight.jpg": {
+    "src": "/images/photos/menu/signature-cocktail/aura-delight",
+    "width": 4503,
+    "height": 5684,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
   "menu/signature-cocktail/aura-sling.jpg": {
     "src": "/images/photos/menu/signature-cocktail/aura-sling",
     "width": 4503,
     "height": 6754,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/signature-cocktail/kiss-goodbyeaura.jpg": {
+    "src": "/images/photos/menu/signature-cocktail/kiss-goodbyeaura",
+    "width": 5176,
+    "height": 4140,
     "widths": [
       640,
       1280,
@@ -308,6 +422,30 @@
     "src": "/images/photos/menu/signature/grilled-tiger-prawns-platter",
     "width": 5333,
     "height": 4000,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/signature/wagyu-ribeye-seafood-board.webp": {
+    "src": "/images/photos/menu/signature/wagyu-ribeye-seafood-board",
+    "width": 5333,
+    "height": 4000,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/soup/wild-mushroom-cream-soup.jpg": {
+    "src": "/images/photos/menu/soup/wild-mushroom-cream-soup",
+    "width": 4414,
+    "height": 3310,
     "widths": [
       640,
       1280,

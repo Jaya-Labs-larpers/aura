@@ -155,6 +155,8 @@ export interface MenuCategory {
 }
 
 export interface MenuData {
+  /** Page title above the category list, e.g. "Our Menu". */
+  title: string;
   /** The top-level menu switcher, e.g. Steak Menu / Main Menu. */
   menus: {
     key: string;

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { MenuData } from "@/content/types";
-import { Eyebrow } from "@/components/ui/Buttons";
 import { MenuCover } from "@/components/features/menu/MenuCover";
 import { cn } from "@/lib/cn";
 
@@ -62,6 +61,8 @@ export function MenuShell({ data, children }: { data: MenuData; children: ReactN
   // Identifies the right pane's current content: the route for a category page, or the
   // selected top menu for the hub — so a tab click fades the pane the same way a nav click does.
   const paneKey = active ? pathname : `hub:${menuKey}`;
+  // A category page has its own h1 (the category title); the hub has none, so the title takes it.
+  const TitleTag = active ? "p" : "h1";
 
   // Crossfades the right pane across navigation instead of snapping: the old
   // content (hub photo or a category's items) fades out, then the new one fades in.
@@ -94,29 +95,33 @@ export function MenuShell({ data, children }: { data: MenuData; children: ReactN
     // screen's bottom and right edges with no gap, and nothing but the item list (inside the
     // pane) scrolls. Mobile keeps normal page scroll and ends right at the pane, no trailing gap.
     <div className="flex flex-col pt-20 text-cream md:h-dvh md:overflow-hidden md:pt-24">
-      <div className="px-5 text-center md:px-8 lg:px-16">
-        <Eyebrow className="text-sm md:text-[11px]">Menu</Eyebrow>
-        <div className="mt-4 border-b border-cream/15 pb-4">
-          <div className="mx-auto flex max-w-2xl flex-nowrap justify-center gap-x-5 gap-y-2 md:gap-x-10">
-            {data.menus.map((menu) => (
-              <button
-                key={menu.key}
-                type="button"
-                onClick={() => setMenuKey(menu.key)}
-                aria-current={menuKey === menu.key || undefined}
-                className={cn(
-                  "whitespace-nowrap py-2 font-mono text-base tracking-[0.1em] uppercase transition-colors duration-300 ease-out-expo md:text-base md:tracking-[0.2em]",
-                  menuKey === menu.key ? "text-cream" : "text-cream/40 hover:text-cream/70",
-                )}
-              >
-                {menu.label}
-              </button>
-            ))}
-          </div>
+      {/* Same [1fr_2fr] columns as the row below: the title sits over the category list, the
+          menu-type tabs over the pane. Three tiers, each with its own marker: the title (largest),
+          the tabs (bold sans in a horizontal row, active one underlined on a shared rule), then
+          the categories (serif in a vertical list, active one marked by a left rule). */}
+      <div className="grid grid-cols-1 gap-6 px-5 md:grid-cols-[1fr_2fr] md:items-end md:gap-0 md:pr-0 md:pl-8 lg:pl-16">
+        <TitleTag className="font-display text-4xl leading-none md:pb-3 md:text-5xl">{data.title}</TitleTag>
+        <div className="flex gap-x-6 border-b border-cream/15 md:gap-x-8">
+          {data.menus.map((menu) => (
+            <button
+              key={menu.key}
+              type="button"
+              onClick={() => setMenuKey(menu.key)}
+              aria-current={menuKey === menu.key || undefined}
+              className={cn(
+                "-mb-px border-b-2 pb-3 font-sans text-base font-semibold whitespace-nowrap transition-colors duration-300 ease-out-expo md:text-lg",
+                menuKey === menu.key
+                  ? "border-cream text-cream"
+                  : "border-transparent text-cream/40 hover:text-cream/70",
+              )}
+            >
+              {menu.label}
+            </button>
+          ))}
         </div>
       </div>
 
-      <div className="mt-6 grid grid-cols-1 gap-10 md:flex-1 md:grid-cols-[1fr_2fr] md:gap-0 md:overflow-hidden md:pl-8 lg:pl-16">
+      <div className="mt-8 grid grid-cols-1 gap-10 md:flex-1 md:grid-cols-[1fr_2fr] md:gap-0 md:overflow-hidden md:pl-8 lg:pl-16">
         <nav aria-label="Menu categories" className="px-5 md:px-0">
           {/* Desktop trims this to Zuma's plain, compact list — smaller type, left-aligned,
               a left rule marking the active category — instead of the large display type

@@ -33,7 +33,7 @@ export default async function CategoryMenuPage({ params }: PageProps<"/menu/[men
   if (!category) notFound();
 
   return (
-    <div className="md:grid md:h-full md:grid-cols-[1fr_1fr] md:items-stretch">
+    <div className="md:grid md:h-full md:grid-cols-[1fr_1fr] md:items-stretch md:overflow-hidden md:rounded-sm md:border md:border-ink/10">
       {/* The photo sits on the right of the menu paper, Zuma-style, matching the sidebar's
           height exactly (the row fills the rest of the viewport, set by MenuShell). Mobile
           stacks it above the paper instead. Same technique as EventHero: the image's own

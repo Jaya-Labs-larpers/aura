@@ -244,7 +244,7 @@ export const CONTACT_PAGE = {
   },
   team: {
     title: "Join the Team",
-    slot: { label: "AURA's kitchen team at the pass, plating a dish together", photo: "site/kitchen-team-pass-window.jpg" } satisfies Slot,
+    slot: { label: "AURA's kitchen team huddled together, hands stacked in the kitchen", photo: "site/kitchen-team-hands-in-huddle.jpg" } satisfies Slot,
     lines: [
       "We're always on the lookout for exceptional people. Whether it's the kitchen, front of house, or our support office, there's a place for you here. Start your AURA journey and help shape something special in Phnom Penh.",
     ],

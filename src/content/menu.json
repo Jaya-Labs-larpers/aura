@@ -4,7 +4,7 @@
     { "key": "main", "label": "Main", "photo": "menu/chef-carving.jpg", "default": true },
     { "key": "steak", "label": "Steaks", "photo": "menu/signature/charcoal-grilled-khmer-wagyu-tomahawk-table.jpg" },
     { "key": "business-lunch", "label": "Lunch" },
-    { "key": "bar", "label": "Bar" }
+    { "key": "bar", "label": "Drink" }
   ],
   "categories": [
     {
@@ -63,10 +63,10 @@
       "menu": "main",
       "photo": "menu/signature/wagyu-ribeye-seafood-board.webp",
       "items": [
-        { "name": "Aura Combo", "price": "39" },
-        { "name": "Pork Knuckle & BBQ Ribs", "price": "48" },
-        { "name": "Charcoal-Grilled Khmer Wagyu Rib-Eye (200g)", "price": "22" },
-        { "name": "Charcoal-Grilled Khmer Wagyu Tomahawk (1kg)", "price": "96" }
+        { "name": "Aura Combo", "price": "39", "description": "Five sashimi, three nigiri, spicy prawn maki, tuna tataki (F) (S)" },
+        { "name": "Pork Knuckle & BBQ Ribs", "price": "48", "description": "German pork knuckle, Texas BBQ ribs, four chef sauces" },
+        { "name": "Charcoal-Grilled Khmer Wagyu Rib-Eye (200g)", "price": "22", "description": "Kampong Chhnang Wagyu rib-eye, prawn skewer, roasted potatoes, choice of sauce (S)" },
+        { "name": "Charcoal-Grilled Khmer Wagyu Tomahawk (1kg)", "price": "96", "description": "Wagyu tomahawk, prawn skewer, scallops, baby potatoes, choice of sauce (S)" }
       ]
     },
     {
@@ -75,25 +75,25 @@
       "menu": "main",
       "photo": "menu/appetizers/fresh-oysters.jpg",
       "items": [
-        { "name": "Fresh Oysters", "price": "36" },
-        { "name": "Aura Healthy Salad", "price": "8.50" },
-        { "name": "Chicken Popcorn", "price": "7" },
-        { "name": "Vegetable Spring Roll", "price": "8" },
-        { "name": "Trio Carpaccio", "price": "16" },
-        { "name": "Cheese and Charcuterie Platter", "price": "16" },
-        { "name": "Mixed Salad", "price": "8" },
-        { "name": "Salmon Ebi", "price": "14" },
-        { "name": "Beef Carpaccio", "price": "12.50" },
-        { "name": "Lomo Tataki", "price": "15" },
-        { "name": "Salmon In Spicy Kikkoman", "price": "10" },
-        { "name": "Avocados Prawn Cocktail", "price": "12" },
-        { "name": "Grilled Chicken Caesar Salad", "price": "8.50" },
-        { "name": "Grilled Chicken Lollipops", "price": "11.50" },
-        { "name": "Spicy Prawn Garlic Chili", "price": "13" },
-        { "name": "Oven Baked Oysters & Mussels", "price": "16.50" },
-        { "name": "Fruitti Di Calamari", "price": "8" },
-        { "name": "Honey Mustard Chicken Wings", "price": "6.50" },
-        { "name": "XL Smoked Duck & Shrimp Spring Rolls", "price": "14" }
+        { "name": "Fresh Oysters", "price": "36", "description": "Shallot red wine vinegar, crispy shallot, lemon tabasco, sea grape (S)" },
+        { "name": "Aura Healthy Salad", "price": "8.50", "description": "Smoked salmon, avocado, asparagus, quail egg, cashew, balsamic (F) (E)" },
+        { "name": "Chicken Popcorn", "price": "7", "description": "Crispy spiced chicken, tabasco garlic mayo (E)" },
+        { "name": "Vegetable Spring Roll", "price": "8", "description": "Crispy carrot spring roll, sweet chili sauce (G)" },
+        { "name": "Trio Carpaccio", "price": "16", "description": "Tuna, salmon, beef, capers, parmesan, shrimp roe (F) (S) (D)" },
+        { "name": "Cheese and Charcuterie Platter", "price": "16", "description": "Assorted cheese, sliced ham, grapes, nuts, bread (D) (G)" },
+        { "name": "Mixed Salad", "price": "8", "description": "Asparagus, cherry tomato, radish, cashew, balsamic" },
+        { "name": "Salmon Ebi", "price": "14", "description": "Deep-fried shrimp, salmon, avocado, chili bean sauce (F) (S)" },
+        { "name": "Beef Carpaccio", "price": "12.50", "description": "Beef tenderloin, truffle oil, parmesan, shrimp roe (D) (S)" },
+        { "name": "Lomo Tataki", "price": "15", "description": "Beef tenderloin, jalapeño tapenade, wasabi mayo (E)" },
+        { "name": "Salmon In Spicy Kikkoman", "price": "10", "description": "Fresh salmon, rocket salad, spicy Kikkoman sauce (F)" },
+        { "name": "Avocados Prawn Cocktail", "price": "12", "description": "Prawns, avocado, mixed greens, cocktail sauce (S)" },
+        { "name": "Grilled Chicken Caesar Salad", "price": "8.50", "description": "Grilled chicken, bacon, parmesan, anchovies, Caesar dressing (D) (F)" },
+        { "name": "Grilled Chicken Lollipops", "price": "11.50", "description": "Bacon-wrapped drumsticks, BBQ rub, honey sauce" },
+        { "name": "Spicy Prawn Garlic Chili", "price": "13", "description": "Fried prawns, garlic chili sauce (S)" },
+        { "name": "Oven Baked Oysters & Mussels", "price": "16.50", "description": "Creamy baked oysters, mussels, cheese, bacon (S) (D)" },
+        { "name": "Fruitti Di Calamari", "price": "8", "description": "Breaded squid rings, onion, zucchini, tabasco mayo (S) (E)" },
+        { "name": "Honey Mustard Chicken Wings", "price": "6.50", "description": "Chicken wings, honey mustard, sesame seeds" },
+        { "name": "XL Smoked Duck & Shrimp Spring Rolls", "price": "14", "description": "Smoked duck, shrimp, taro, sweet chili sauce (S) (G)" }
       ]
     },
     {
@@ -102,9 +102,9 @@
       "menu": "main",
       "photo": "menu/soup/wild-mushroom-cream-soup.jpg",
       "items": [
-        { "name": "Wild Mushroom Cream Soup", "price": "7" },
-        { "name": "Beetroot Soup Borscht", "price": "7" },
-        { "name": "Aura Green Spinach Soup", "price": "7" }
+        { "name": "Wild Mushroom Cream Soup", "price": "7", "description": "Cepe, button mushroom, chicken broth, truffle oil, scallops (D) (S)" },
+        { "name": "Beetroot Soup Borscht", "price": "7", "description": "Classic Eastern European beetroot broth" },
+        { "name": "Aura Green Spinach Soup", "price": "7", "description": "Spinach broth, shredded egg, crab meat, prawn roe (E) (S)" }
       ]
     },
     {
@@ -113,23 +113,23 @@
       "menu": "main",
       "photo": "menu/main-course/seafood-tower.jpg",
       "items": [
-        { "name": "Authentic Beef Saraman", "price": "12" },
-        { "name": "Fish Amok", "price": "10" },
-        { "name": "Assorted Meat Skewers", "price": "8" },
-        { "name": "Mchou Krouerng Khmer Wagyu Beef Striploin", "price": "19" },
-        { "name": "Cobe Fish Fillet (180g)", "price": "16" },
-        { "name": "Seafood Tower", "price": "39" },
-        { "name": "Seared Salmon Steak (180g)", "price": "18" },
-        { "name": "Charcoal-Grilled Local Khmer Wagyu Striploin (250g)", "price": "38" },
-        { "name": "Charcoal-Grilled Local Khmer Wagyu Rib-Eye Tek Bror Hok", "price": "28" },
-        { "name": "Lamb Rack (Carre Dagneau) (300g)", "price": "32" },
-        { "name": "Spaghetti Tomato Sauce", "price": "8" },
-        { "name": "Spaghetti Seafood Tomato Sauce", "price": "8" },
-        { "name": "Spaghetti Carbonara", "price": "8" },
-        { "name": "Spaghetti Bolognese", "price": "8" },
-        { "name": "Wagyu Beef Burger Slider", "price": "18" },
-        { "name": "Australian Beef Rib-Eye Tek Bror Hok (300g)", "price": "28" },
-        { "name": "Wagyu Beef Striploin (250g)", "price": "38" }
+        { "name": "Authentic Beef Saraman", "price": "12", "description": "Slow-braised beef shank, red curry, coconut tamarind jus, peanuts" },
+        { "name": "Fish Amok", "price": "10", "description": "Traditional fish amok, coconut milk, kaffir lime, chili (F)" },
+        { "name": "Assorted Meat Skewers", "price": "8", "description": "Chicken, beef, mushroom skewers, banana blossom, peanut lime sauce" },
+        { "name": "Mchou Krouerng Khmer Wagyu Beef Striploin", "price": "19", "description": "Charcoal-grilled Wagyu striploin, mchou krouerng sauce, baby eggplant" },
+        { "name": "Cobe Fish Fillet (180g)", "price": "16", "description": "Seafood chowder, mashed potato, oyster bacon roll (F) (S) (D)" },
+        { "name": "Seafood Tower", "price": "39", "description": "Poached prawn, squid, mussels, scallops, salmon, tuna (S) (F)" },
+        { "name": "Seared Salmon Steak (180g)", "price": "18", "description": "Seared salmon, sautéed vegetables, porcini mushroom sauce (F)" },
+        { "name": "Charcoal-Grilled Local Khmer Wagyu Striploin (250g)", "price": "38", "description": "Kampong Chhnang Wagyu striploin, seared scallops, prawn skewer, choice of sauce (S)" },
+        { "name": "Charcoal-Grilled Local Khmer Wagyu Rib-Eye Tek Bror Hok", "price": "28", "description": "Kampong Chhnang Wagyu rib-eye, Tek Bror Hok dip, banana blossom" },
+        { "name": "Lamb Rack (Carre Dagneau) (300g)", "price": "32", "description": "Lamb rack, baby potatoes, asparagus, broccoli, choice of sauce" },
+        { "name": "Spaghetti Tomato Sauce", "price": "8", "description": "Tomato sauce, basil, parmesan, garlic bread (G) (D)" },
+        { "name": "Spaghetti Seafood Tomato Sauce", "price": "8", "description": "Mixed seafood, savoury tomato sauce (S) (G)" },
+        { "name": "Spaghetti Carbonara", "price": "8", "description": "Creamy carbonara, bacon, parmesan (D) (G) (E)" },
+        { "name": "Spaghetti Bolognese", "price": "8", "description": "Slow-simmered beef and tomato herb sauce (G)" },
+        { "name": "Wagyu Beef Burger Slider", "price": "18", "description": "Wagyu striploin, cheese, coleslaw, French fries (D) (G)" },
+        { "name": "Australian Beef Rib-Eye Tek Bror Hok (300g)", "price": "28", "description": "Australian rib-eye, Tek Bror Hok dip, banana blossom" },
+        { "name": "Wagyu Beef Striploin (250g)", "price": "38", "description": "Wagyu striploin, scallops, prawn skewer, choice of sauce (S)" }
       ]
     },
     {
@@ -139,10 +139,10 @@
       "photo": "menu/sharing-platters/khmer-platters-4-people.jpg",
       "position": "center 0%",
       "items": [
-        { "name": "Oven-baked Rosemary Chicken Half", "price": "18" },
-        { "name": "Duck a L'orange (4 people)", "price": "35" },
-        { "name": "Khmer Platters (4 People)", "price": "34" },
-        { "name": "Aura Chef's Platters (4 People)", "price": "49" }
+        { "name": "Oven-baked Rosemary Chicken Half", "price": "18", "description": "Rosemary chicken, potatoes, prawn avocado cocktail salad (S)" },
+        { "name": "Duck a L'orange (4 people)", "price": "35", "description": "Roasted Beijing duck, orange sauce, prawn avocado salad (S)" },
+        { "name": "Khmer Platters (4 People)", "price": "34", "description": "Beef saraman, fish hor mok, skewers, Khmer beef salad, sticky rice (F)" },
+        { "name": "Aura Chef's Platters (4 People)", "price": "49", "description": "BBQ pork rib, beef rib-eye, chicken wings, prawn skewer, sauces (S)" }
       ]
     },
     {
@@ -151,13 +151,13 @@
       "menu": "main",
       "photo": "menu/dessert/chocolate-fondant.jpg",
       "items": [
-        { "name": "Fresh Fruits Platter", "price": "7" },
-        { "name": "Chocolate Brownie", "price": "7" },
-        { "name": "Chocolate Fondant", "price": "7" },
-        { "name": "Kompot Pepper Cream Brulee", "price": "7" },
-        { "name": "Mango Cheese Cake", "price": "7" },
-        { "name": "Coconut Ice Cream", "price": "5" },
-        { "name": "Kompot Pepper Ice Cream", "price": "5" }
+        { "name": "Fresh Fruits Platter", "price": "7", "description": "Seasonal fresh fruit, lime, mint" },
+        { "name": "Chocolate Brownie", "price": "7", "description": "Chocolate brownie, icing sugar, strawberry or mango sauce (G) (E) (D)" },
+        { "name": "Chocolate Fondant", "price": "7", "description": "Oven-baked chocolate cake, tropical fruit, icing sugar (G) (E) (D)" },
+        { "name": "Kompot Pepper Cream Brulee", "price": "7", "description": "Caramelised brown sugar, seasonal fruit, mint (D) (E)" },
+        { "name": "Mango Cheese Cake", "price": "7", "description": "Mango cheesecake, fresh mango, fruit, mint (D) (E) (G)" },
+        { "name": "Coconut Ice Cream", "price": "5", "description": "Creamy coconut milk, naturally sweetened (D)" },
+        { "name": "Kompot Pepper Ice Cream", "price": "5", "description": "Velvety sweetness, subtle peppery kick (D)" }
       ]
     },
     {
@@ -218,5 +218,20 @@
         { "name": "Tiger Beer", "price": "5" }
       ]
     }
-  ]
+  ],
+  "legend": {
+    "symbols": [
+      { "mark": "♡", "label": "Chef's recommendation" },
+      { "mark": "♦", "label": "Khmer speciality" }
+    ],
+    "allergens": [
+      { "mark": "(V)", "label": "Vegetarian" },
+      { "mark": "(G)", "label": "Gluten" },
+      { "mark": "(D)", "label": "Dairy" },
+      { "mark": "(E)", "label": "Egg" },
+      { "mark": "(F)", "label": "Fish" },
+      { "mark": "(S)", "label": "Shellfish" }
+    ],
+    "note": "Prices are in USD and subject to 7% service charge and 10% government tax."
+  }
 }

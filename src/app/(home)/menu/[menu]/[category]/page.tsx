@@ -81,7 +81,7 @@ export default async function CategoryMenuPage({ params }: PageProps<"/menu/[men
                     )}
                     <li className="py-6 first:pt-0">
                       <div className="flex items-baseline gap-3">
-                        <h3 className="font-display text-xl md:text-2xl">{item.name}</h3>
+                        <h3 className="font-display text-lg md:text-xl">{item.name}</h3>
                         <span aria-hidden="true" className="h-px flex-1 translate-y-[-0.3em] border-b border-dotted border-ink/25" />
                         <span className="shrink-0 font-display text-base tabular-nums">{item.price}</span>
                       </div>

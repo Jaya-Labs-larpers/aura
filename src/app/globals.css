@@ -46,12 +46,12 @@
   --animate-leaf-drift: leaf-drift 26s var(--ease-in-out-quart) infinite alternate;
 
   @keyframes kenburns {
-    from { transform: scale(1); }
+    from { transform: scale(1.03); }
     to { transform: scale(1.18); }
   }
   @keyframes kenburns-out {
     from { transform: scale(1.18); }
-    to { transform: scale(1); }
+    to { transform: scale(1.03); }
   }
   @keyframes cue {
     0% { transform: scaleY(0); transform-origin: top; }
@@ -76,6 +76,36 @@
     overscroll-behavior-y: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+  /* Kills the white-rectangle flash on click: the UA default focus outline is
+     `outline-color: invert`, which renders light/white against our dark backgrounds,
+     and it appears on every click because clicking a button or link focuses it.
+     Also drops Chrome/Safari's tap-highlight rectangle on touch. */
+  * {
+    -webkit-tap-highlight-color: transparent;
+  }
+  a,
+  button,
+  [role="button"] {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+  a:focus,
+  button:focus,
+  [role="button"]:focus,
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+  }
+  a:focus-visible,
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--color-bloom);
+    outline-offset: 2px;
   }
   body {
     /* overflow-x stays on html only: the same clip on body too turns it into a second
@@ -121,10 +151,6 @@
   ::selection {
     background: var(--color-cream);
     color: var(--color-jungle);
-  }
-  :focus-visible {
-    outline: 2px solid var(--color-bloom);
-    outline-offset: 3px;
   }
   /* Reservation form's date field keeps its own calendar icon on the left;
      hide the native indicator but leave it covering the input so a click

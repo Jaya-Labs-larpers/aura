@@ -1,8 +1,10 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
+// text-[16px]: iOS Safari auto-zooms the page in on focus for any text input under 16px,
+// then snaps back on blur — the "screen pulling back to zoom out" mobile bug.
 export const INPUT =
-  "w-full rounded-none border-0 border-b border-current/25 bg-transparent px-0 py-3 text-[15px] placeholder:text-current/40 transition-colors focus:border-current focus:outline-none focus:ring-0 [color-scheme:dark]";
+  "w-full rounded-none border-0 border-b border-current/25 bg-transparent px-0 py-3 text-[16px] placeholder:text-current/40 transition-colors focus:border-current focus:outline-none focus:ring-0 aria-invalid:border-bloom aria-invalid:focus:border-bloom [color-scheme:dark]";
 
 /**
  * Every control in an enquiry form at one fixed height. A native <select>
@@ -11,17 +13,28 @@ export const INPUT =
  * difference. (`INPUT` itself stays height-less because textareas share it.)
  */
 export const CONTROL = cn(
-  "h-12 w-full rounded-none border-0 border-b border-current/25 bg-transparent px-0 py-3 text-[15px] placeholder:text-current/40 focus:border-current/25 focus:outline-none focus:ring-0",
+  "h-12 w-full rounded-none border-0 border-b border-current/25 bg-transparent px-0 py-3 text-[16px] placeholder:text-current/40 focus:border-current/25 focus:outline-none focus:ring-0",
 );
 
 export function Field({ label, className, children }: { label: string; className?: string; children: ReactNode }) {
   return (
-    <label className={cn("flex flex-col", className)}>
+    <label className={cn("relative flex flex-col", className)}>
       {/* flex-col (not block) so a <select>'s inline-level box doesn't pick up baseline descender space the button/input boxes don't — that mismatch is what throws the underlines out of line. */}
       <span className="text-[11px] font-medium tracking-[0.2em] uppercase opacity-60">{label}</span>
       {children}
     </label>
   );
+}
+
+/**
+ * Replaces the native "please fill out this field" bubble, themed in `bloom`. Absolutely
+ * positioned so it overlays instead of shifting layout (parent `Field` is `relative`).
+ * Clamped to the field's own width and one line (`truncate`) so it can never spill sideways
+ * into a neighboring field or grow tall enough to reach the row below, on any viewport.
+ */
+export function FieldError({ children }: { children?: string }) {
+  if (!children) return null;
+  return <p className="absolute top-full left-0 right-0 z-10 mt-0.5 truncate text-[12px] leading-none text-bloom">{children}</p>;
 }
 
 export function SubmitButton({

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
+import { ContactMethodPills, PhoneLabel, useContactMethod } from "@/components/features/forms/ContactMethodPills";
 import { DatePicker } from "@/components/features/forms/DatePicker";
 import { Field, FieldError, INPUT, fakeSubmit } from "@/components/features/forms/Field";
 import { OptionPicker } from "@/components/features/forms/OptionPicker";
@@ -77,26 +78,8 @@ export function BookingForm() {
   const [space, setSpace] = useState<string>(RESERVATION.spaces[0].value);
   const [time, setTime] = useState("");
   const timeRef = useRef<HTMLButtonElement>(null);
-  const [contact, setContact] = useState("");
+  const contact = useContactMethod();
   const [countryIso2, setCountryIso2] = useState(DEFAULT_COUNTRY.iso2);
-  const [hasPhone, setHasPhone] = useState(false);
-  const [hasEmail, setHasEmail] = useState(false);
-  const [fillOrder, setFillOrder] = useState<("Email" | "Phone")[]>([]);
-  const phoneContactMethods = RESERVATION.contactMethods.filter((method) => method !== "Email");
-  const pillOrder = [...fillOrder, "Email", "Phone"].filter((key, i, all) => all.indexOf(key) === i);
-
-  const onPhoneChange = (digits: string) => {
-    const has = digits.length > 0;
-    setHasPhone(has);
-    setFillOrder((prev) => (has ? (prev.includes("Phone") ? prev : [...prev, "Phone"]) : prev.filter((key) => key !== "Phone")));
-    if (!digits && contact !== "Email") setContact("");
-  };
-  const onEmailChange = (value: string) => {
-    const has = value.length > 0;
-    setHasEmail(has);
-    setFillOrder((prev) => (has ? (prev.includes("Email") ? prev : [...prev, "Email"]) : prev.filter((key) => key !== "Email")));
-    if (!value && contact === "Email") setContact("");
-  };
   const [loading, setLoading] = useState(false);
   const [summary, setSummary] = useState<Summary | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -132,6 +115,7 @@ export function BookingForm() {
       invalidFields[0]?.focus();
       return;
     }
+    if (!contact.ensureChosen()) return;
     const data = new FormData(form);
     const read = (key: string) => String(data.get(key) ?? "");
     const next: Summary = {
@@ -150,11 +134,8 @@ export function BookingForm() {
       setDate("");
       setSpace(RESERVATION.spaces[0].value);
       setTime("");
-      setContact("");
+      contact.reset();
       setCountryIso2(DEFAULT_COUNTRY.iso2);
-      setHasPhone(false);
-      setHasEmail(false);
-      setFillOrder([]);
       setErrors({});
     });
   };
@@ -242,15 +223,15 @@ export function BookingForm() {
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <Field label={contact && contact !== "Email" ? "Phone" : "Phone (optional)"}>
+        <Field label={<PhoneLabel text="Phone" required={contact.phoneRequired} />}>
           <PhoneField
             countryIso2={countryIso2}
             onCountryChange={setCountryIso2}
-            required={!!contact && contact !== "Email"}
+            required={contact.phoneRequired}
             invalid={!!errors.phone}
             onChange={(digits) => {
               clearError("phone");
-              onPhoneChange(digits);
+              contact.onPhoneChange(digits);
             }}
             onInvalid={suppressNativeBubble}
           />
@@ -266,7 +247,7 @@ export function BookingForm() {
             aria-invalid={!!errors.email}
             onChange={(event) => {
               clearError("email");
-              onEmailChange(event.target.value);
+              contact.onEmailChange(event.target.value);
             }}
             onInvalid={suppressNativeBubble}
             className={INPUT}
@@ -275,62 +256,7 @@ export function BookingForm() {
         </Field>
       </div>
 
-      <div>
-        <fieldset>
-          <legend className="text-[11px] font-medium tracking-[0.2em] uppercase opacity-60">Reach me on</legend>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            {pillOrder.map((key) =>
-              key === "Email" ? (
-                <div
-                  key="Email"
-                  className={cn(
-                    "grid transition-all duration-500 ease-out-expo",
-                    hasEmail ? "grid-cols-[1fr] opacity-100" : "grid-cols-[0fr] opacity-0",
-                  )}
-                >
-                  <div className="overflow-hidden">
-                    <label className={cn(PILL, "shrink-0")}>
-                      <input
-                        type="radio"
-                        name="contactMethod"
-                        value="Email"
-                        checked={contact === "Email"}
-                        onChange={() => setContact("Email")}
-                        className="sr-only"
-                      />
-                      Email
-                    </label>
-                  </div>
-                </div>
-              ) : (
-                <div
-                  key="Phone"
-                  className={cn(
-                    "grid transition-all duration-500 ease-out-expo",
-                    hasPhone ? "grid-cols-[1fr] opacity-100" : "grid-cols-[0fr] opacity-0",
-                  )}
-                >
-                  <div className="flex items-center gap-2 overflow-hidden">
-                    {phoneContactMethods.map((method) => (
-                      <label key={method} className={cn(PILL, "shrink-0")}>
-                        <input
-                          type="radio"
-                          name="contactMethod"
-                          value={method}
-                          checked={contact === method}
-                          onChange={() => setContact(method)}
-                          className="sr-only"
-                        />
-                        {method}
-                      </label>
-                    ))}
-                  </div>
-                </div>
-              ),
-            )}
-          </div>
-        </fieldset>
-      </div>
+      <ContactMethodPills state={contact} legend="Reach me on" methods={RESERVATION.contactMethods} pillClassName={PILL} gapClassName="gap-2" />
 
       <Field label={RESERVATION.notes.label}>
         <textarea name="notes" rows={2} placeholder={RESERVATION.notes.placeholder} className={TEXTAREA} />

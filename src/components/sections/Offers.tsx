@@ -52,7 +52,7 @@ export function Offers({ heading, offers }: { heading?: string; offers: Feature[
           className="px-3 pt-10 pb-10 text-center font-display text-4xl leading-[1.1] text-cream md:px-6 md:pt-14 md:pb-14 md:text-5xl"
         />
       )}
-      <section className="relative mb-4 flex min-h-dvh max-w-full flex-col justify-end overflow-hidden bg-jungle text-cream aspect-[2/3] md:aspect-[3/2] md:min-h-0 lg:aspect-[1920/900]">
+      <section className="relative flex min-h-dvh max-w-full flex-col justify-end overflow-hidden bg-jungle text-cream aspect-[2/3] md:aspect-[3/2] md:min-h-0 lg:aspect-[1920/900]">
       {offers.map((o, i) => (
         <div
           key={`${o.title}-${i}`}
@@ -69,7 +69,7 @@ export function Offers({ heading, offers }: { heading?: string; offers: Feature[
       <div className="absolute inset-0 bg-linear-to-t from-jungle/95 via-jungle/40 to-jungle/10" />
       <LeafMark className="pointer-events-none absolute -top-20 -left-24 h-[50vmin] w-[50vmin] rotate-[12deg] text-leaf/[0.18]" />
 
-      <div key={active} className="relative z-10 px-6 pb-16 md:px-12 md:pb-20">
+      <div key={active} className="relative z-10 px-6 py-[clamp(24px,6vh,64px)] md:px-12">
         <Reveal variant="soft" delay={0}>
           <Eyebrow className="text-cream/75">{offer.eyebrow}</Eyebrow>
         </Reveal>

@@ -39,6 +39,8 @@ export default function HomePage() {
       <MediaCard id="taste" {...HOME.taste} />
       <MediaCard id="lunch" {...HOME.lunch} />
       <Offers heading={HOME.offersHeading} offers={HOME.offers} />
+      {/* Matches the PhotoStrip→MediaCard gap (py-4 + pt-4 = 32px). */}
+      <div className="h-8" />
       <Location {...HOME.location} />
       {/* Location stays sticky (every breakpoint) and this block, which sits
           above it in z-order, scrolls up over it into one full-screen close —

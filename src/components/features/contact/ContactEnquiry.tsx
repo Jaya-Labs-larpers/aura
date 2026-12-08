@@ -8,6 +8,7 @@ import {
   type PointerEvent as ReactPointerEvent,
   type WheelEvent as ReactWheelEvent,
 } from "react";
+import { ContactMethodPills, PhoneLabel, useContactMethod } from "@/components/features/forms/ContactMethodPills";
 import { EnquiryConfirmation } from "@/components/features/forms/EnquiryConfirmation";
 import { CONTROL, Field, SubmitButton, fakeSubmit } from "@/components/features/forms/Field";
 import { OptionPicker } from "@/components/features/forms/OptionPicker";
@@ -62,6 +63,11 @@ interface EnquirySummary {
   subject: string;
 }
 
+// Pill radios for "Reach me on" — same shape, animation and fill-order logic
+// as the reservation and private-event forms' contact-method pills.
+const PILL =
+  "inline-flex h-7 shrink-0 cursor-pointer items-center rounded-full border border-cream/30 px-2.5 text-[11px] font-medium tracking-wide transition-colors duration-500 ease-out-expo hover:border-cream has-checked:border-cream has-checked:bg-cream has-checked:text-jungle has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-cream";
+
 // Subtle box, matching the private event form's message-field treatment.
 const TEXTAREA =
   "h-24 w-full resize-none rounded-md border border-cream/15 bg-cream/5 px-4 py-3 text-[15px] placeholder:text-cream/40 transition-colors focus:border-cream/30 focus:outline-none focus:ring-0 [scrollbar-width:thin] [scrollbar-color:rgba(245,240,230,0.35)_transparent]";
@@ -80,20 +86,12 @@ export function ContactEnquiry() {
   const { show } = useReservation();
   const [loading, setLoading] = useState(false);
   const [summary, setSummary] = useState<EnquirySummary | null>(null);
-  const [contactMethod, setContactMethod] = useState("");
+  const contact = useContactMethod();
   const [countryIso2, setCountryIso2] = useState(DEFAULT_COUNTRY.iso2);
-  const [hasPhone, setHasPhone] = useState(false);
-  const visibleMethods = ENQUIRY.contactMethods.filter((method) => method === "Email" || hasPhone);
-
-  const onPhoneChange = (digits: string) => {
-    setHasPhone(digits.length > 0);
-    if (!digits && contactMethod !== "Email") setContactMethod("");
-  };
   const [subject, setSubject] = useState("");
   const [mapCopied, setMapCopied] = useState(false);
   const [zoomStep, setZoomStep] = useState(0);
   const [mapLoading, setMapLoading] = useState(false);
-  const contactMethodRef = useRef<HTMLButtonElement>(null);
   const subjectRef = useRef<HTMLButtonElement>(null);
   const formColumnRef = useRef<HTMLDivElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
@@ -204,10 +202,7 @@ export function ContactEnquiry() {
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    if (!contactMethod) {
-      contactMethodRef.current?.focus();
-      return;
-    }
+    if (!contact.ensureChosen()) return;
     if (!subject) {
       subjectRef.current?.focus();
       return;
@@ -228,9 +223,8 @@ export function ContactEnquiry() {
       setLoading(false);
       setSummary(next);
       form.reset();
-      setContactMethod("");
+      contact.reset();
       setCountryIso2(DEFAULT_COUNTRY.iso2);
-      setHasPhone(false);
       setSubject("");
     });
   };
@@ -262,39 +256,35 @@ export function ContactEnquiry() {
               <form onSubmit={onSubmit} className="mt-6 flex flex-col gap-4 rounded-sm border border-cream/10 bg-forest/15 p-5 shadow-[0_4px_24px_rgba(4,32,26,0.35)] md:p-6">
                 <Eyebrow className="opacity-85">{ENQUIRY.legend}</Eyebrow>
 
-                <div className="grid grid-cols-2 gap-x-4">
-                  <Field label={ENQUIRY.fields.name} className="gap-2">
-                    <input type="text" name="name" autoComplete="name" required placeholder={ENQUIRY.placeholders.name} className={CONTROL} />
-                  </Field>
+                <Field label={ENQUIRY.fields.name} className="gap-2">
+                  <input type="text" name="name" autoComplete="name" required placeholder={ENQUIRY.placeholders.name} className={CONTROL} />
+                </Field>
 
-                  <Field label={ENQUIRY.fields.email} className="gap-2">
-                    <input type="email" name="email" autoComplete="email" required placeholder={ENQUIRY.placeholders.email} className={CONTROL} />
-                  </Field>
-                </div>
-
-                <div className="grid grid-cols-2 gap-x-4">
-                  <Field label={`${ENQUIRY.fields.phone} (optional)`}>
+                <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-x-4">
+                  <Field label={<PhoneLabel text={ENQUIRY.fields.phone} required={contact.phoneRequired} />} className="gap-2">
                     <PhoneField
                       countryIso2={countryIso2}
                       onCountryChange={setCountryIso2}
                       placeholder={ENQUIRY.placeholders.phone}
-                      required={false}
-                      onChange={onPhoneChange}
+                      required={contact.phoneRequired}
+                      onChange={contact.onPhoneChange}
                     />
                   </Field>
 
-                  <Field label={ENQUIRY.reachMeOn}>
-                    <OptionPicker
-                      ref={contactMethodRef}
-                      name="contactMethod"
-                      options={visibleMethods.map((method) => ({ value: method, label: method }))}
-                      value={contactMethod}
-                      onChange={setContactMethod}
-                      ariaLabel="Choose how to be reached"
+                  <Field label={ENQUIRY.fields.email} className="gap-2">
+                    <input
+                      type="email"
+                      name="email"
+                      autoComplete="email"
+                      required
+                      placeholder={ENQUIRY.placeholders.email}
+                      onChange={(event) => contact.onEmailChange(event.target.value)}
                       className={CONTROL}
                     />
                   </Field>
                 </div>
+
+                <ContactMethodPills state={contact} legend={ENQUIRY.reachMeOn} methods={ENQUIRY.contactMethods} pillClassName={PILL} />
 
                 <Field label={ENQUIRY.fields.subject} className="gap-2">
                   <OptionPicker

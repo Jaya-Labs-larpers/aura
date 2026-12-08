@@ -1,35 +1,40 @@
-import { CONTACT, HOURS, SOCIALS } from "./site";
-import type { ContactInfoItem, Feature, Link, PageHero, PressItem, Slot, TeamMember } from "./types";
+import { CONTACT, HOURS, RESERVE, SOCIALS } from "./site";
+import type { ContactInfoItem, Feature, Link, PageHero, PressItem, Slot, StoryHeroContent, TeamMember } from "./types";
 
 export const OUR_STORY = {
   hero: {
-    eyebrow: "Our Story",
     title: "Our Story",
-    text: "A rooftop above Bassac Lane, and an idea about where Phnom Penh is going.",
+    text: "In 2023, Khmer and European founders opened AURA on a rooftop above Bassac Lane, giving Phnom Penh's own voice a seat at the table. That promise now has a name: Mekong Modern, Khmer flavour carried by modern technique, Wagyu grilled over Kampong Chhnang charcoal, and cocktails poured from Cambodia's own stills. Live music, farm-grown produce and a warm welcome built a rooftop the whole city now calls its own.",
     slot: { label: "Our Story hero", photo: "site/exterior-storefront-street.jpg" },
-  } satisfies PageHero,
+    menuCta: { label: "Check Menus", href: "/menu" },
+    reserveCta: RESERVE,
+  } satisfies StoryHeroContent,
   gap: {
     eyebrow: "Phnom Penh, 2023",
     title: "The city changed. Its tables hadn't.",
-    text: "Phnom Penh grew up fast: a global crowd, a new skyline, a generation proud of its roots. But a night out still meant one of two lanes, traditional Khmer or imported Western. Nothing spoke for the city as it is today.",
-  },
+    body: [
+      "While Phnom Penh has long drawn its tables from everywhere, Khmer family kitchens, French colonial dining rooms, imported Western chains, the city's own voice had no seat at the table. Its skyline had changed, its crowd had changed, but nothing on a menu spoke for the Phnom Penh of today.",
+    ],
+    slot: { label: "AURA above Bassac Lane, in the heart of a changing city", photo: "site/where-it-all-began.jpg" },
+  } satisfies Feature,
   founding: {
     eyebrow: "Where it began",
     title: "Three founders, one rooftop",
     body: [
-      "In 2023, Khmer and European entrepreneurs set out to build that table. That December, AURA welcomed its first guests on a rooftop above Bassac Lane, in the heart of BKK1.",
-      "Word travelled fast. By our first birthday in December 2024, the rooftop belonged to live bands and local musicians as much as to our guests, and our kitchen had begun its quiet promise: produce drawn from Cambodian farms, dish by dish.",
-      "2025 opened behind the bar, where we raised a glass with two of Cambodia's own craft distilleries to pour their spirit into ours. Phnom Penh's professional community found a seat at our table too, from InterNations evenings to company toasts.",
-      "In 2026, that promise finally found its name: Mekong Modern. Khmer flavour, modern technique, Wagyu grilled over charcoal from the pastures of Kampong Chhnang, and cocktails poured from local spirit.",
+      "Khmer and European entrepreneurs set out to build that table, opening AURA on a rooftop above Bassac Lane, in the heart of BKK1.",
+      "The rooftop grew into a home for live bands and local musicians, a kitchen drawing produce from Cambodian farms, and a bar pouring from the country's own craft distilleries. Phnom Penh's professional community found a seat at our table too, from InterNations evenings to company toasts.",
+      "That promise found its name: Mekong Modern — the trademark of our table. Khmer flavour carried by modern technique, Wagyu grilled over charcoal from Kampong Chhnang, and cocktails poured from Cambodia's own stills.",
     ],
-    slot: { label: "The founders on the AURA rooftop" },
+    slot: { label: "The founders' rooftop above Bassac Lane, where AURA began", photo: "site/venue-aura-phnom-penh.jpg" },
   } satisfies Feature,
   identity: {
-    title: ["Mekong Modern.", "Khmer-rooted, world-open."] as [string, string],
+    eyebrow: "Mekong Modern",
+    title: "Mekong Modern. Khmer-rooted, world-open.",
     body: [
       "We honour Cambodian ingredients and traditions, and give them a contemporary voice that shares the best of Cambodia with the world.",
     ],
-  },
+    slot: { label: "AURA's kitchen team at the pass", photo: "site/our-philosophy.jpg" },
+  } satisfies Feature,
   team: {
     eyebrow: "Our Team",
     title: "The people behind AURA",
@@ -51,8 +56,7 @@ export const OUR_STORY = {
   farm: {
     title: "Farm to Table",
     body: [
-      "Produce from local farms and sustainable fisheries, including Wagyu raised in Kampong Chhnang.",
-      "Craft cocktails from local distilleries, with native botanicals like lemongrass and Kampot pepper.",
+      "Our Wagyu is raised in Kampong Chhnang, our fish and produce drawn from sustainable farms and fisheries along the Mekong, and our cocktails poured from local distilleries with native botanicals like lemongrass and Kampot pepper.",
     ],
     cta: { label: "See Menus", href: "/menu" } satisfies Link,
     slots: [
@@ -220,7 +224,7 @@ export const CONTACT_PAGE = {
     fields: {
       name: "Full Name",
       email: "Email Address",
-      phone: "Phone Number",
+      phone: "Phone",
       subject: "Subject",
       message: "Message",
     },

@@ -16,7 +16,7 @@ export const CONTROL = cn(
   "h-12 w-full rounded-none border-0 border-b border-current/25 bg-transparent px-0 py-3 text-[16px] placeholder:text-current/40 focus:border-current/25 focus:outline-none focus:ring-0",
 );
 
-export function Field({ label, className, children }: { label: string; className?: string; children: ReactNode }) {
+export function Field({ label, className, children }: { label: ReactNode; className?: string; children: ReactNode }) {
   return (
     <label className={cn("relative flex flex-col", className)}>
       {/* flex-col (not block) so a <select>'s inline-level box doesn't pick up baseline descender space the button/input boxes don't — that mismatch is what throws the underlines out of line. */}

@@ -340,6 +340,32 @@
 }
 
 /* ------------------------------------------------------------------
+   Paper grain for the glaze card (<StoryHero>): mottled cloud noise
+   (large soft patches, as on the client's lunch-set card reference)
+   plus the same fine-grain turbulence as the jungle ground, so the
+   card reads as uncoated, unevenly-pressed paper instead of a flat
+   beige fill.
+   ------------------------------------------------------------------ */
+.paper-glaze {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.paper-glaze::before,
+.paper-glaze::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.paper-glaze::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='m' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012' numOctaves='4' seed='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23m)'/%3E%3C/svg%3E");
+  background-size: 600px 600px;
+}
+.paper-glaze::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='g' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .16 0 0 0 -.04'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* ------------------------------------------------------------------
    The page's jungle ground, painted locally instead of relying on
    body::before / body::after. Needed where a section must occlude
    whatever sits behind it (e.g. a split stacked over the sticky Events

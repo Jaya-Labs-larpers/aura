@@ -2,9 +2,11 @@
 
 import { useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { ENQUIRE_ID } from "@/components/features/events/EventActions";
+import { ContactMethodPills, PhoneLabel, useContactMethod } from "@/components/features/forms/ContactMethodPills";
 import { DatePicker, type DatePickerHandle } from "@/components/features/forms/DatePicker";
 import { EnquiryConfirmation } from "@/components/features/forms/EnquiryConfirmation";
 import { CONTROL, Field, SubmitButton, fakeSubmit } from "@/components/features/forms/Field";
+import { GuestStepper } from "@/components/features/forms/GuestStepper";
 import { OptionPicker } from "@/components/features/forms/OptionPicker";
 import { PhoneField } from "@/components/features/forms/PhoneField";
 import { Eyebrow } from "@/components/ui/Buttons";
@@ -14,6 +16,12 @@ import { DEFAULT_COUNTRY } from "@/content/countries";
 import { CONTACT } from "@/content/site";
 import { buildTimeSlots, displayDate, noop, todaySnapshot } from "@/lib/dates";
 import { cn } from "@/lib/cn";
+
+// Pill radios for "Contact via" — same shape, animation and fill-order logic
+// as the reservation form's "Reach me on" pills, recolored for this page's
+// light (glaze) background.
+const PILL =
+  "inline-flex h-7 cursor-pointer items-center rounded-full border border-ink/25 px-2.5 text-[11px] font-medium tracking-wide text-ink transition-colors duration-500 ease-out-expo hover:border-ink has-checked:border-ink has-checked:bg-ink has-checked:text-glaze has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-ink";
 
 interface TimeSlots {
   from: string;
@@ -78,23 +86,16 @@ export function EventEnquiry({
 }: EventEnquiryProps) {
   const today = useSyncExternalStore(noop, todaySnapshot, () => "");
   const [date, setDate] = useState("");
+  const [guests, setGuests] = useState(defaultGuests);
   const [start, setStart] = useState("");
-  const [contactMethod, setContactMethod] = useState("");
+  const contact = useContactMethod();
   const [countryIso2, setCountryIso2] = useState(DEFAULT_COUNTRY.iso2);
-  const [hasPhone, setHasPhone] = useState(false);
   const [loading, setLoading] = useState(false);
   const [summary, setSummary] = useState<EnquirySummary | null>(null);
   const dateFieldRef = useRef<DatePickerHandle>(null);
   const startRef = useRef<HTMLButtonElement>(null);
-  const contactMethodRef = useRef<HTMLButtonElement>(null);
 
   const slots = buildTimeSlots(timeSlots);
-  const visibleContactMethods = hasPhone ? contactMethods : contactMethods.filter((method) => method === "Email");
-
-  const onPhoneChange = (digits: string) => {
-    setHasPhone(digits.length > 0);
-    if (!digits && contactMethod !== "Email") setContactMethod("");
-  };
 
   const onSubmit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -106,10 +107,7 @@ export function EventEnquiry({
       startRef.current?.focus();
       return;
     }
-    if (!contactMethod) {
-      contactMethodRef.current?.focus();
-      return;
-    }
+    if (!contact.ensureChosen()) return;
     const form = event.currentTarget;
     const data = new FormData(form);
     const read = (key: string) => String(data.get(key) ?? "");
@@ -118,7 +116,7 @@ export function EventEnquiry({
       time: slots.find((slot) => slot.value === start)?.label ?? start,
       guests: read("guests"),
       type: read("type"),
-      contactMethod,
+      contactMethod: contact.method,
     };
     setLoading(true);
     fakeSubmit(() => {
@@ -126,10 +124,10 @@ export function EventEnquiry({
       setSummary(next);
       form.reset();
       setDate("");
+      setGuests(defaultGuests);
       setStart("");
-      setContactMethod("");
+      contact.reset();
       setCountryIso2(DEFAULT_COUNTRY.iso2);
-      setHasPhone(false);
     });
   };
 
@@ -168,7 +166,7 @@ export function EventEnquiry({
           ) : (
             <form
               onSubmit={onSubmit}
-              className="mt-8 grid grid-cols-1 gap-y-8 sm:mt-10 md:mt-9 md:grid-cols-[0.7fr_1.3fr_0.7fr] md:gap-x-6 md:gap-y-0 md:px-8"
+              className="mt-8 grid grid-cols-1 gap-y-8 sm:mt-10 md:mt-9 lg:grid-cols-[0.7fr_1.3fr_0.7fr] lg:gap-x-6 lg:gap-y-0 lg:px-8"
             >
               <div className="flex flex-col gap-5 md:gap-4">
                 <Eyebrow className="mb-4 text-[14px] font-semibold tracking-[0.18em] opacity-100">{columns.details}</Eyebrow>
@@ -199,7 +197,7 @@ export function EventEnquiry({
                 </div>
 
                 <Field label={guestsLabel}>
-                  <input type="number" name="guests" min={1} required defaultValue={defaultGuests} className={CONTROL} />
+                  <GuestStepper name="guests" value={guests} onChange={setGuests} min={1} className={CONTROL} />
                 </Field>
 
                 <Field label="Type of event">
@@ -220,30 +218,33 @@ export function EventEnquiry({
                 </div>
 
                 <div className="grid grid-cols-2 items-end gap-4">
-                  <Field label={contactMethod && contactMethod !== "Email" ? "Phone number" : "Phone number (optional)"}>
-                    <PhoneField countryIso2={countryIso2} onCountryChange={setCountryIso2} required={false} onChange={onPhoneChange} />
+                  <Field label={<PhoneLabel text="Phone" required={contact.phoneRequired} />}>
+                    <PhoneField
+                      countryIso2={countryIso2}
+                      onCountryChange={setCountryIso2}
+                      required={contact.phoneRequired}
+                      onChange={contact.onPhoneChange}
+                    />
                   </Field>
                   <Field label="Email address">
-                    <input type="email" name="email" autoComplete="email" required placeholder="Your email" className={CONTROL} />
-                  </Field>
-                </div>
-
-                <div className="grid grid-cols-2 items-end gap-4">
-                  <Field label="Company (optional)">
-                    <input type="text" name="company" autoComplete="organization" placeholder="Company name" className={CONTROL} />
-                  </Field>
-                  <Field label={contactViaLabel}>
-                    <OptionPicker
-                      ref={contactMethodRef}
-                      name="contactMethod"
-                      options={visibleContactMethods.map((method) => ({ value: method, label: method }))}
-                      value={contactMethod}
-                      onChange={setContactMethod}
-                      ariaLabel="Choose how to be reached"
-                      variant="light"
+                    <input
+                      type="email"
+                      name="email"
+                      autoComplete="email"
+                      required
+                      placeholder="Your email"
+                      onChange={(event) => contact.onEmailChange(event.target.value)}
                       className={CONTROL}
                     />
                   </Field>
+                </div>
+
+                {/* Pills beside Company only where the column fits all of them; stacked below it in the narrower lg three-column layout. */}
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end lg:grid-cols-1 xl:grid-cols-[minmax(0,1fr)_auto]">
+                  <Field label="Company (optional)">
+                    <input type="text" name="company" autoComplete="organization" placeholder="Company name" className={CONTROL} />
+                  </Field>
+                  <ContactMethodPills state={contact} legend={contactViaLabel} methods={contactMethods} pillClassName={PILL} />
                 </div>
               </div>
 
@@ -258,7 +259,7 @@ export function EventEnquiry({
                 />
               </div>
 
-              <div className="md:col-start-3 md:mt-6">
+              <div className="lg:col-start-3 lg:mt-6">
                 <SubmitButton
                   loading={loading}
                   idle={submit}

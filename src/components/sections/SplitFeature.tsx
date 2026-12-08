@@ -10,20 +10,26 @@ interface SplitFeatureProps {
   reverse?: boolean;
   /** Skip the scroll-triggered entrance animation and render shown immediately, as static content. */
   immediate?: boolean;
+  /** Drop the top padding, so the card sits flush against whatever precedes it. */
+  tightTop?: boolean;
 }
 
 /**
- * One photo/text split, laid out like the Events page's space splits: two 50%
- * columns at least one screen tall from `md`; below it the photo stacks on
- * top at 26:21.
+ * One photo/text card: a contained row (not edge-to-edge) with the photo at a
+ * fixed 4:3 aspect and the text beside it, centred as a group on the page.
  */
-export function SplitFeature({ feature, reverse, immediate }: SplitFeatureProps) {
+export function SplitFeature({ feature, reverse, immediate, tightTop }: SplitFeatureProps) {
   return (
-    <section className="relative z-10 grid overflow-hidden text-cream md:min-h-svh md:grid-cols-2">
-      <div className={cn("relative aspect-[26/21] overflow-hidden md:aspect-auto", reverse && "md:order-2")}>
-        <Photo slot={feature.slot} sizes="(min-width: 768px) 50vw, 100vw" className="absolute inset-0 h-full w-full" eager />
-      </div>
-      <div className="relative flex items-center px-5 py-[68px] md:justify-center md:px-6 md:py-16 lg:px-[30px] lg:py-[90px]">
+    <section
+      className={cn(
+        "relative z-10 mx-auto max-w-[1440px] px-5 py-4 text-cream md:px-8 md:py-6 lg:py-8",
+        tightTop && "pt-0 md:pt-0 lg:pt-0",
+      )}
+    >
+      <div className="grid items-center gap-8 md:grid-cols-2 md:gap-12 lg:gap-20">
+        <div className={cn("relative aspect-[4/3] overflow-hidden md:aspect-[40/33]", reverse && "md:order-2")}>
+          <Photo slot={feature.slot} sizes="(min-width: 768px) 50vw, 100vw" className="absolute inset-0 h-full w-full" eager />
+        </div>
         <div className="w-full md:max-w-[360px] lg:max-w-[500px]">
           {feature.eyebrow && (
             <Reveal variant="fade" immediate={immediate}>

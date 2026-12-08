@@ -59,24 +59,28 @@ export function MediaCard({ id, title, body, cta, slots }: MediaCardProps) {
 
   return (
     <section id={id} className="px-3 pt-4 pb-4 md:px-6">
-      <article className="relative h-[calc(100svh-24px)] overflow-hidden rounded-sm bg-moss text-cream md:h-[calc(100svh-48px)]">
-        {slots.map((slot, i) => (
-          <div
-            key={slot.photo ?? i}
-            aria-hidden={i !== active}
-            className={cn(
-              "absolute inset-0 transition-opacity duration-[1200ms] ease-in-out",
-              i === active ? "opacity-100" : "opacity-0",
-            )}
-          >
-            <Photo slot={slot} sizes="100vw" bare className="h-full w-full" />
-            {!hasPhoto(slot) && <SlotCaption slot={slot} className={CORNER} />}
-          </div>
-        ))}
-        <div className="absolute inset-0 bg-linear-to-t from-jungle/90 via-jungle/35 to-transparent" />
+      {/* No overflow-hidden here: it would trap the sticky copy and stop it following the page scroll. */}
+      <article className="relative flex h-[calc(100svh-24px)] items-end justify-center py-16 text-cream md:h-[calc(100svh-48px)] md:py-24">
+        <div className="absolute inset-0 overflow-hidden rounded-sm bg-moss">
+          {slots.map((slot, i) => (
+            <div
+              key={slot.photo ?? i}
+              aria-hidden={i !== active}
+              className={cn(
+                "absolute inset-0 transition-opacity duration-[1200ms] ease-in-out",
+                i === active ? "opacity-100" : "opacity-0",
+              )}
+            >
+              <Photo slot={slot} sizes="100vw" bare className="h-full w-full" />
+              {!hasPhoto(slot) && <SlotCaption slot={slot} className={CORNER} />}
+            </div>
+          ))}
+          <div className="absolute inset-0 bg-linear-to-t from-jungle/90 via-jungle/35 to-transparent" />
+        </div>
 
-        <div key={active} className="relative flex h-full flex-col items-center justify-end px-6 text-center">
-          <div className="max-w-[680px] pb-16 md:pb-24 lg:max-w-[800px]">
+        {/* Amazónico's move: while the card scrolls in, the copy holds near the bottom of the screen and the photo slides up behind it. */}
+        <div key={active} className="sticky bottom-16 px-6 text-center md:bottom-24">
+          <div className="max-w-[680px] lg:max-w-[800px]">
             <Reveal variant="soft" delay={0}>
               <h2 className="text-balance font-display text-3xl leading-[1.05] md:text-5xl lg:text-6xl">{activeTitle}</h2>
             </Reveal>

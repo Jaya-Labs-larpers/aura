@@ -605,6 +605,18 @@
       3200
     ]
   },
+  "site/our-philosophy.jpg": {
+    "src": "/images/photos/site/our-philosophy",
+    "width": 3200,
+    "height": 2400,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
   "site/pok-cham-roeun.jpg": {
     "src": "/images/photos/site/pok-cham-roeun",
     "width": 1100,
@@ -708,6 +720,18 @@
       543
     ]
   },
+  "site/venue-aura-phnom-penh.jpg": {
+    "src": "/images/photos/site/venue-aura-phnom-penh",
+    "width": 3402,
+    "height": 2268,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
   "site/welcome-experience-1.webp": {
     "src": "/images/photos/site/welcome-experience-1",
     "width": 5251,
@@ -734,12 +758,11 @@
   },
   "site/where-it-all-began.jpg": {
     "src": "/images/photos/site/where-it-all-began",
-    "width": 1600,
-    "height": 1097,
+    "width": 1100,
+    "height": 1375,
     "widths": [
       640,
-      1280,
-      1600
+      1100
     ]
   },
   "spaces/main-deck-band-corner-toast.jpg": {

@@ -128,6 +128,16 @@ export interface PageHero {
   slot: Slot;
 }
 
+/** Our Story's opener: full-bleed photo with an overlapping card holding the founding
+ *  story and the Menu/Reservations CTAs. */
+export interface StoryHeroContent {
+  title: string;
+  text: string;
+  slot: Slot;
+  menuCta: Link;
+  reserveCta: Link;
+}
+
 export interface MenuItem {
   name: string;
   price: string;

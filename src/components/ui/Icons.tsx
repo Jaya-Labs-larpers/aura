@@ -306,6 +306,22 @@ export function PinIcon({ className = "h-4 w-4" }: IconProps) {
   );
 }
 
+export function PlusIcon({ className = "h-3 w-3" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden="true">
+      <path d="M12 5v14M5 12h14" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+export function MinusIcon({ className = "h-3 w-3" }: IconProps) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden="true">
+      <path d="M5 12h14" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function SunIcon({ className = "h-4 w-4" }: IconProps) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className={className} strokeLinecap="round" aria-hidden="true">

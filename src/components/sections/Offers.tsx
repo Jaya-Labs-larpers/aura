@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Feature } from "@/content/types";
-import { Eyebrow, Pill } from "@/components/ui/Buttons";
+import { Eyebrow, Pill, TextLink } from "@/components/ui/Buttons";
 import { LeafMark } from "@/components/ui/LeafMotif";
 import { CORNER, SlotCaption } from "@/components/ui/Placeholder";
 import { Photo, hasPhoto } from "@/components/ui/Photo";
@@ -87,25 +87,17 @@ export function Offers({ heading, offers }: { heading?: string; offers: Feature[
           <Reveal
             variant="soft"
             delay={180}
-            className="relative mt-6 flex flex-nowrap items-center justify-start gap-1.5 md:mt-7 sm:gap-3"
+            className="relative mt-6 flex flex-nowrap items-center justify-start gap-4 md:mt-7 sm:gap-6"
           >
-            {offer.cta2 && (
-              <Pill
-                href={offer.cta2.href}
-                tone="white"
-                className="h-8 whitespace-nowrap px-3 text-[11px] sm:h-11 sm:px-6 sm:text-[13px]"
-              >
-                {offer.cta2.label}
-              </Pill>
-            )}
             {offer.cta && (
-              <Pill
-                href={offer.cta.href}
-                tone="outline"
-                className="h-8 whitespace-nowrap px-3 text-[11px] hover:border-forest hover:bg-forest sm:h-11 sm:px-6 sm:text-[13px]"
-              >
+              <Pill href={offer.cta.href} tone="white" className="whitespace-nowrap">
                 {offer.cta.label}
               </Pill>
+            )}
+            {offer.cta2 && (
+              <TextLink href={offer.cta2.href} className="whitespace-nowrap text-cream">
+                {offer.cta2.label}
+              </TextLink>
             )}
           </Reveal>
         )}

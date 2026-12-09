@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import type { Link, Slot } from "@/content/types";
 import { Pill, PillButton } from "@/components/ui/Buttons";
 import { useReservation } from "@/components/features/reservation/ReservationProvider";
@@ -83,11 +83,23 @@ export function HeroFilm({ title, text, slides, ctas }: HeroFilmProps) {
           aria-hidden
           className="pointer-events-none absolute inset-0 -z-10 bg-radial-[ellipse_75%_32%_at_50%_50%] from-jungle/55 to-transparent md:bg-radial-[ellipse_42%_36%_at_50%_50%]"
         />
-        <h1 className="max-w-3xl font-display text-5xl leading-[1.05] text-shadow-md text-shadow-jungle/30 md:text-7xl">
+        <h1 className="max-w-3xl text-nowrap font-display text-[clamp(1.75rem,9vw,4.5rem)] leading-[1.05] text-shadow-md text-shadow-jungle/30 md:text-7xl">
           {title}
         </h1>
         {text && (
-          <p className="mt-4 max-w-md text-lg text-cream/80 text-shadow-sm text-shadow-jungle/35 md:text-xl">{text}</p>
+          <p className="mt-4 max-w-80 text-base text-cream/80 text-shadow-sm text-shadow-jungle/35 md:max-w-2xl md:text-xl">
+            {text.split("\n").map((line, i) => (
+              <Fragment key={i}>
+                {i > 0 && (
+                  <>
+                    <span className="md:hidden"> </span>
+                    <br className="hidden md:inline" />
+                  </>
+                )}
+                {line}
+              </Fragment>
+            ))}
+          </p>
         )}
         {/* Mobile: pinned near the bottom of the hero, like Amazónico's mobile layout. Desktop: back in flow under the text. */}
         {ctas.length > 0 && (

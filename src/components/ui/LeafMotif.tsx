@@ -70,7 +70,6 @@ export function PlateLeaf({ className, sizes }: { className?: string; sizes: str
       height={1300}
       alt=""
       aria-hidden="true"
-      loading="lazy"
       decoding="async"
       draggable={false}
       className={cn("pointer-events-none select-none", className)}

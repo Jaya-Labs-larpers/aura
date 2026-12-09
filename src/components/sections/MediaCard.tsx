@@ -59,6 +59,19 @@ export function MediaCard({ id, title, body, cta, slots }: MediaCardProps) {
 
   return (
     <section id={id} className="px-3 pt-4 pb-4 md:px-6">
+      {/* Full copy for all slots, always in the a11y/DOM tree: the carousel below correctly
+          aria-hides inactive slides for screen readers, which would otherwise leave AI
+          crawlers that skip the autoplay JS seeing only the first slide's content. */}
+      <div className="sr-only">
+        {slots.map((slot, i) => (
+          <div key={slot.photo ?? i}>
+            <h3>{slot.title ?? title}</h3>
+            {(slot.body ?? body).map((paragraph, j) => (
+              <p key={j}>{paragraph}</p>
+            ))}
+          </div>
+        ))}
+      </div>
       {/* No overflow-hidden here: it would trap the sticky copy and stop it following the page scroll. */}
       <article className="relative flex h-[calc(100svh-24px)] items-end justify-center py-16 text-cream md:h-[calc(100svh-48px)] md:py-24">
         <div className="absolute inset-0 overflow-hidden rounded-sm bg-moss">

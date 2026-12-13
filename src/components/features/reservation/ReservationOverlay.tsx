@@ -86,6 +86,7 @@ export function ReservationOverlay() {
               slot={RESERVATION.hero}
               sizes="(min-width: 1180px) 50vw, 100vw"
               className="absolute inset-0 h-full w-full object-cover"
+              eager
             />
           </div>
 

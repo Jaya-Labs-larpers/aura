@@ -161,7 +161,7 @@ export const CONTACT_PAGE = {
       lines: [
         CONTACT.addressLines[0],
         CONTACT.addressLines[1],
-        "Arriving by car? We offer free valet parking — our team will welcome you at AURA's ground floor, west side of the building.",
+        "Access from St. 308 or St. 29. Free valet parking is available on St. 29, ground floor.",
       ],
       actions: [
         { kind: "link", label: "Get directions →", href: CONTACT.googleMaps, external: true },

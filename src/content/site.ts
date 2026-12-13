@@ -40,10 +40,10 @@ export const NAV: Link[] = [
 export const RESERVE: Link = { href: "/reservation", label: "Reservations" };
 
 export const CONTACT = {
-  addressLines: ["14 St 308, Tonle Bassac", "Chamkar Mon, Phnom Penh"],
-  // The same address split into fields, for search engines (schema.org PostalAddress).
+  addressLines: ["2nd Floor, Street 29 & Street 308", "Sangkat Tonle Bassac, Khan Chamkarmon, Phnom Penh"],
+  // The same address split into fields, for search engines (schema.org PostalAddress). Matches the Google Maps listing exactly.
   postal: {
-    streetAddress: "14 St 308, Tonle Bassac, Chamkar Mon",
+    streetAddress: "2nd Floor, Street 29 & Street 308, Sangkat Tonle Bassac, Khan Chamkarmon",
     addressLocality: "Phnom Penh",
     postalCode: "120101",
     addressCountry: "KH",

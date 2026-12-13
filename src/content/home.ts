@@ -30,7 +30,7 @@ export const HOME = {
   identity: {
     title: ["Discover the world of Mekong Modern dining.", "Khmer-rooted, world-open."] as [string, string],
     body: [
-      "Made for discerning explorers, AURA is where Cambodia's culinary heritage meets a modern twist. Khmer classics, signature steaks from the charcoal grill and craft cocktails with a local touch, served by a charming team in a warm, contemporary rooftop lounge in the heart of Phnom Penh.",
+      "Made for discerning explorers, AURA is where Cambodia's culinary heritage meets a modern twist. Khmer classics, first Khmer-bred Wagyu signature steaks from the charcoal grill and craft cocktails with a local touch, served by a charming team in a warm, contemporary rooftop lounge in the heart of Phnom Penh.",
       // Also the meta description (search snippet).
       "Perfect for tasteful explorers to discover quality Cambodian culinary heritage with a modern twist and a contemporary rooftop atmosphere in Phnom Penh.",
     ],

@@ -56,6 +56,7 @@ export function Photo({ slot, sizes, className, fit = "cover", bare, eager }: Ph
       height={photo.height}
       alt={slot.label}
       loading={eager ? "eager" : "lazy"}
+      fetchPriority={eager ? "high" : undefined}
       decoding="async"
       draggable={false}
       style={slot.position ? { objectPosition: slot.position } : undefined}

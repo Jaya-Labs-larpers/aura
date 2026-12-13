@@ -7,30 +7,23 @@ type Channel = "Email" | "Phone";
 
 /**
  * State behind the contact-method pills: which channels the guest has started
- * (any character in email, any digit in phone), the order they started them,
- * and the chosen method. Emptying a channel clears a method that relied on it.
+ * (any digit in phone — email's pills show from the start, since every form
+ * using this hook requires email), and the chosen method. Emptying a channel
+ * clears a method that relied on it.
  */
 export function useContactMethod() {
   const [method, setMethodState] = useState("");
   const [hasPhone, setHasPhone] = useState(false);
-  const [hasEmail, setHasEmail] = useState(false);
-  const [fillOrder, setFillOrder] = useState<Channel[]>([]);
   const [invalid, setInvalid] = useState(false);
   const ref = useRef<HTMLFieldSetElement>(null);
-
-  const track = (channel: Channel, has: boolean) =>
-    setFillOrder((prev) => (has ? (prev.includes(channel) ? prev : [...prev, channel]) : prev.filter((key) => key !== channel)));
 
   const onPhoneChange = (digits: string) => {
     const has = digits.length > 0;
     setHasPhone(has);
-    track("Phone", has);
     if (!has && method !== "Email") setMethodState("");
   };
   const onEmailChange = (value: string) => {
     const has = value.trim().length > 0;
-    setHasEmail(has);
-    track("Email", has);
     if (!has && method === "Email") setMethodState("");
   };
   // Email/phone typed before hydration, or restored by the browser on Back,
@@ -58,8 +51,6 @@ export function useContactMethod() {
   const reset = () => {
     setMethodState("");
     setHasPhone(false);
-    setHasEmail(false);
-    setFillOrder([]);
     setInvalid(false);
   };
 
@@ -68,8 +59,6 @@ export function useContactMethod() {
     setMethod,
     phoneRequired: method !== "" && method !== "Email",
     hasPhone,
-    hasEmail,
-    fillOrder,
     invalid,
     ref,
     onPhoneChange,
@@ -95,8 +84,9 @@ export function PhoneLabel({ text, required }: { text: string; required: boolean
 /**
  * Pill radios for how the guest wants to be reached. The legend always shows and
  * the row's height is always reserved, so nothing below moves when pills appear;
- * each channel's pills widen in at the end of the row in the order they were
- * started, so pills already shown never move either.
+ * Email's pills are shown from the start (every form using this requires email),
+ * Phone's widen in once the guest starts a phone number, so pills already shown
+ * never move.
  */
 export function ContactMethodPills({
   state,
@@ -113,9 +103,9 @@ export function ContactMethodPills({
   gapClassName?: string;
   className?: string;
 }) {
-  const { method, setMethod, hasPhone, hasEmail, fillOrder, invalid, ref } = state;
-  const shown: Record<Channel, boolean> = { Email: hasEmail, Phone: hasPhone };
-  const order = [...fillOrder, "Email", "Phone"].filter((key, i, all) => all.indexOf(key) === i) as Channel[];
+  const { method, setMethod, hasPhone, invalid, ref } = state;
+  const shown: Record<Channel, boolean> = { Email: true, Phone: hasPhone };
+  const order: Channel[] = ["Email", "Phone"];
   const pills: Record<Channel, readonly string[]> = {
     Email: methods.filter((value) => value === "Email"),
     Phone: methods.filter((value) => value !== "Email"),

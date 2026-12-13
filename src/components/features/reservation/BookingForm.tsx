@@ -190,7 +190,7 @@ export function BookingForm() {
         </Field>
       </div>
 
-      <div className="grid grid-cols-[1fr_auto] gap-3">
+      <div className="grid grid-cols-[2fr_1fr] gap-3">
         <Field label="Full name">
           <input
             type="text"
@@ -216,7 +216,7 @@ export function BookingForm() {
             aria-invalid={!!errors.guests}
             onInput={() => clearError("guests")}
             onInvalid={suppressNativeBubble}
-            className={cn(INPUT, "w-16")}
+            className={cn(INPUT, "w-full")}
           />
           <FieldError>{errors.guests}</FieldError>
         </Field>
@@ -256,7 +256,7 @@ export function BookingForm() {
         </Field>
       </div>
 
-      <ContactMethodPills state={contact} legend="Reach me on" methods={RESERVATION.contactMethods} pillClassName={PILL} gapClassName="gap-2" />
+      <ContactMethodPills state={contact} legend="Preferred Contact Method" methods={RESERVATION.contactMethods} pillClassName={PILL} gapClassName="gap-2" />
 
       <Field label={RESERVATION.notes.label}>
         <textarea name="notes" rows={2} placeholder={RESERVATION.notes.placeholder} className={TEXTAREA} />

@@ -261,16 +261,6 @@ export function ContactEnquiry() {
                 </Field>
 
                 <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-x-4">
-                  <Field label={<PhoneLabel text={ENQUIRY.fields.phone} required={contact.phoneRequired} />} className="gap-2">
-                    <PhoneField
-                      countryIso2={countryIso2}
-                      onCountryChange={setCountryIso2}
-                      placeholder={ENQUIRY.placeholders.phone}
-                      required={contact.phoneRequired}
-                      onChange={contact.onPhoneChange}
-                    />
-                  </Field>
-
                   <Field label={ENQUIRY.fields.email} className="gap-2">
                     <input
                       type="email"
@@ -280,6 +270,16 @@ export function ContactEnquiry() {
                       placeholder={ENQUIRY.placeholders.email}
                       onChange={(event) => contact.onEmailChange(event.target.value)}
                       className={CONTROL}
+                    />
+                  </Field>
+
+                  <Field label={<PhoneLabel text={ENQUIRY.fields.phone} required={contact.phoneRequired} />} className="gap-2">
+                    <PhoneField
+                      countryIso2={countryIso2}
+                      onCountryChange={setCountryIso2}
+                      placeholder={ENQUIRY.placeholders.phone}
+                      required={contact.phoneRequired}
+                      onChange={contact.onPhoneChange}
                     />
                   </Field>
                 </div>

@@ -11,10 +11,10 @@ type Channel = "Email" | "Phone";
  * and the chosen method. Emptying a channel clears a method that relied on it.
  */
 export function useContactMethod() {
-  const [method, setMethodState] = useState("");
+  const [method, setMethodState] = useState("Email");
   const [hasPhone, setHasPhone] = useState(false);
-  const [hasEmail, setHasEmail] = useState(false);
-  const [fillOrder, setFillOrder] = useState<Channel[]>([]);
+  const [hasEmail, setHasEmail] = useState(true);
+  const [fillOrder, setFillOrder] = useState<Channel[]>(["Email"]);
   const [invalid, setInvalid] = useState(false);
   const ref = useRef<HTMLFieldSetElement>(null);
 
@@ -56,10 +56,10 @@ export function useContactMethod() {
     return false;
   };
   const reset = () => {
-    setMethodState("");
+    setMethodState("Email");
     setHasPhone(false);
-    setHasEmail(false);
-    setFillOrder([]);
+    setHasEmail(true);
+    setFillOrder(["Email"]);
     setInvalid(false);
   };
 

@@ -10,7 +10,7 @@ export const HOME = {
   hero: {
     eyebrow: "Welcome to AURA",
     title: "Welcome to AURA",
-    text: "Phnom Penh First Khmer-Infused Mekong Modern\nDining Experience in Bassac Lane",
+    text: "Mekong Modern Rooftop Dining in Phnom Penh",
     chips: ["Lunch", "Dinner", "Late drinks"],
     // Cross-fades through the slides in order, one slow Ken Burns zoom on each.
     slides: [
@@ -51,7 +51,7 @@ export const HOME = {
   offers: [
     {
       eyebrow: "Private Events",
-      title: "Host your private event in Phnom Penh?",
+      title: "Host your private event?",
       body: ["Whether corporate or personal, we create memorable rooftop experiences tailored to your occasion."],
       slot: {
         label: "Guests posing for photos at a private rooftop event at AURA",
@@ -62,9 +62,9 @@ export const HOME = {
     },
     {
       eyebrow: "VIP Groups",
-      title: "Need a curated group dining experience in Phnom Penh?",
+      title: "Need a curated group dining experience?",
       body: [
-        "At AURA, we tailor your group for an unforgettable experience — a rooftop bar and restaurant with 5 distinct spaces, modern Khmer cuisine, authentic Kampong Chhnang wagyu, and artisanal cocktails.",
+        "AURA tailors every group experience — distinct rooftop spaces, modern Khmer cuisine, and craft cocktails.",
       ],
       slot: {
         label: "Guests celebrating at a private party at AURA",
@@ -76,7 +76,7 @@ export const HOME = {
     },
     {
       eyebrow: "New Year's Eve",
-      title: "Not sure where to celebrate New Year's in Phnom Penh?",
+      title: "Not sure where to celebrate New Year's?",
       body: ["AURA is the place. Sip your drinks and enjoy our signature Khmer wagyu as the year changes."],
       slot: { label: "Guests toasting at a festive celebration at AURA", photo: "events/14-meeting-and-event.jpg" },
       cta: { label: "Book Now", href: "/events#enquire" },
@@ -113,7 +113,7 @@ export const HOME = {
         photo: "site/cocktail-pour-coupes.png",
         position: "50% 85%",
         title: "Craft Cocktails, Rooftop Bar Spirit",
-        body: ["Taste our signatures - cosmopolitan spirits with a local twist. Poured from award-winning distilleries with native botanicals like lemongrass and kampot pepper, echoing the energy of our rooftop lounge above Phnom Penh."],
+        body: ["Taste our signature - cosmopolitan craft mixology and spirits with a local twist, poured from award-winning distilleries and echoing the energy of our rooftop lounge above Phnom Penh."],
         cta: { label: "Discover our Signature Cocktails", href: "/menu/bar/signature-cocktails" },
       },
       {
@@ -130,8 +130,8 @@ export const HOME = {
   lunch: {
     title: "Business Lunch",
     body: [
-      "Perfect for a client lunch or a lunch date in Phnom Penh.",
       "Choose from our Lunch Set Menus for speed and convenience, or order freely from the Khmer and Western à la carte to enjoy a longer, leisurely lunch.",
+      "Perfect for a client lunch or a lunch date in Phnom Penh.",
     ],
     // TODO: point at the lunch section once AURA sends the lunch menu (none in menu.json yet).
     cta: { label: "See Our Lunch Menu", href: "/menu" },
@@ -141,8 +141,8 @@ export const HOME = {
         photo: "site/lunch-lounge-table-setting.webp",
         title: "Business Lunch",
         body: [
-          "Perfect for a client lunch or a lunch date in Phnom Penh.",
           "Choose from our Lunch Set Menus for speed and convenience, or order freely from the Khmer and Western à la carte to enjoy a longer, leisurely lunch.",
+          "Perfect for a client lunch or a lunch date in Phnom Penh.",
         ],
         cta: { label: "See Our Lunch Menu", href: "/menu" },
       },

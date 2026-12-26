@@ -58,7 +58,15 @@ export function LeafTone({ clear }: { clear: string }) {
  */
 const PLATE_LEAF = "/images/brand/plate-leaf";
 
-export function PlateLeaf({ className, sizes }: { className?: string; sizes: string }) {
+export function PlateLeaf({
+  className,
+  sizes,
+  loading = "lazy",
+}: {
+  className?: string;
+  sizes: string;
+  loading?: "lazy" | "eager";
+}) {
   return (
     // Pre-sized files; next/image cannot build a srcset for a static export without a loader.
     // eslint-disable-next-line @next/next/no-img-element
@@ -70,7 +78,7 @@ export function PlateLeaf({ className, sizes }: { className?: string; sizes: str
       height={1300}
       alt=""
       aria-hidden="true"
-      loading="lazy"
+      loading={loading}
       decoding="async"
       draggable={false}
       className={cn("pointer-events-none select-none", className)}

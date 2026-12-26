@@ -9,6 +9,7 @@ import { Photo, hasPhoto } from "@/components/ui/Photo";
 import { Reveal, RevealText } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
 import { prefersReducedMotion } from "@/lib/scroll";
+import { withBreaks } from "@/lib/text";
 
 const AUTOPLAY_MS = 7000;
 
@@ -74,13 +75,13 @@ export function Offers({ heading, offers }: { heading?: string; offers: Feature[
           <Eyebrow className="text-cream/75">{offer.eyebrow}</Eyebrow>
         </Reveal>
         <Reveal variant="soft" delay={60}>
-          <h2 className="mt-4 max-w-xl font-display text-4xl leading-[1.1] md:max-w-[min(36rem,calc(100vw/3-3rem))] md:text-5xl">
-            {offer.title}
+          <h2 className="mt-4 max-w-xl text-balance font-display text-3xl leading-[1.1] md:max-w-[min(42rem,calc(100vw/2.5-3rem))] md:text-5xl">
+            {withBreaks(offer.title)}
           </h2>
         </Reveal>
         {offer.body?.map((line, i) => (
           <Reveal key={line} variant="soft" delay={120 + i * 60} className="mt-4 max-w-sm text-[15px] leading-relaxed opacity-85">
-            <p>{line}</p>
+            <p>{withBreaks(line)}</p>
           </Reveal>
         ))}
         {(offer.cta || offer.cta2) && (

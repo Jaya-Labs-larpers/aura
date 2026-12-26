@@ -10,7 +10,7 @@ import { clamp, useScrollProgress } from "@/lib/scroll";
 /**
  * Our Story's opener, built on the client's reference (a Topaz page): a
  * full-bleed photo with an ivory card riding up over its bottom edge,
- * holding the founding story and the Check Menus CTA in one card.
+ * holding the short intro and the Check Menus CTA in one card.
  */
 export function StoryHero({ title, text, slot, menuCta }: StoryHeroContent) {
   const section = useRef<HTMLElement>(null);

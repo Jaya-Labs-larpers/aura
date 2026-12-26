@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
 import { Footer } from "@/components/layout/Footer";
-import { FarmFloat } from "@/components/sections/FarmFloat";
-import { SourceMap } from "@/components/sections/SourceMap";
-import { SplitFeature } from "@/components/sections/SplitFeature";
+import { ReserveCard } from "@/components/sections/Bands";
+import { StoryCards } from "@/components/sections/StoryCards";
 import { Story } from "@/components/sections/Story";
 import { StoryHero } from "@/components/sections/StoryHero";
-import { TeamGrid } from "@/components/sections/TeamGrid";
+import { HOME } from "@/content/home";
 import { OUR_STORY } from "@/content/pages";
 
 export const metadata: Metadata = {
@@ -13,7 +12,7 @@ export const metadata: Metadata = {
   description: OUR_STORY.hero.text,
 };
 
-/** Intro → storyline → team → farm to table → credentials → plan your experience. */
+/** Intro → why AURA → farm to table / celebration → credentials → plan your experience. */
 export default function OurStoryPage() {
   return (
     <>
@@ -23,14 +22,15 @@ export default function OurStoryPage() {
           <span aria-hidden className="h-px w-2/3 max-w-xl bg-bloom" />
         </div>
       </div>
-      <SplitFeature feature={OUR_STORY.gap} immediate tightTop />
-      <SplitFeature feature={OUR_STORY.founding} reverse immediate />
-      <SplitFeature feature={OUR_STORY.identity} immediate />
-      <TeamGrid {...OUR_STORY.team} />
-      <FarmFloat id="farm-to-table" {...OUR_STORY.farm} />
-      <SourceMap {...OUR_STORY.sourceMap} />
+      <StoryCards cards={[OUR_STORY.gap]} />
+      {/* No bottom padding: the reviews section spaces itself equally above and below. */}
+      <StoryCards id="farm-to-table" cards={OUR_STORY.slides} className="pb-0 md:pb-0" />
       <Story {...OUR_STORY.close} />
-      <Footer />
+      {/* Reserve card + footer share the last screen, like the other pages. */}
+      <div className="flex flex-col md:min-h-[calc(100dvh-4rem)]">
+        <ReserveCard {...HOME.reserve} />
+        <Footer />
+      </div>
     </>
   );
 }

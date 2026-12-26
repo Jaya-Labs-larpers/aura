@@ -14,7 +14,7 @@ export const ENQUIRE_ID = "enquire";
  * equal pills: Enquire (scrolls to the enquiry form, through Lenis when it's
  * running) is the solid primary action, Call Now a secondary outline pill,
  * and Brochure (PDF, placeholder link for now) a plain text link — the same
- * demoted treatment used elsewhere on the site (Bands, FarmFloat, MediaCard).
+ * demoted treatment used elsewhere on the site (Bands, MediaCard).
  * On mobile Enquire and Call split one row (Enquire first, or full width
  * alone) and Brochure sits underneath, to keep the block short enough for
  * the first screen. From `sm` up everything sits in one row.

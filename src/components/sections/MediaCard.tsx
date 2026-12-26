@@ -8,6 +8,7 @@ import { CORNER, SlotCaption } from "@/components/ui/Placeholder";
 import { Reveal } from "@/components/ui/Reveal";
 import { cn } from "@/lib/cn";
 import { prefersReducedMotion } from "@/lib/scroll";
+import { withBreaks } from "@/lib/text";
 
 const AUTOPLAY_MS = 15000;
 
@@ -82,7 +83,7 @@ export function MediaCard({ id, title, body, cta, slots }: MediaCardProps) {
         <div key={active} className="sticky bottom-16 px-6 text-center md:bottom-24">
           <div className="max-w-[680px] lg:max-w-[800px]">
             <Reveal variant="soft" delay={0}>
-              <h2 className="text-balance font-display text-3xl leading-[1.05] md:text-5xl lg:text-6xl">{activeTitle}</h2>
+              <h2 className="text-balance font-display text-3xl leading-[1.05] md:text-5xl lg:text-6xl">{withBreaks(activeTitle)}</h2>
             </Reveal>
             {activeBody.map((paragraph, i) => (
               <Reveal
@@ -91,7 +92,7 @@ export function MediaCard({ id, title, body, cta, slots }: MediaCardProps) {
                 delay={60 + i * 60}
                 className={cn("text-sm", i === 0 ? "mt-[15px] opacity-85 md:text-base" : "mt-3 opacity-70 md:text-[15px]")}
               >
-                <p className="text-pretty">{paragraph}</p>
+                <p className="text-pretty">{withBreaks(paragraph)}</p>
               </Reveal>
             ))}
             <Reveal variant="soft" delay={180} className="mt-7">

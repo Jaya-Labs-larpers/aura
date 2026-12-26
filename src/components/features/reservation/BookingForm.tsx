@@ -223,20 +223,6 @@ export function BookingForm() {
       </div>
 
       <div className="grid grid-cols-2 gap-3">
-        <Field label={<PhoneLabel text="Phone" required={contact.phoneRequired} />}>
-          <PhoneField
-            countryIso2={countryIso2}
-            onCountryChange={setCountryIso2}
-            required={contact.phoneRequired}
-            invalid={!!errors.phone}
-            onChange={(digits) => {
-              clearError("phone");
-              contact.onPhoneChange(digits);
-            }}
-            onInvalid={suppressNativeBubble}
-          />
-          <FieldError>{errors.phone}</FieldError>
-        </Field>
         <Field label="Email">
           <input
             type="email"
@@ -253,6 +239,20 @@ export function BookingForm() {
             className={INPUT}
           />
           <FieldError>{errors.email}</FieldError>
+        </Field>
+        <Field label={<PhoneLabel text="Phone" required={contact.phoneRequired} />}>
+          <PhoneField
+            countryIso2={countryIso2}
+            onCountryChange={setCountryIso2}
+            required={contact.phoneRequired}
+            invalid={!!errors.phone}
+            onChange={(digits) => {
+              clearError("phone");
+              contact.onPhoneChange(digits);
+            }}
+            onInvalid={suppressNativeBubble}
+          />
+          <FieldError>{errors.phone}</FieldError>
         </Field>
       </div>
 

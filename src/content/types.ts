@@ -28,6 +28,25 @@ export interface Feature {
   cta2?: Link;
 }
 
+/** One of Our Story's picture cards (`StoryCards`). */
+export interface ScrollSlide {
+  eyebrow: string;
+  title: string;
+  body: string;
+  cta: Link;
+  photos: Slot[];
+}
+
+/** What `StoryCards` renders: a `ScrollSlide` that may run to several paragraphs and skip the button. */
+export interface StoryCard extends Omit<ScrollSlide, "body" | "cta"> {
+  body: string | string[];
+  cta?: Link;
+  /** Picture left of the text from `lg` up; it stays below the text on small screens. */
+  photoFirst?: boolean;
+  /** Cross-fade through `photos` one at a time instead of showing them as a grid. */
+  slideshow?: boolean;
+}
+
 /** A MediaCard slot that can override the card's title/body/cta while it's active. */
 export interface MediaCardSlot extends Slot {
   title?: string;
@@ -136,6 +155,41 @@ export interface StoryHeroContent {
   slot: Slot;
   menuCta: Link;
   reserveCta: Link;
+}
+
+/** One step of the Farm to Table scroll journey (Our Story's `FarmJourney`). */
+export interface FarmStage {
+  numeral: string;
+  name: string;
+  eyebrow: string;
+  title: string;
+  body: string;
+  slot: Slot;
+}
+
+/** Our Story's Farm to Table card: statement, map and a four-stage scroll journey. */
+export interface FarmJourney {
+  id: string;
+  eyebrow: string;
+  title: string;
+  titleEm: string;
+  text: string;
+  cta: Link;
+  map: {
+    label: string;
+    credit: string;
+    labels: {
+      country: string;
+      farm: string;
+      farmNote: string;
+      city: string;
+      cityNote: string;
+      siemReap: string;
+      lake: string;
+      mekong: string;
+    };
+  };
+  stages: FarmStage[];
 }
 
 export interface MenuItem {

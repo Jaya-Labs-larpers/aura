@@ -10,13 +10,15 @@ import { Reveal } from "@/components/ui/Reveal";
  * Sits above Location (sticky) in z-order so it slides up over that photo as
  * the page reaches bottom.
  */
+const YEAR = 2026;
+
 export function Footer() {
-  const year = new Date().getFullYear();
   return (
     <footer className="relative z-10 flex min-h-dvh flex-col overflow-hidden bg-glaze text-ink md:min-h-0 md:flex-1">
       <LeafTone clear="radial-gradient(ellipse 52% 62% at 50% 46%, transparent 35%, #000 92%)" />
       <PlateLeaf
         sizes="42vmin"
+        loading="eager"
         className="absolute top-1/2 left-1/2 h-[42vmin] w-[42vmin] -translate-x-1/2 -translate-y-1/2 opacity-20 mix-blend-multiply"
       />
       <div className="relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-5 pt-20 pb-10 md:px-8 md:pt-5 md:pb-2">
@@ -93,7 +95,7 @@ export function Footer() {
 
         <div className="mt-auto flex flex-col items-center gap-4 border-t border-ink/15 pt-6 text-center text-xs opacity-60 md:mt-3 md:flex-row md:items-center md:justify-between md:pt-2 md:text-left">
           <p>
-            © {year} {SITE.name} {SITE.location}
+            © {YEAR} {SITE.name} {SITE.location}
           </p>
           <nav aria-label="Footer">
             <ul className="flex flex-wrap justify-center gap-x-5 gap-y-2 md:justify-start">

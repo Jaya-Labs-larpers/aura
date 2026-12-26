@@ -47,13 +47,12 @@ export const HOME = {
   ] satisfies Slot[],
 
   offersHeading: "Celebrate at AURA",
-  // Placeholder copy and photos — AURA hasn't confirmed real offer content yet
-  // (see docs/home-redesign-handover.md §8). Swap all four in once they do.
+  // Photos still placeholder (see docs/home-redesign-handover.md §8); copy is signed off.
   offers: [
     {
       eyebrow: "Private Events",
-      title: "Host your private event atop Bassac Lane.",
-      body: ["Buffet spreads and the charcoal grill, all yours."],
+      title: "Host your private\nevent?",
+      body: ["Whether corporate or personal, we create memorable rooftop {mobile}experiences tailored to your occasion."],
       slot: {
         label: "Guests posing for photos at a private rooftop event at AURA",
         photo: "events/private-event-rooftop-party.jpg",
@@ -63,8 +62,8 @@ export const HOME = {
     },
     {
       eyebrow: "VIP Groups",
-      title: "Give your group its own Mekong Modern night.",
-      body: ["Reserved seating and shareable plates for your whole group."],
+      title: "Need a curated group dining experience?",
+      body: ["AURA tailors every group experience — distinct rooftop {mobile}spaces, modern Khmer cuisine, and craft cocktails."],
       slot: {
         label: "Guests celebrating at a private party at AURA",
         photo: "site/private-event-celebration.jpg",
@@ -75,16 +74,16 @@ export const HOME = {
     },
     {
       eyebrow: "New Year's Eve",
-      title: "Watch the fireworks from Bassac Lane.",
-      body: ["Festive sharing plates and cocktails above Bassac Lane."],
+      title: "Not sure where to celebrate New Year's?",
+      body: ["AURA is the place. Sip your drinks and enjoy our signature {mobile}Khmer wagyu as the year changes."],
       slot: { label: "Guests toasting at a festive celebration at AURA", photo: "events/14-meeting-and-event.jpg" },
       cta: { label: "Book Now", href: "/events#enquire" },
       cta2: { label: "See NYE Highlights", href: "/events" },
     },
     {
       eyebrow: "Birthday Nights",
-      title: "Give your birthday its own aura.",
-      body: ["Balloon arches, a candle-lit plate and a toast."],
+      title: "Looking for a birthday celebration venue?",
+      body: ["Let us host it — colorful balloons, surprise cakes and {mobile}karaoke, we'll make your day special!"],
       slot: { label: "Staff presenting a birthday celebration at AURA", photo: "events/32-meeting-and-event.jpg" },
       cta: { label: "Plan Your Birthday", href: "/events#enquire" },
       cta2: { label: "Peek at the Setup", href: "/events" },
@@ -111,8 +110,8 @@ export const HOME = {
         label: "Bartender pouring bitters over a line of signature cocktails in coupe glasses",
         photo: "site/cocktail-pour-coupes.png",
         position: "50% 85%",
-        title: "Craft Cocktails with Khmer Soul",
-        body: ["Taste our signatures - Khmer heritage with cosmopolitan twist. Poured from local award-winning distilleries with native botanicals like lemongrass and kampot pepper, echoing the spirit of modern Phnom Penh."],
+        title: "Craft Cocktails, Rooftop {desktop} Bar {mobile} Spirit",
+        body: ["Taste our signature - cosmopolitan craft mixology and spirits with a local twist, poured from award-winning distilleries and echoing the energy of our rooftop lounge above Phnom Penh."],
         cta: { label: "Discover our Signature Cocktails", href: "/menu/bar/signature-cocktails" },
       },
       {
@@ -139,7 +138,10 @@ export const HOME = {
         label: "AURA's open-air terrace set for a daytime lunch",
         photo: "site/lunch-lounge-table-setting.webp",
         title: "Business Lunch",
-        body: ["Choose a Set Menu, local or Western, or order freely from the à la carte.", "Quick enough for a meeting, complete enough to close on."],
+        body: [
+          "Choose from our Lunch Set Menus for speed and convenience, or order freely from the Khmer and Western à la carte to enjoy {mobile} a longer, leisurely lunch.",
+          "Perfect for a client lunch or a lunch date in Phnom Penh.",
+        ],
         cta: { label: "See Our Lunch Menu", href: "/menu" },
       },
     ],
@@ -167,9 +169,7 @@ export const HOME = {
     // TODO before push: hours conflict — HOURS[0] in site.ts says "11:30 AM – 01:00 AM"
     // but the legacy site said "11:30 AM – 10:00 PM". AURA to confirm the real closing
     // time; this section uses HOURS[0] until then.
-    // TODO before push: AURA to confirm which floor, lift or stairs, and where to
-    // enter. Placeholder below is not real.
-    gettingUp: "Ground floor, street entrance on St 308.",
+    gettingUp: "Access from St. 308 or St. 29. Free valet parking is available on St. 29, ground floor.",
   },
 
   reserve: {

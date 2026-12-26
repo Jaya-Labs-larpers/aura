@@ -218,14 +218,6 @@ export function EventEnquiry({
                 </div>
 
                 <div className="grid grid-cols-2 items-end gap-4">
-                  <Field label={<PhoneLabel text="Phone" required={contact.phoneRequired} />}>
-                    <PhoneField
-                      countryIso2={countryIso2}
-                      onCountryChange={setCountryIso2}
-                      required={contact.phoneRequired}
-                      onChange={contact.onPhoneChange}
-                    />
-                  </Field>
                   <Field label="Email address">
                     <input
                       type="email"
@@ -235,6 +227,14 @@ export function EventEnquiry({
                       placeholder="Your email"
                       onChange={(event) => contact.onEmailChange(event.target.value)}
                       className={CONTROL}
+                    />
+                  </Field>
+                  <Field label={<PhoneLabel text="Phone" required={contact.phoneRequired} />}>
+                    <PhoneField
+                      countryIso2={countryIso2}
+                      onCountryChange={setCountryIso2}
+                      required={contact.phoneRequired}
+                      onChange={contact.onPhoneChange}
                     />
                   </Field>
                 </div>

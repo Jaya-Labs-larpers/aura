@@ -2,7 +2,6 @@ import Link from "next/link";
 import { CONTACT, HOURS, NAV, SITE, SOCIALS } from "@/content/site";
 import { SocialIcon } from "@/components/ui/Icons";
 import { LeafTone, PlateLeaf } from "@/components/ui/LeafMotif";
-import { Reveal } from "@/components/ui/Reveal";
 
 /**
  * Footer sits on the same glaze ground as "Why AURA" (Story), with tonal
@@ -23,7 +22,7 @@ export function Footer() {
       />
       <div className="relative mx-auto flex w-full max-w-[1600px] flex-1 flex-col px-5 pt-20 pb-10 md:px-8 md:pt-5 md:pb-2">
         <div className="grid justify-items-center gap-14 text-center md:grid-cols-[1.3fr_1fr_0.9fr] md:justify-items-start md:gap-x-20 md:gap-y-3 md:text-left">
-          <Reveal>
+          <div>
             <FooterHeading>Our Story</FooterHeading>
             {SITE.footerParagraphs.map((paragraph, i) => (
               <p
@@ -33,9 +32,9 @@ export function Footer() {
                 {paragraph}
               </p>
             ))}
-          </Reveal>
+          </div>
 
-          <Reveal delay={80} className="text-[15px]">
+          <div className="text-[15px]">
             <FooterHeading>Visit</FooterHeading>
             <address className="not-italic">
               {CONTACT.addressLines.map((line) => (
@@ -59,9 +58,9 @@ export function Footer() {
                 ))}
               </dl>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={160} className="text-[15px]">
+          <div className="text-[15px]">
             <FooterHeading>Contact</FooterHeading>
             <p>
               <a href={`mailto:${CONTACT.email}`} className="break-all">
@@ -90,7 +89,7 @@ export function Footer() {
                 </li>
               ))}
             </ul>
-          </Reveal>
+          </div>
         </div>
 
         <div className="mt-auto flex flex-col items-center gap-4 border-t border-ink/15 pt-6 text-center text-xs opacity-60 md:mt-3 md:flex-row md:items-center md:justify-between md:pt-2 md:text-left">

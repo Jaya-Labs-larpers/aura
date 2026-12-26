@@ -194,48 +194,16 @@ export interface FarmJourney {
 
 export interface MenuItem {
   name: string;
+  /** US dollars, without the sign. */
   price: string;
   description?: string;
-  /** Sits above the item as a small subheading when it differs from the previous item's, e.g. "Beef" within Mains. */
-  group?: string;
-  /** Small marks after the name: chef's recommendation, Khmer speciality, vegetarian. */
-  tags?: ("chef" | "khmer" | "v")[];
 }
 
 export interface MenuCategory {
+  /** Tab id, also the `/menu#<key>` anchor. */
   key: string;
   title: string;
-  /** Which top-level menu this category belongs to, e.g. "steak" or "main". */
+  /** Which top-level menu it sits in, a `menus[].key`. */
   menu: string;
-  /** Line under the category title, e.g. the steak sides' "Additional side 5". */
-  note?: string;
-  /** Hover-preview photo shown over the hub's right pane; omitted categories keep the hub photo on hover. */
-  photo?: string;
-  /** CSS `object-position`, for a published photo whose default crop cuts off the subject. */
-  position?: string;
   items: MenuItem[];
-  /** Fine print at the end of the category, e.g. the steak breed note. */
-  footnote?: string;
-}
-
-export interface MenuData {
-  /** Page title above the category list, e.g. "Our Menu". */
-  title: string;
-  /** The top-level menu switcher, e.g. Steak Menu / Main Menu. */
-  menus: {
-    key: string;
-    label: string;
-    /** This menu's hub photo, shown in the right pane until a category is picked. */
-    photo?: string;
-    /** Selected by default when the hub loads with no category active. Exactly one menu should set this. */
-    default?: boolean;
-  }[];
-  categories: MenuCategory[];
-  /** Shown once after the last category: the symbol/allergen key and the pricing & dietary note. */
-  legend?: {
-    /** Chef's pick / Khmer speciality — its own line, apart from the allergen marks. */
-    symbols: { mark: string; label: string }[];
-    allergens: { mark: string; label: string }[];
-    note: string;
-  };
 }

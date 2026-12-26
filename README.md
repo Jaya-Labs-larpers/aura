@@ -41,7 +41,7 @@ src/
     site.ts                 brand, navigation, contact, hours, socials
     home.ts                 homepage: hero, intro, strip, stacked cards, award
     pages.ts                inner pages
-    menu.json               10 categories, 67 dishes
+    menu.json               9 categories, 68 dishes and drinks (live menu)
     gallery.json            132 gallery entries
     types.ts
   components/

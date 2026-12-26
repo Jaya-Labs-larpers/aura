@@ -3,7 +3,6 @@ import { SITE } from "@/content/site";
 import type { PressItem } from "@/content/types";
 import { Eyebrow } from "@/components/ui/Buttons";
 import { GoogleIcon } from "@/components/ui/Icons";
-import { Reveal, RevealText } from "@/components/ui/Reveal";
 
 interface StoryProps {
   title: string;
@@ -26,6 +25,7 @@ export function Story({ title, reviewsLabel, press }: StoryProps) {
           alt={`Tripadvisor ${ta.award}`}
           width={395}
           height={446}
+          loading="eager"
           className="h-full w-auto"
         />
       ),
@@ -46,8 +46,8 @@ export function Story({ title, reviewsLabel, press }: StoryProps) {
       className="relative z-10 scroll-mt-20 px-6 py-16 text-center text-cream md:px-12 md:py-14"
     >
       <div className="relative mx-auto flex max-w-4xl flex-col items-center">
-        <RevealText text={title} className="font-display text-4xl leading-[1.1] md:text-5xl" />
-        <Reveal delay={300} className="mt-10 grid w-full max-w-md grid-cols-2 gap-6">
+        <h2 className="font-display text-4xl leading-[1.1] md:text-5xl">{title}</h2>
+        <div className="mt-10 grid w-full max-w-md grid-cols-2 gap-6">
           {stats.map((stat) => (
             <a
               key={stat.source}
@@ -67,7 +67,7 @@ export function Story({ title, reviewsLabel, press }: StoryProps) {
               </span>
             </a>
           ))}
-        </Reveal>
+        </div>
 
         {press.length > 0 && (
           <div className="mt-8 w-full border-t border-cream/15 pt-6">

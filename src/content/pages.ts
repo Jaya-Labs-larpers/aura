@@ -1,6 +1,6 @@
 import { EVENTS } from "./events";
 import { CONTACT, HOURS, RESERVE, SITE, SOCIALS } from "./site";
-import type { ContactInfoItem, FarmJourney, Link, PageHero, PressItem, Slot, StoryCard, StoryHeroContent, TeamMember } from "./types";
+import type { ContactInfoItem, FarmJourney, Link, PressItem, Slot, StoryCard, StoryHeroContent, TeamMember } from "./types";
 
 export const OUR_STORY = {
   hero: {
@@ -134,12 +134,8 @@ export const OUR_STORY = {
 };
 
 export const MENU_PAGE = {
-  hero: {
-    eyebrow: "Menu",
-    title: "Our Menus",
-    text: "Seasonal ingredients, charcoal fire and crafted cocktails — à la carte, sharing platters and the bar.",
-    slot: { label: "Menu hero", photo: "site/welcome-experience-1.webp" },
-  } satisfies PageHero,
+  title: "Food & Drink Menu",
+  text: "A carefully curated selection of dishes that celebrate seasonal ingredients and culinary artistry.",
 };
 
 export const RESERVATION = {

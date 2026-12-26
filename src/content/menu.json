@@ -1,12 +1,12 @@
 {
   "menus": [
-    { "key": "main", "label": "Main Menu" },
-    { "key": "drink", "label": "Drink Menu" }
+    { "key": "main", "label": "Food Menu" },
+    { "key": "drink", "label": "Drinks Menu" }
   ],
   "categories": [
     {
       "key": "signature",
-      "title": "Signature",
+      "title": "Signatures",
       "menu": "main",
       "items": [
         {
@@ -135,7 +135,7 @@
     },
     {
       "key": "soup",
-      "title": "Soup",
+      "title": "Soups",
       "menu": "main",
       "items": [
         {
@@ -157,7 +157,7 @@
     },
     {
       "key": "main-course",
-      "title": "Main Course",
+      "title": "Mains",
       "menu": "main",
       "items": [
         {
@@ -254,7 +254,7 @@
     },
     {
       "key": "sharing-platters",
-      "title": "Sharing Platters",
+      "title": "For Sharing",
       "menu": "main",
       "items": [
         {
@@ -281,7 +281,7 @@
     },
     {
       "key": "dessert",
-      "title": "Dessert",
+      "title": "Desserts",
       "menu": "main",
       "items": [
         {

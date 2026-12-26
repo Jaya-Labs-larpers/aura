@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { BelowFold } from "@/components/features/menu/BelowFold";
 import { MenuTabs } from "@/components/features/menu/MenuTabs";
 import { Footer } from "@/components/layout/Footer";
 import { ReserveCard } from "@/components/sections/Bands";
@@ -17,10 +18,10 @@ export default function MenuPage() {
     <>
       <MenuTabs title={MENU_PAGE.title} menus={MENU.menus} categories={MENU.categories} />
       {/* Reserve card + footer share the last screen, like the other pages. */}
-      <div className="flex flex-col md:min-h-[calc(100dvh-4rem)]">
+      <BelowFold className="flex flex-col md:min-h-[calc(100dvh-4rem)]">
         <ReserveCard {...HOME.reserve} />
         <Footer />
-      </div>
+      </BelowFold>
     </>
   );
 }

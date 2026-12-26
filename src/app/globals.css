@@ -117,7 +117,9 @@
      layers behind the page; sections that leave their background unset show them.
      ::before is fine grain (the plate rim's speckled lip) and an edge vignette;
      ::after is the leaf pattern. lvh keeps both under the iOS toolbar. */
-  body::before {
+  body::before,
+  .ground-fixed::before,
+  .ground-pinned::before {
     content: "";
     position: fixed;
     top: 0;
@@ -135,7 +137,9 @@
      (tile baked from the leaf-grounds proposal). The tile is full strength, so
      the opacity alone sets how faint it is. Oversized and turned -6° to hide
      the repeat's grid. */
-  body::after {
+  body::after,
+  .ground-fixed::after,
+  .ground-pinned::after {
     content: "";
     position: fixed;
     top: -25lvh;
@@ -341,6 +345,39 @@
    whatever sits behind it (e.g. a split stacked over the sticky Events
    hero) but should still show the same ground pattern, not flat color.
    ------------------------------------------------------------------ */
+/* The same ground as an occluder for pinned boxes: the fixed layers line up
+   with body's to the pixel, clipped to the box, so what scrolls behind it
+   vanishes at an invisible edge. No transform, filter or backdrop-filter on
+   the box, or the layers stop being viewport-fixed. */
+.ground-fixed {
+  clip-path: inset(0);
+}
+
+/* Phones: fixed layers clipped inside a sticky box make its text shake while
+   scrolling, so `.ground-fixed` is off there. The box stuck to the top of the
+   viewport paints an absolute copy instead, which lines up with body's, and
+   reaches down behind the bar pinned under it (`--nav`). */
+.ground-pinned {
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--nav, 0px));
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+}
+.ground-pinned::before,
+.ground-pinned::after {
+  position: absolute;
+}
+@media (width < 48rem) {
+  .ground-fixed {
+    clip-path: none;
+  }
+  .ground-fixed::before,
+  .ground-fixed::after {
+    content: none;
+  }
+}
+
 .ground {
   position: absolute;
   inset: 0;

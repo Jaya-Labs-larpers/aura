@@ -134,7 +134,7 @@ export const OUR_STORY = {
 };
 
 export const MENU_PAGE = {
-  title: "Food & Drink Menu",
+  title: "Our Menu",
   text: "A carefully curated selection of dishes that celebrate seasonal ingredients and culinary artistry.",
 };
 

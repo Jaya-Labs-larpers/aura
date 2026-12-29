@@ -1,31 +1,42 @@
 import { EVENTS } from "./events";
-import { CONTACT, HOURS, RESERVE, SITE, SOCIALS } from "./site";
+import { CONTACT, HOURS, RESERVE, SOCIALS } from "./site";
 import type { ContactInfoItem, FarmJourney, Link, PressItem, Slot, StoryCard, StoryHeroContent, TeamMember } from "./types";
 
 export const OUR_STORY = {
   hero: {
-    title: "Our Story",
-    text: SITE.footerParagraphs[0],
+    title: "About AURA",
+    description:
+      "AURA is a rooftop restaurant and bar on Bassac Lane, Phnom Penh. Cambodian favourites, charcoal-grilled steaks and cocktails.",
+    text: [
+      "Welcome to AURA, our rooftop restaurant and bar on Bassac Lane since December 2023. We cook Cambodian favourites in a fresh way, ",
+      { text: "grill steaks over charcoal", href: "/menu" },
+      " and shake cocktails by hand. Come for lunch, stay for dinner, or ",
+      { text: "celebrate with us", href: "/events" },
+      ". We're happy to have you.",
+    ],
     slot: { label: "Our Story hero", photo: "site/exterior-storefront-street.jpg", position: "center 20%" },
-    menuCta: { label: "Check Menus", href: "/menu" },
+    menuCta: { label: "Explore the Menu", href: "/menu" },
     reserveCta: RESERVE,
   } satisfies StoryHeroContent,
-  gap: {
-    eyebrow: "Phnom Penh, 2023",
-    title: "The city changed. Its tables hadn't.",
+  philosophy: {
+    eyebrow: "Mekong Modern",
+    title: "What we care about",
     body: [
-      "While Phnom Penh has long drawn its tables from everywhere, the city's own voice had no seat at the table. Khmer and European entrepreneurs set out to build that table, opening AURA on a rooftop above Bassac Lane, in the heart of BKK1.",
-      "Mekong Modern is our answer: we honour Cambodian ingredients and traditions, and give them a contemporary voice that shares the best of Cambodia with the world.",
+      "We love Cambodian food. We start with good ingredients from local farms, then cook the dishes you know, like fish amok and beef saraman, in a fresh way. We call it Mekong Modern.",
+      "We care just as much about how you feel. Come as you are, sit back among the plants and take your time. We'll look after the rest.",
     ],
-    photos: [{ label: "The founders' rooftop above Bassac Lane, where AURA began", photo: "site/venue-aura-phnom-penh.jpg" }],
+    photos: [{ label: "AURA's kitchen team in their aprons at the open kitchen", photo: "site/heart-of-the-house.jpg" }],
     photoFirst: true,
   } satisfies StoryCard,
   slides: [
     {
       eyebrow: "Farm to Table",
-      title: "Rooted in Cambodian soil",
-      body: "Our kitchen draws produce from Cambodian farms. All our beef is raised on a single specialist farm in Kampong Chhnang, the first producer of Cambodia-bred Wagyu.",
-      cta: { label: "See Menus", href: "/menu" },
+      title: "From Cambodian farms to your table",
+      body: [
+        "Our Khmer Wagyu comes from one farm in Kampong Chhnang, the first to raise this beef in Cambodia.",
+        "We age it for at least 14 days, cut it by hand and cook it over charcoal, ready for you to share.",
+      ],
+      cta: { label: "Explore the Menu", href: "/menu" },
       photos: [
         { label: "Khmer Wagyu tomahawk served at the table", photo: "menu/signature/charcoal-grilled-khmer-wagyu-tomahawk-table.jpg" },
         { label: "Fish amok", photo: "menu/main-course/fish-amok.jpg" },
@@ -47,9 +58,12 @@ export const OUR_STORY = {
     },
     {
       eyebrow: "Celebration",
-      title: "A venue built for celebration and cheer",
-      body: "AURA is a home for live bands and local musicians. Planning a company party or a birthday? Make the whole venue yours for a special night.",
-      cta: { label: "See Events", href: "/events" },
+      title: "Celebrate with us",
+      body: [
+        "A birthday, a work party or dinner with old friends: we love having you.",
+        "Enjoy live music, let us bring out a surprise cake, or book the whole place for your night.",
+      ],
+      cta: { label: "Plan Your Celebration", href: "/events" },
       // The same photos as the Events page's "Whatever the occasion" cards.
       photos: EVENTS.occasions.items.map(({ title, photo }) => ({ label: title, photo })),
       slideshow: true,
@@ -63,8 +77,8 @@ export const OUR_STORY = {
       {
         name: "Chamroeun Pok",
         role: "General Manager",
-        text: "With over 20 years of experience in Cambodia's hospitality industry, Chamroeun brings expertise from renowned establishments including Raffles Hotel Le Royal, Malis and Hard Rock Cafe. As General Manager of AURA, she leads her team with warmth, professionalism and attention to detail, ensuring every guest enjoys a welcoming and memorable dining experience.",
-        slot: { label: "AURA's General Manager, Chamroeun Pok", photo: "site/pok-cham-roeun.jpg", position: "center 20%" },
+        text: "Chamroeun has worked in Cambodian hospitality for over 20 years, including at Raffles Hotel Le Royal, Malis and Hard Rock Cafe. As our General Manager, she leads the team with warmth and care, so you feel welcome from the moment you arrive.",
+        slot: { label: "AURA's General Manager, Chamroeun Pok", photo: "site/pok-cham-roeun.jpg", position: "center 5%" },
       },
     ] satisfies TeamMember[],
   },
@@ -126,7 +140,7 @@ export const OUR_STORY = {
     ],
   } satisfies FarmJourney,
   close: {
-    title: "What Customers Say About AURA",
+    title: "What Our Guests Say",
     reviewsLabel: "reviews",
     // Print-media accolades, added when the client supplies them.
     press: [] as PressItem[],

@@ -4,15 +4,16 @@ import { ReserveCard } from "@/components/sections/Bands";
 import { StoryCards } from "@/components/sections/StoryCards";
 import { Story } from "@/components/sections/Story";
 import { StoryHero } from "@/components/sections/StoryHero";
+import { TeamGrid } from "@/components/sections/TeamGrid";
 import { HOME } from "@/content/home";
 import { OUR_STORY } from "@/content/pages";
 
 export const metadata: Metadata = {
-  title: OUR_STORY.hero.title,
-  description: OUR_STORY.hero.text,
+  title: { absolute: OUR_STORY.hero.title },
+  description: OUR_STORY.hero.description,
 };
 
-/** Intro → why AURA → farm to table / celebration → credentials → plan your experience. */
+/** Positioning → farm to table / celebration → philosophy → team → credentials → plan your experience. */
 export default function OurStoryPage() {
   return (
     <>
@@ -22,9 +23,9 @@ export default function OurStoryPage() {
           <span aria-hidden className="h-px w-2/3 max-w-xl bg-bloom" />
         </div>
       </div>
-      <StoryCards cards={[OUR_STORY.gap]} />
-      {/* No bottom padding: the reviews section spaces itself equally above and below. */}
-      <StoryCards id="farm-to-table" cards={OUR_STORY.slides} className="pb-0 md:pb-0" />
+      <StoryCards id="farm-to-table" cards={OUR_STORY.slides} />
+      <StoryCards cards={[OUR_STORY.philosophy]} />
+      <TeamGrid {...OUR_STORY.team} />
       <Story {...OUR_STORY.close} />
       {/* Reserve card + footer share the last screen, like the other pages. */}
       <div className="flex flex-col md:min-h-[calc(100dvh-4rem)]">

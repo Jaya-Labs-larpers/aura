@@ -151,7 +151,9 @@ export interface PageHero {
  *  story and the Menu/Reservations CTAs. */
 export interface StoryHeroContent {
   title: string;
-  text: string;
+  /** Meta description; `text` carries inline links, so it can't double as one. */
+  description: string;
+  text: readonly ContactLinePart[];
   slot: Slot;
   menuCta: Link;
   reserveCta: Link;
@@ -197,6 +199,8 @@ export interface MenuItem {
   /** US dollars, without the sign. */
   price: string;
   description?: string;
+  /** Path inside `assets/photos/`. */
+  photo?: string;
 }
 
 export interface MenuCategory {

@@ -12,21 +12,25 @@
         {
           "name": "Aura Combo",
           "price": "39.00",
+          "photo": "menu/signature/aura-combo.jpg",
           "description": "Chefʼs selection of fiv e sashimi, three nigiri spicy prawn maki, and tuna tataki."
         },
         {
           "name": "Pork Knuckle & BBQ Ribs",
           "price": "48.00",
+          "photo": "menu/signature/pork-knuckle-and-bbq-ribs.jpg",
           "description": "German pork knuckle and Texas BBQ pork rib, dipping with 4 kinds of chef created sauce."
         },
         {
           "name": "Charcoal-Grilled Khmer Wagyu Rib-Eye (200g)",
           "price": "22.00",
+          "photo": "menu/signature/charcoal-grilled-khmer-wagyu-rib-eye-200g.jpg",
           "description": "Premium Kampong Chhnang grass-fed Khmer Wagyu rib-eye, masterfully charcoal-grilled and paired with grilled prawn skewers, roasted baby potatoes, fresh market vegetables, and your choice of signature sauce."
         },
         {
           "name": "Charcoal-Grilled Khmer Wagyu Tomahawk (1kg)",
           "price": "96.00",
+          "photo": "menu/signature/charcoal-grilled-khmer-wagyu-tomahawk-1kg.jpg",
           "description": "Tomahawk wagyu, prawn skewer, scallops baby potatoes, vegetables sautéed with garlic and green peppercorn, and choice of sauces."
         }
       ]
@@ -39,96 +43,115 @@
         {
           "name": "Fresh Oysters",
           "price": "36.00",
+          "photo": "menu/appetizers/fresh-oysters.jpg",
           "description": "Served with shallot red wine vinegar Koh Kong dip, crispy shallot, lemon tabasco, and sea grape."
         },
         {
           "name": "Aura Healthy Salad",
           "price": "8.50",
+          "photo": "menu/appetizers/aura-healthy-salad.jpg",
           "description": "Mixed greens, smoked salmon, avocado, asparagus, cherry tomato, bell pepper, quail egg, cashew nuts, and aged balsamic dressing."
         },
         {
           "name": "Chicken Popcorn",
           "price": "7.00",
+          "photo": "menu/appetizers/chicken-popcorn.jpg",
           "description": "Tender chicken marinated with secret spices and fried to a crispy texture, served with Tabasco garlic mayo."
         },
         {
           "name": "Vegetable Spring Roll",
           "price": "8.00",
+          "photo": "menu/appetizers/vegetable-spring-roll.jpg",
           "description": "Vegetable spring roll with crispy carrot and sweet chili sauce."
         },
         {
           "name": "Trio Carpaccio",
           "price": "16.00",
+          "photo": "menu/appetizers/trio-carpaccio.jpg",
           "description": "The combination of tuna, salmon, and prime beef sprinkled with special dressing, capers, Parmesan cheese, extra virgin olive oil, and shrimp roe."
         },
         {
           "name": "Cheese and Charcuterie Platter",
           "price": "16.00",
+          "photo": "menu/appetizers/cheese-and-charcuterie-platter.jpg",
           "description": "Assorted cheese and sliced ham paired with grapes, nuts, crackers, and bread."
         },
         {
           "name": "Mixed Salad",
           "price": "8.00",
+          "photo": "menu/appetizers/mixed-salad.jpg",
           "description": "Mixed lettuce, asparagus, cherry tomato, radish, bell pepper, olive, cashew nuts, and aged balsamic dressing."
         },
         {
           "name": "Salmon Ebi",
           "price": "14.00",
+          "photo": "menu/appetizers/salmon-ebi.jpg",
           "description": "Deep-fried shrimp, salmon, avocado, cucumber, and chili bean sauce."
         },
         {
           "name": "Beef Carpaccio",
           "price": "12.50",
+          "photo": "menu/appetizers/beef-carpaccio.jpg",
           "description": "Beef tenderloin with truffle oil, parmesan cheese, salmon salsa, shrimp roe, lemon wedge, corn kernel, capers, rocket salad, and sour Kikkoman."
         },
         {
           "name": "Lomo Tataki",
           "price": "15.00",
+          "photo": "menu/appetizers/lomo-tataki.jpg",
           "description": "Beef tenderloin with jalapeño tapenade, sour carrot purée, sour Kikkoman, wasabi mayo, and balsamic reduction."
         },
         {
           "name": "Salmon In Spicy Kikkoman",
           "price": "10.00",
+          "photo": "menu/appetizers/salmon-in-spicy-kikkoman.png",
           "description": "Fresh salmon with rocket salad, carrot, turnip, sesame seeds, and spicy Kikkoman sauce."
         },
         {
           "name": "Avocados Prawn Cocktail",
           "price": "12.00",
+          "photo": "menu/appetizers/avocados-prawn-cocktail.png",
           "description": "Prawns, avocado, mixed greens, and cocktail sauce."
         },
         {
           "name": "Grilled Chicken Caesar Salad",
           "price": "8.50",
+          "photo": "menu/appetizers/grilled-chicken-caesar-salad.jpg",
           "description": "Romaine lettuce, grilled chicken, garlic croutons, crispy bacon, parmesan cheese, anchovies, and creamy Caesar dressing."
         },
         {
           "name": "Grilled Chicken Lollipops",
           "price": "11.50",
+          "photo": "menu/appetizers/grilled-chicken-lollipops.jpg",
           "description": "Chicken drumsticks wrapped with bacon, BBQ rub, and honey sauce. Served with mashed potatoes, sesame seeds, kro saing teab, and lemon wedge."
         },
         {
           "name": "Spicy Prawn Garlic Chili",
           "price": "13.00",
+          "photo": "menu/appetizers/spicy-prawn-garlic-chili.png",
           "description": "Fried prawns with garlic and chili sauce served with kror saing teab."
         },
         {
           "name": "Oven Baked Oysters & Mussels",
           "price": "16.50",
+          "photo": "menu/appetizers/oven-baked-oysters-and-mussels.jpg",
           "description": "Creamy baked oysters and mussels with cheese and chopped crispy bacon."
         },
         {
           "name": "Fruitti Di Calamari",
           "price": "8.00",
+          "photo": "menu/appetizers/fruitti-di-calamari.jpg",
           "description": "Breaded squid rings with onion, zucchini, and Aura tabasco mayo."
         },
         {
           "name": "Honey Mustard Chicken Wings",
           "price": "6.50",
+          "photo": "menu/appetizers/honey-mustard-chicken-wings.png",
           "description": "Chicken wings coated in honey mustard sauce and sesame seeds."
         },
         {
           "name": "XL Smoked Duck & Shrimp Spring Rolls",
           "price": "14.00",
+          "photo": "menu/appetizers/xl-smoked-duck-and-shrimp-spring-rolls.jpg",
           "description": "Smoked duck, shrimp, yam bean, taro, carrot, sweet potato, and sweet chili sauce wrapped in Aura rice pancake."
         }
       ]
@@ -141,16 +164,19 @@
         {
           "name": "Wild Mushroom Cream Soup",
           "price": "7.00",
+          "photo": "menu/soup/wild-mushroom-cream-soup.jpg",
           "description": "Cepe and button mushrooms, chicken broth, cooking cream, truffle oil, scallops, and apple."
         },
         {
           "name": "Beetroot Soup Borscht",
           "price": "7.00",
+          "photo": "menu/soup/beetroot-soup-borscht.png",
           "description": "This is a classic of Eastern Europe. The deep ruby color of this borscht, so healthy and nutritious."
         },
         {
           "name": "Aura Green Spinach Soup",
           "price": "7.00",
+          "photo": "menu/soup/aura-green-spinach-soup.jpg",
           "description": "Aura's signature spinach broth, slowly simmered and enriched with shredded egg, served with sweet Kampot flower crab meat and a garnish of prawn roe."
         }
       ]
@@ -163,76 +189,91 @@
         {
           "name": "Authentic Beef Saraman",
           "price": "12.00",
+          "photo": "menu/main-course/authentic-beef-saraman.jpg",
           "description": "Slow-braised beef shank in red curry paste, coconut and tamarind jus, topped with peanuts, garlic bread, crispy sticky rice, and kror saing teab."
         },
         {
           "name": "Fish Amok",
           "price": "10.00",
+          "photo": "menu/main-course/fish-amok.jpg",
           "description": "Traditional fish amok with coconut milk, kaffir lime leaves, chili finger, served with garlic bread, crispy sticky rice, and kror saing teab."
         },
         {
           "name": "Assorted Meat Skewers",
           "price": "8.00",
+          "photo": "menu/main-course/assorted-meat-skewers.jpg",
           "description": "Chicken skewer, beef skewer, and mushroom skewers with banana blossom and beef. Served with kror saing teab, peanuts, salt, pepper, lime sauce, and tofu essence."
         },
         {
           "name": "Mchou Krouerng Khmer Wagyu Beef Striploin",
           "price": "19.00",
+          "photo": "menu/main-course/mchou-krouerng-khmer-wagyu-beef-striploin.jpg",
           "description": "Charcoal-grilled wagyu beef str iploin with carrot, zucchini, mchou krouerng sauce baby eggplant, and olive oil."
         },
         {
           "name": "Cobe Fish Fillet (180g)",
           "price": "16.00",
+          "photo": "menu/main-course/cobe-fish-fillet-180g.jpg",
           "description": "Seafood chowder, mashed potato, baby carrot, asparagus, oyster bacon roll, lemon wedge, and olive oil."
         },
         {
           "name": "Seafood Tower",
           "price": "39.00",
+          "photo": "menu/main-course/seafood-tower.jpg",
           "description": "Poached prawn, squid, mussels, scallops, hamachi, salmon, tuna, and nisin yellow roe. Served with condiments and sauce."
         },
         {
           "name": "Seared Salmon Steak (180g)",
           "price": "18.00",
+          "photo": "menu/main-course/seared-salmon-steak.jpg",
           "description": "Seared salmon escallops with sautéed vegetables, baby potatoes, oyster bacon roll, lemon wedge, and porcini mushroom sauce."
         },
         {
           "name": "Charcoal-Grilled Local Khmer Wagyu Striploin (250g)",
           "price": "38.00",
+          "photo": "menu/main-course/charcoal-grilled-local-khmer-wagyu-striploin-250g.jpg",
           "description": "Premium Kampong Chhnang grass-fed Khmer Wagyu striploin, masterfully charcoal-grilled and served with seared scallops, grilled prawn skewers, roasted baby potatoes, farm-fresh vegetables, and your choice of signature sauce."
         },
         {
           "name": "Charcoal-Grilled Local Khmer Wagyu Rib-Eye Tek Bror Hok",
           "price": "28.00",
+          "photo": "menu/main-course/charcoal-grilled-local-khmer-wagyu-rib-eye-tek-bror-hok.jpg",
           "description": "Premium Kampong Chhnang grass-fed Khmer Wagyu rib-eye, masterfully charcoal-grilled and served with a traditional Tek Bror Hok dipping sauce, fresh raw vegetables, and crisp banana blossom."
         },
         {
           "name": "Lamb Rack (Carre Dagneau) (300g)",
           "price": "32.00",
+          "photo": "menu/main-course/lamb-rack-carre-dagneau-300g.jpg",
           "description": "Lamb rack with baby potatoes, baby carrot, asparagus, broccoli, and choice of sauce."
         },
         {
           "name": "Spaghetti Tomato Sauce",
           "price": "8.00",
+          "photo": "menu/main-course/spaghetti-tomato-sauce.jpg",
           "description": "Spaghetti with tomato sauce, basil, parsley, parmesan cheese, and garlic bread."
         },
         {
           "name": "Spaghetti Seafood Tomato Sauce",
           "price": "8.00",
+          "photo": "menu/main-course/spaghetti-seafood-tomato-sauce.jpg",
           "description": "Al dente spaghetti with mixed seafood in a rich, savory tomato sauce."
         },
         {
           "name": "Spaghetti Carbonara",
           "price": "8.00",
+          "photo": "menu/main-course/spaghetti-carbonara.jpg",
           "description": "Classic spaghetti in a rich, creamy carbonara sauce with crispy bacon and Parmesan cheese."
         },
         {
           "name": "Spaghetti Bolognese",
           "price": "8.00",
+          "photo": "menu/main-course/spaghetti-bolognese.jpg",
           "description": "Al dente pasta in a rich, slow-simmered beef and tomato herb sauce."
         },
         {
           "name": "Wagyu Beef Burger Slider",
           "price": "18.00",
+          "photo": "menu/main-course/wagyu-beef-burger-slider.jpg",
           "description": "Wagyu beef striploin slider with cheese, coleslaw, rocket salad, French fries, and tomato ketchup."
         },
         {
@@ -248,6 +289,7 @@
         {
           "name": "Lamb Rack (Carre Dagneau) (300g)",
           "price": "32.00",
+          "photo": "menu/main-course/lamb-rack-carre-dagneau-300g.jpg",
           "description": "Lamb rack with baby potatoes, baby carrot, asparagus, broccoli and choice of sauce."
         }
       ]
@@ -260,21 +302,25 @@
         {
           "name": "Oven-baked Rosemary Chicken Half",
           "price": "18.00",
+          "photo": "menu/sharing-platters/oven-baked-rosemary-chicken-half.jpg",
           "description": "Oven-baked chicken with rosemary, potatoes, vegetables, prawn and avocado cocktail salad, and choice of sauces."
         },
         {
           "name": "Duck a L'orange (4 people)",
           "price": "35.00",
+          "photo": "menu/sharing-platters/duck-a-l-orange-4-people.jpg",
           "description": "Roasted Beijing duck with honey, roasted potatoes, vegetables, orange sauce, and prawn avocado cocktail salad."
         },
         {
           "name": "Khmer Platters (4 People)",
           "price": "34.00",
+          "photo": "menu/sharing-platters/khmer-platters-4-people.jpg",
           "description": "Beef saraman, fish hor mok, assorted skewers, Khmer beef salad, crispy coconut sticky rice, hard rolls, garlic bread, krorsaing teab, and tofu sauce."
         },
         {
           "name": "Aura Chef's Platters (4 People)",
           "price": "49.00",
+          "photo": "menu/sharing-platters/aura-chef-s-platters-4-people.jpg",
           "description": "BBQ pork rib, US beef rib, Australian beef rib-eye, honey mustard chicken wings, Koh Kong prawn skewer, green salad, Aura potatoes, sautéed vegetables, grilled corn, and selection of sauces."
         }
       ]
@@ -287,36 +333,43 @@
         {
           "name": "Fresh Fruits Platter",
           "price": "7.00",
+          "photo": "menu/dessert/fresh-fruits-platter.jpg",
           "description": "Seasonal Fresh Fruit with lime and fresh mint."
         },
         {
           "name": "Chocolate Brownie",
           "price": "7.00",
+          "photo": "menu/dessert/chocolate-brownie.jpg",
           "description": "Chocolate brownies with icing sugar, fruits, and your choice of strawberry or mango sauce."
         },
         {
           "name": "Chocolate Fondant",
           "price": "7.00",
+          "photo": "menu/dessert/chocolate-fondant.jpg",
           "description": "Oven-baked chocolate cake with tropical fresh fruit and icing sugar."
         },
         {
           "name": "Kompot Pepper Cream Brulee",
           "price": "7.00",
+          "photo": "menu/dessert/kompot-pepper-cream-brulee.jpg",
           "description": "Topped with caramelized brown sugar, seasonal fresh fruit, and fresh mint."
         },
         {
           "name": "Mango Cheese Cake",
           "price": "7.00",
+          "photo": "menu/dessert/mango-cheese-cake.jpg",
           "description": "Mango cheesecake topped with fresh mango chunks, fruits, and fresh mint."
         },
         {
           "name": "Coconut Ice Cream",
           "price": "5.00",
+          "photo": "menu/dessert/coconut-ice-cream.jpg",
           "description": "This is the best EVER coconut ice cream, creamy coconut milk and sweetened naturally, it is rich and absolutely delicious."
         },
         {
           "name": "Kompot Pepper Ice Cream",
           "price": "5.00",
+          "photo": "menu/dessert/kompot-pepper-ice-cream.jpg",
           "description": "This Kompot Pepper Ice Cream balances velvety sweetness with a subtle, peppery kick that pairs especially well with fruit desserts."
         }
       ]
@@ -329,11 +382,13 @@
         {
           "name": "Aura Delight (Clarified)",
           "price": "8.00",
+          "photo": "menu/signature-cocktail/aura-delight.jpg",
           "description": "Butterfly Pea-Infused Seekers Mekong Vodka Citrus, Mango Cordial, Coconut Juice."
         },
         {
           "name": "Aura Sling",
           "price": "8.00",
+          "photo": "menu/signature-cocktail/aura-sling.jpg",
           "description": "Samai Gold Rum, Herbal & Orange Liqueur Citrus, Strawberry Puree, Pineapple Juice, Green Peppercorn."
         },
         {
@@ -356,6 +411,7 @@
         {
           "name": "Kiss Goodbye",
           "price": "10.00",
+          "photo": "menu/signature-cocktail/kiss-goodbyeaura.jpg",
           "description": "Dark Rum, White Rum, Overproof Rum Absinthe, Citrus, Simple Syrup, Orange Juice."
         },
         {
@@ -381,6 +437,7 @@
         {
           "name": "Screwy Lady Special",
           "price": "10.00",
+          "photo": "menu/signature-cocktail/screwy-lady-specialaura.jpg",
           "description": "White Rum, Overproof Rum Citrus, Simple Syrup, Watermelon Juice."
         }
       ]
@@ -392,15 +449,18 @@
       "items": [
         {
           "name": "Heineken Beer",
-          "price": "5.00"
+          "price": "5.00",
+          "photo": "menu/beer/heineken-beer.jpg"
         },
         {
           "name": "Kingdom IPA",
-          "price": "7.00"
+          "price": "7.00",
+          "photo": "menu/beer/kingdom-ipa.jpg"
         },
         {
           "name": "Tiger Beer",
-          "price": "5.00"
+          "price": "5.00",
+          "photo": "menu/beer/tiger-beer.jpg"
         }
       ]
     }

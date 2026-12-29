@@ -14,7 +14,7 @@
     "deploy": "npm run build && wrangler deploy",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "photos": "node scripts/photos.mjs src/content/home.ts",
+    "photos": "node scripts/photos.mjs src/content/home.ts src/content/menu.json",
     "check": "npm run lint && npm run typecheck && npm run build"
   },
   "dependencies": {

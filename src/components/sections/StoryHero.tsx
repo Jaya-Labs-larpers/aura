@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useRef } from "react";
+import Link from "next/link";
 import type { StoryHeroContent } from "@/content/types";
 import { Pill } from "@/components/ui/Buttons";
 import { Photo } from "@/components/ui/Photo";
@@ -40,7 +41,17 @@ export function StoryHero({ title, text, slot, menuCta }: StoryHeroContent) {
             className="font-display text-[28px] leading-[1.1] md:text-6xl md:leading-[1.05]"
           />
           <Reveal variant="blur" delay={250} immediate>
-            <p className="mt-3 text-pretty text-[15px] leading-relaxed text-ink/70 md:mt-6">{text}</p>
+            <p className="mt-3 text-pretty text-[15px] leading-relaxed text-ink/70 md:mt-6">
+              {text.map((part) =>
+                typeof part === "string" ? (
+                  part
+                ) : (
+                  <Link key={part.href} href={part.href} className="underline decoration-dotted underline-offset-4 hover:text-ink">
+                    {part.text}
+                  </Link>
+                ),
+              )}
+            </p>
           </Reveal>
           <Reveal delay={400} immediate>
             <Pill href={menuCta.href} tone="dark" className="mt-6 md:mt-8">

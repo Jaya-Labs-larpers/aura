@@ -76,7 +76,9 @@ export function Header() {
           // layout every frame of the 500ms fade, which forces a layout recalculation right
           // as the user starts scrolling (worst on mobile) — padding instead snaps immediately.
           "fixed inset-x-0 top-0 z-50 transition-[background-color,backdrop-filter] duration-500 ease-out-expo",
-          solid && !open ? "bg-jungle/85 py-3 backdrop-blur-md" : "py-5",
+          solid && !open && "bg-jungle/85 backdrop-blur-md",
+          // The menu pins its title under the header, so the header keeps one height there.
+          solid && !open && pathname !== "/menu" ? "py-3" : "py-5",
         )}
       >
         <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-6 px-5 md:px-8">
@@ -153,7 +155,7 @@ function MobileMenu({ open, onReserve }: { open: boolean; onReserve: () => void 
       aria-hidden={!open}
       inert={!open}
       className={cn(
-        "fixed inset-0 z-40 flex flex-col bg-jungle px-6 pt-28 pb-10 transition-[clip-path] duration-700 ease-in-out-quart lg:hidden",
+        "fixed inset-0 z-45 flex flex-col bg-jungle px-6 pt-28 pb-10 transition-[clip-path] duration-700 ease-in-out-quart lg:hidden",
         open ? "[clip-path:inset(0_0_0_0)]" : "[clip-path:inset(0_0_100%_0)]",
       )}
     >

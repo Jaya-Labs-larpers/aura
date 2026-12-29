@@ -20,15 +20,15 @@ export function TeamGrid({ eyebrow, title, members, join }: TeamGridProps) {
       <h2 className="mt-4 font-display text-[clamp(28px,calc(19px+1.2vw),40px)] leading-[1.2] font-normal tracking-[0.01em] text-balance">
         {title}
       </h2>
-      <span aria-hidden className="mx-auto mt-7 block h-px w-14 bg-rim" />
+      <span aria-hidden className="mx-auto mt-7 hidden h-px w-14 bg-rim md:block" />
     </>
   );
   return (
-    <section className="relative z-10 bg-ivory py-[clamp(60px,calc(-8.38px+8.9153vw),120px)] text-ink">
+    <section className="relative z-10 bg-ivory py-6 text-ink md:py-10">
       <div className="relative mx-auto max-w-2xl px-5 text-center">
         <Reveal variant="fade">{heading}</Reveal>
       </div>
-      <div className="relative mt-16 md:mt-24">
+      <div className="relative mt-5 md:mt-10">
         {members.map((member, i) => {
           const imageLeft = i % 2 === 0;
           return (
@@ -39,10 +39,10 @@ export function TeamGrid({ eyebrow, title, members, join }: TeamGridProps) {
                   !imageLeft && "md:flex-row-reverse",
                 )}
               >
-                <div className="aspect-[4/5] w-full shrink-0 overflow-hidden rounded-sm bg-moss shadow-[0_4px_24px_-2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] ring-1 ring-ink/8 md:aspect-auto md:h-[clamp(420px,34vw,620px)] md:w-[38%]">
+                <div className="h-[28svh] w-full shrink-0 overflow-hidden rounded-sm bg-moss shadow-[0_4px_24px_-2px_color-mix(in_srgb,var(--color-ink)_8%,transparent)] ring-1 ring-ink/8 md:h-[min(clamp(420px,34vw,620px),56dvh)] md:w-[38%]">
                   <Photo slot={member.slot} sizes="(min-width: 768px) 38vw, 100vw" className="h-full w-full" />
                 </div>
-                <div className="flex w-full items-center justify-center px-6 py-10 md:w-[62%] md:px-12 md:py-16 lg:px-20">
+                <div className="flex w-full items-center justify-center px-6 pt-5 md:w-[62%] md:px-12 md:py-8 lg:px-20">
                   <div className="max-w-md text-center">
                     <Eyebrow>{member.role}</Eyebrow>
                     <Reveal
@@ -52,7 +52,7 @@ export function TeamGrid({ eyebrow, title, members, join }: TeamGridProps) {
                     >
                       {member.name}
                     </Reveal>
-                    <p className="mt-6 text-pretty text-[15px] leading-relaxed text-ink/70">{member.text}</p>
+                    <p className="mt-3 text-pretty text-[15px] leading-relaxed text-ink/70 md:mt-6">{member.text}</p>
                   </div>
                 </div>
               </div>

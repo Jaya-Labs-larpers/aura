@@ -165,10 +165,55 @@
       2400
     ]
   },
+  "menu/appetizers/aura-healthy-salad.jpg": {
+    "src": "/images/photos/menu/appetizers/aura-healthy-salad",
+    "width": 4588,
+    "height": 6882,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/appetizers/avocados-prawn-cocktail.png": {
+    "src": "/images/photos/menu/appetizers/avocados-prawn-cocktail",
+    "width": 5160,
+    "height": 3870,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
   "menu/appetizers/beef-carpaccio.jpg": {
     "src": "/images/photos/menu/appetizers/beef-carpaccio",
     "width": 6000,
     "height": 4000,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/appetizers/cheese-and-charcuterie-platter.jpg": {
+    "src": "/images/photos/menu/appetizers/cheese-and-charcuterie-platter",
+    "width": 683,
+    "height": 1024,
+    "widths": [
+      640,
+      683
+    ]
+  },
+  "menu/appetizers/chicken-popcorn.jpg": {
+    "src": "/images/photos/menu/appetizers/chicken-popcorn",
+    "width": 4469,
+    "height": 6704,
     "widths": [
       640,
       1280,
@@ -189,8 +234,180 @@
       3200
     ]
   },
+  "menu/appetizers/fruitti-di-calamari.jpg": {
+    "src": "/images/photos/menu/appetizers/fruitti-di-calamari",
+    "width": 4150,
+    "height": 6225,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/appetizers/grilled-chicken-caesar-salad.jpg": {
+    "src": "/images/photos/menu/appetizers/grilled-chicken-caesar-salad",
+    "width": 3964,
+    "height": 5285,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/appetizers/grilled-chicken-lollipops.jpg": {
+    "src": "/images/photos/menu/appetizers/grilled-chicken-lollipops",
+    "width": 4579,
+    "height": 6868,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/appetizers/honey-mustard-chicken-wings.png": {
+    "src": "/images/photos/menu/appetizers/honey-mustard-chicken-wings",
+    "width": 4778,
+    "height": 3584,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/appetizers/lomo-tataki.jpg": {
+    "src": "/images/photos/menu/appetizers/lomo-tataki",
+    "width": 5333,
+    "height": 4000,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/appetizers/mixed-salad.jpg": {
+    "src": "/images/photos/menu/appetizers/mixed-salad",
+    "width": 4968,
+    "height": 3726,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/appetizers/oven-baked-oysters-and-mussels.jpg": {
+    "src": "/images/photos/menu/appetizers/oven-baked-oysters-and-mussels",
+    "width": 4493,
+    "height": 6739,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/appetizers/salmon-ebi.jpg": {
+    "src": "/images/photos/menu/appetizers/salmon-ebi",
+    "width": 4399,
+    "height": 5860,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/appetizers/salmon-in-spicy-kikkoman.png": {
+    "src": "/images/photos/menu/appetizers/salmon-in-spicy-kikkoman",
+    "width": 4643,
+    "height": 3482,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/appetizers/spicy-prawn-garlic-chili.png": {
+    "src": "/images/photos/menu/appetizers/spicy-prawn-garlic-chili",
+    "width": 2560,
+    "height": 1920,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560
+    ]
+  },
+  "menu/appetizers/trio-carpaccio.jpg": {
+    "src": "/images/photos/menu/appetizers/trio-carpaccio",
+    "width": 4493,
+    "height": 6739,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/appetizers/vegetable-spring-roll.jpg": {
+    "src": "/images/photos/menu/appetizers/vegetable-spring-roll",
+    "width": 6224,
+    "height": 4672,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/appetizers/xl-smoked-duck-and-shrimp-spring-rolls.jpg": {
+    "src": "/images/photos/menu/appetizers/xl-smoked-duck-and-shrimp-spring-rolls",
+    "width": 4672,
+    "height": 7008,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
   "menu/beer/heineken-beer.jpg": {
     "src": "/images/photos/menu/beer/heineken-beer",
+    "width": 512,
+    "height": 512,
+    "widths": [
+      512
+    ]
+  },
+  "menu/beer/kingdom-ipa.jpg": {
+    "src": "/images/photos/menu/beer/kingdom-ipa",
+    "width": 853,
+    "height": 1280,
+    "widths": [
+      640,
+      853
+    ]
+  },
+  "menu/beer/tiger-beer.jpg": {
+    "src": "/images/photos/menu/beer/tiger-beer",
     "width": 512,
     "height": 512,
     "widths": [
@@ -206,10 +423,34 @@
       1155
     ]
   },
+  "menu/dessert/chocolate-brownie.jpg": {
+    "src": "/images/photos/menu/dessert/chocolate-brownie",
+    "width": 4594,
+    "height": 3445,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
   "menu/dessert/chocolate-fondant.jpg": {
     "src": "/images/photos/menu/dessert/chocolate-fondant",
     "width": 4790,
     "height": 3592,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/dessert/coconut-ice-cream.jpg": {
+    "src": "/images/photos/menu/dessert/coconut-ice-cream",
+    "width": 4559,
+    "height": 6838,
     "widths": [
       640,
       1280,
@@ -242,6 +483,42 @@
       3200
     ]
   },
+  "menu/dessert/kompot-pepper-ice-cream.jpg": {
+    "src": "/images/photos/menu/dessert/kompot-pepper-ice-cream",
+    "width": 4409,
+    "height": 6613,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/dessert/mango-cheese-cake.jpg": {
+    "src": "/images/photos/menu/dessert/mango-cheese-cake",
+    "width": 4469,
+    "height": 3352,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/main-course/assorted-meat-skewers.jpg": {
+    "src": "/images/photos/menu/main-course/assorted-meat-skewers",
+    "width": 5333,
+    "height": 4000,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
   "menu/main-course/authentic-beef-saraman.jpg": {
     "src": "/images/photos/menu/main-course/authentic-beef-saraman",
     "width": 4493,
@@ -266,6 +543,27 @@
       3200
     ]
   },
+  "menu/main-course/charcoal-grilled-local-khmer-wagyu-striploin-250g.jpg": {
+    "src": "/images/photos/menu/main-course/charcoal-grilled-local-khmer-wagyu-striploin-250g",
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      640,
+      1280
+    ]
+  },
+  "menu/main-course/cobe-fish-fillet-180g.jpg": {
+    "src": "/images/photos/menu/main-course/cobe-fish-fillet-180g",
+    "width": 4497,
+    "height": 6745,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
   "menu/main-course/fish-amok.jpg": {
     "src": "/images/photos/menu/main-course/fish-amok",
     "width": 4493,
@@ -276,6 +574,29 @@
       1920,
       2560,
       3200
+    ]
+  },
+  "menu/main-course/lamb-rack-carre-dagneau-300g.jpg": {
+    "src": "/images/photos/menu/main-course/lamb-rack-carre-dagneau-300g",
+    "width": 4551,
+    "height": 6826,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/main-course/mchou-krouerng-khmer-wagyu-beef-striploin.jpg": {
+    "src": "/images/photos/menu/main-course/mchou-krouerng-khmer-wagyu-beef-striploin",
+    "width": 2000,
+    "height": 2500,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2000
     ]
   },
   "menu/main-course/seafood-tower.jpg": {
@@ -290,10 +611,94 @@
       3200
     ]
   },
+  "menu/main-course/seared-salmon-steak.jpg": {
+    "src": "/images/photos/menu/main-course/seared-salmon-steak",
+    "width": 4597,
+    "height": 6895,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/main-course/spaghetti-bolognese.jpg": {
+    "src": "/images/photos/menu/main-course/spaghetti-bolognese",
+    "width": 4345,
+    "height": 6518,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/main-course/spaghetti-carbonara.jpg": {
+    "src": "/images/photos/menu/main-course/spaghetti-carbonara",
+    "width": 4278,
+    "height": 6417,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/main-course/spaghetti-seafood-tomato-sauce.jpg": {
+    "src": "/images/photos/menu/main-course/spaghetti-seafood-tomato-sauce",
+    "width": 4385,
+    "height": 6577,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/main-course/spaghetti-tomato-sauce.jpg": {
+    "src": "/images/photos/menu/main-course/spaghetti-tomato-sauce",
+    "width": 4923,
+    "height": 3692,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/main-course/wagyu-beef-burger-slider.jpg": {
+    "src": "/images/photos/menu/main-course/wagyu-beef-burger-slider",
+    "width": 4510,
+    "height": 6008,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
   "menu/sharing-platters/aura-chef-s-platters-4-people.jpg": {
     "src": "/images/photos/menu/sharing-platters/aura-chef-s-platters-4-people",
     "width": 4672,
     "height": 7008,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/sharing-platters/duck-a-l-orange-4-people.jpg": {
+    "src": "/images/photos/menu/sharing-platters/duck-a-l-orange-4-people",
+    "width": 4605,
+    "height": 6907,
     "widths": [
       640,
       1280,
@@ -382,6 +787,17 @@
       1706
     ]
   },
+  "menu/signature-cocktail/screwy-lady-specialaura.jpg": {
+    "src": "/images/photos/menu/signature-cocktail/screwy-lady-specialaura",
+    "width": 2000,
+    "height": 1600,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2000
+    ]
+  },
   "menu/signature/aura-combo.jpg": {
     "src": "/images/photos/menu/signature/aura-combo",
     "width": 4399,
@@ -398,6 +814,18 @@
     "src": "/images/photos/menu/signature/charcoal-grilled-khmer-wagyu-rib-eye-200g",
     "width": 4554,
     "height": 6831,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/signature/charcoal-grilled-khmer-wagyu-tomahawk-1kg.jpg": {
+    "src": "/images/photos/menu/signature/charcoal-grilled-khmer-wagyu-tomahawk-1kg",
+    "width": 4584,
+    "height": 6876,
     "widths": [
       640,
       1280,
@@ -430,6 +858,18 @@
       3200
     ]
   },
+  "menu/signature/pork-knuckle-and-bbq-ribs.jpg": {
+    "src": "/images/photos/menu/signature/pork-knuckle-and-bbq-ribs",
+    "width": 4655,
+    "height": 6982,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
   "menu/signature/wagyu-ribeye-seafood-board.webp": {
     "src": "/images/photos/menu/signature/wagyu-ribeye-seafood-board",
     "width": 5333,
@@ -440,6 +880,27 @@
       1920,
       2560,
       3200
+    ]
+  },
+  "menu/soup/aura-green-spinach-soup.jpg": {
+    "src": "/images/photos/menu/soup/aura-green-spinach-soup",
+    "width": 3569,
+    "height": 5353,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "menu/soup/beetroot-soup-borscht.png": {
+    "src": "/images/photos/menu/soup/beetroot-soup-borscht",
+    "width": 1086,
+    "height": 1448,
+    "widths": [
+      640,
+      1086
     ]
   },
   "menu/soup/wild-mushroom-cream-soup.jpg": {

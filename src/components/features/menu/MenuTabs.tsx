@@ -5,6 +5,7 @@ import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { useReservation } from "@/components/features/reservation/ReservationProvider";
 import { PillButton } from "@/components/ui/Buttons";
+import { CloseIcon } from "@/components/ui/Icons";
 import { hasPhoto, Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
 import type { MenuCategory, MenuItem, Slot } from "@/content/types";
@@ -19,7 +20,7 @@ interface MenuTabsProps {
 
 /**
  * Title and Food/Drinks tabs over a category list and the open menu's dishes, one category after
- * another in one continuous page scroll, each category's dishes on a white paper sheet. From md up
+ * another in one continuous page scroll, each dish on its own white paper card. From md up
  * title, tabs and list stay pinned, as does
  * the heading of the category in view; the list marks where the page is and jumps to a category on
  * click. Dishes vanish where they pass under the pinned boxes (`.ground-fixed`). Below md there is
@@ -196,7 +197,7 @@ export function MenuTabs({ title, menus, categories }: MenuTabsProps) {
                 </div>
                 <div
                   className={cn(
-                    "paper grid grid-cols-1 px-4 text-ink md:pr-4 md:pl-6",
+                    "grid grid-cols-1 items-start gap-5 xl:grid-cols-2",
                     last && "md:mt-[calc(8px-max(0px,var(--nav)-98px))]",
                   )}
                 >
@@ -217,28 +218,19 @@ export function MenuTabs({ title, menus, categories }: MenuTabsProps) {
 }
 
 /**
- * A dish card with its photo inset at the top right: a 96px square on phones, 200×160 from md. The
- * name shows in full and the description sits at the card's foot, one blank line under the name at
- * least, with the same space below as above the name. From md up the description shows in full; on
- * phones it stops at two lines, and a card with more to read opens on tap: only that card grows,
- * and the photo and text hold their place. A tap on the photo opens it full screen instead.
+ * A dish as its own card: name, description and, at the foot, the price; the photo fills the right
+ * edge from top to bottom. Every card has the same height, with room for a long name and two
+ * lines of description. A longer description fades out into "view more", and a tap opens that card
+ * only. A tap on the photo opens it full screen instead.
  */
 function DishCard({ item }: { item: MenuItem }) {
+  const [zoomed, setZoomed] = useState(false);
   const [expanded, setExpanded] = useState(false);
   const [overflows, setOverflows] = useState(false);
-  const [zoomed, setZoomed] = useState(false);
-  const slot = { label: item.name, photo: item.photo };
   const text = useRef<HTMLParagraphElement>(null);
-  const clamped = overflows && !expanded;
-  // The gap over the description on the closed card, kept while open so the text holds its place.
-  const [gap, setGap] = useState(0);
-  const block = useRef<HTMLDivElement>(null);
-  const toggle = () => {
-    const el = block.current!;
-    const above = el.previousElementSibling as HTMLElement;
-    if (!expanded) setGap(el.offsetTop - above.offsetTop - above.offsetHeight);
-    setExpanded(!expanded);
-  };
+  const slot = { label: item.name, photo: item.photo };
+  // Wider than the box: a landscape photo cropped to a tall box is drawn at the box's height.
+  const photo = <Photo slot={slot} sizes="320px" bare className="absolute inset-0 size-full" />;
 
   useEffect(() => {
     const p = text.current;
@@ -249,69 +241,54 @@ function DishCard({ item }: { item: MenuItem }) {
   }, [expanded]);
 
   return (
-    <article
-      // The button's own click bubbles up to here, so the whole card and the button toggle once.
-      onClick={overflows ? toggle : undefined}
-      className={cn(
-        "flex overflow-hidden border-b border-ink/15 font-display [--font-display:var(--font-heritage),Georgia,serif]",
-        // Fits a two-line name on phones, and the photo with its margins from md.
-        "min-h-[132px] md:min-h-[194px]",
-        overflows && "cursor-pointer",
-      )}
-    >
-      <div className="flex min-w-0 flex-1 flex-col py-3 pr-3 md:py-4 md:pr-4">
-        <div className="flex items-baseline justify-between gap-3">
-          <h3 className="text-base leading-snug text-balance wrap-break-word md:text-lg lg:text-[22px] xl:text-[26px]">{item.name}</h3>
-          <span className="w-8 shrink-0 text-right text-base font-medium md:w-auto">{item.price.replace(/\.00$|(?<=\.\d)0$/, "")}</span>
-        </div>
-        {/* On phones the description stops short of the price column: its 32px and the 12px gap. */}
+    <article className="paper flex min-h-[160px] overflow-hidden rounded-[4px] font-display text-ink shadow-[0_2px_4px_rgb(0_0_0/0.25)] [--font-display:var(--font-heritage),Georgia,serif] md:min-h-[168px]">
+      <div
+        // The button's own click bubbles up to here, so the text and the button toggle once.
+        onClick={overflows ? () => setExpanded(!expanded) : undefined}
+        className={cn("flex min-w-0 flex-1 flex-col p-2.5 md:p-3", overflows && "cursor-pointer")}
+      >
+        <h3 className="text-lg leading-[1.2] font-semibold wrap-break-word md:text-xl md:leading-[1.2] xl:text-lg xl:leading-[1.2] 2xl:text-xl 2xl:leading-[1.2]">{item.name}</h3>
         {item.description && (
-          <div
-            ref={block}
-            style={expanded ? { marginTop: gap } : undefined}
-            className={cn("pt-[23px] pr-11 text-base leading-[23px] md:pr-0 md:text-[17px]", !expanded && "mt-auto")}
-          >
-            <div className="relative">
-              {/* The end of the last line fades out to make room for the button on that same line. */}
-              <p
-                ref={text}
-                className={cn(
-                  "text-ink/65",
-                  !expanded && "max-md:line-clamp-2",
-                  clamped &&
-                    "mask-no-repeat [mask-image:linear-gradient(black,black),linear-gradient(to_left,transparent_3.75rem,black_5.25rem)] [mask-position:top,bottom] [mask-size:100%_calc(100%-1lh),100%_1lh]",
-                )}
-              >
-                {item.description}
-              </p>
-              {overflows && (
-                <button
-                  type="button"
-                  aria-expanded={expanded}
-                  className={cn("text-[13px] leading-[23px] font-medium text-ink", expanded ? "mt-1" : "absolute right-0 bottom-0")}
-                >
-                  {expanded ? "view less" : "view more"}
-                </button>
+          <div className="relative mt-2 text-base leading-[21px]">
+            {/* The end of the last line fades out to make room for the button on that same line. */}
+            <p
+              ref={text}
+              className={cn(
+                "text-ink/70",
+                !expanded && "line-clamp-2",
+                overflows &&
+                  !expanded &&
+                  "mask-no-repeat [mask-image:linear-gradient(black,black),linear-gradient(to_left,transparent_3.75rem,black_5.25rem)] [mask-position:top,bottom] [mask-size:100%_calc(100%-1lh),100%_1lh]",
               )}
-            </div>
+            >
+              {item.description}
+            </p>
+            {overflows && (
+              <button
+                type="button"
+                aria-expanded={expanded}
+                className={cn("text-[13px] leading-[21px] font-medium text-ink", expanded ? "mt-1" : "absolute right-0 bottom-0")}
+              >
+                {expanded ? "view less" : "view more"}
+              </button>
+            )}
           </div>
         )}
+        <p className="mt-auto pt-2 text-right text-base leading-none font-bold md:text-xl md:leading-none">
+          {item.price.replace(/\.00$|(?<=\.\d)0$/, "")}
+        </p>
       </div>
-      {/* Same 16px above, below and beside it. Top-aligned, so the photo stays put when the card opens. */}
       {hasPhoto(slot) ? (
         <button
           type="button"
           aria-haspopup="dialog"
-          onClick={(event) => {
-            event.stopPropagation();
-            setZoomed(true);
-          }}
-          className="my-4 size-26 shrink-0 cursor-zoom-in self-start md:h-44 md:w-[220px]"
+          onClick={() => setZoomed(true)}
+          className="relative w-[100px] shrink-0 cursor-zoom-in focus-visible:-outline-offset-2 md:w-[180px] xl:w-[130px]"
         >
-          <Photo slot={slot} sizes="(min-width: 768px) 220px, 104px" className="size-full rounded-lg outline-1 -outline-offset-1 outline-ink/10" />
+          {photo}
         </button>
       ) : (
-        <Photo slot={slot} sizes="104px" bare className="my-4 size-26 shrink-0 self-start rounded-lg outline-1 -outline-offset-1 outline-ink/10 md:h-44 md:w-[220px]" />
+        <div className="relative w-[100px] shrink-0 md:w-[180px] xl:w-[130px]">{photo}</div>
       )}
       {zoomed && <Lightbox slot={slot} onClose={() => setZoomed(false)} />}
     </article>
@@ -342,9 +319,7 @@ function Lightbox({ slot, onClose }: { slot: Slot; onClose: () => void }) {
       data-lenis-prevent
       tabIndex={-1}
       onClose={onClose}
-      // Kept from the card underneath, which would open or close on it.
       onClick={(event) => {
-        event.stopPropagation();
         if (event.target === event.currentTarget) onClose();
       }}
       className="fixed inset-0 m-0 flex h-dvh max-h-none w-full max-w-none cursor-default items-center justify-center bg-black/90 p-6 outline-none backdrop-blur-xs"
@@ -353,9 +328,9 @@ function Lightbox({ slot, onClose }: { slot: Slot; onClose: () => void }) {
         type="button"
         onClick={onClose}
         aria-label="Close"
-        className="absolute top-5 right-6 grid size-11 place-items-center rounded-full border border-white/25 bg-white/10 text-2xl leading-none text-white transition-colors hover:bg-bloom"
+        className="absolute top-4 right-4 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-cream/50 bg-jungle/40 text-cream backdrop-blur-md transition-colors duration-300 hover:border-cream hover:bg-jungle/70 sm:top-8 sm:right-6 sm:h-12 sm:w-12 md:right-8 lg:right-12"
       >
-        ×
+        <CloseIcon className="h-5 w-5" />
       </button>
       <Photo
         slot={slot}

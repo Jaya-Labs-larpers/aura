@@ -10,6 +10,12 @@
       "menu": "main",
       "items": [
         {
+          "name": "Charcoal-Grilled Khmer Wagyu Rib-Eye (200g)",
+          "price": "22.00",
+          "photo": "menu/signature/charcoal-grilled-khmer-wagyu-rib-eye-200g.jpg",
+          "description": "Premium Kampong Chhnang grass-fed Khmer Wagyu rib-eye, masterfully charcoal-grilled and paired with grilled prawn skewers, roasted baby potatoes, fresh market vegetables, and your choice of signature sauce."
+        },
+        {
           "name": "Aura Combo",
           "price": "39.00",
           "photo": "menu/signature/aura-combo.jpg",
@@ -20,12 +26,6 @@
           "price": "48.00",
           "photo": "menu/signature/pork-knuckle-and-bbq-ribs.jpg",
           "description": "German pork knuckle and Texas BBQ pork rib, dipping with 4 kinds of chef created sauce."
-        },
-        {
-          "name": "Charcoal-Grilled Khmer Wagyu Rib-Eye (200g)",
-          "price": "22.00",
-          "photo": "menu/signature/charcoal-grilled-khmer-wagyu-rib-eye-200g.jpg",
-          "description": "Premium Kampong Chhnang grass-fed Khmer Wagyu rib-eye, masterfully charcoal-grilled and paired with grilled prawn skewers, roasted baby potatoes, fresh market vegetables, and your choice of signature sauce."
         },
         {
           "name": "Charcoal-Grilled Khmer Wagyu Tomahawk (1kg)",

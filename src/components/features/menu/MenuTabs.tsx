@@ -262,7 +262,7 @@ function DishCard({ item }: { item: MenuItem }) {
       <div className="flex min-w-0 flex-1 flex-col py-3 pr-3 md:py-4 md:pr-4">
         <div className="flex items-baseline justify-between gap-3">
           <h3 className="text-base leading-snug text-balance wrap-break-word md:text-lg lg:text-[22px] xl:text-[26px]">{item.name}</h3>
-          <span className="w-8 shrink-0 text-right text-base font-medium text-bloom md:w-auto">{item.price.replace(/\.00$|(?<=\.\d)0$/, "")}</span>
+          <span className="w-8 shrink-0 text-right text-base font-medium md:w-auto">{item.price.replace(/\.00$|(?<=\.\d)0$/, "")}</span>
         </div>
         {/* On phones the description stops short of the price column: its 32px and the 12px gap. */}
         {item.description && (
@@ -288,7 +288,7 @@ function DishCard({ item }: { item: MenuItem }) {
                 <button
                   type="button"
                   aria-expanded={expanded}
-                  className={cn("text-[13px] leading-[23px] font-medium text-bloom/60 transition-colors hover:text-bloom", expanded ? "mt-1" : "absolute right-0 bottom-0")}
+                  className={cn("text-[13px] leading-[23px] font-medium text-ink", expanded ? "mt-1" : "absolute right-0 bottom-0")}
                 >
                   {expanded ? "view less" : "view more"}
                 </button>

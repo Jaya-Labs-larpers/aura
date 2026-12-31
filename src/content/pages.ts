@@ -6,13 +6,13 @@ export const OUR_STORY = {
   hero: {
     title: "About AURA",
     description:
-      "AURA is a rooftop restaurant and bar on Bassac Lane, Phnom Penh. Cambodian favourites, charcoal-grilled steaks and cocktails.",
+      "AURA is a rooftop restaurant and bar above Bassac Lane, Phnom Penh. Khmer dishes, Khmer Wagyu grilled over charcoal and craft cocktails.",
     text: [
-      "Welcome to AURA, our rooftop restaurant and bar on Bassac Lane since December 2023. We cook Cambodian favourites in a fresh way, ",
-      { text: "grill steaks over charcoal", href: "/menu" },
-      " and shake cocktails by hand. Come for lunch, stay for dinner, or ",
-      { text: "celebrate with us", href: "/events" },
-      ". We're happy to have you.",
+      "Welcome to AURA, a rooftop restaurant {mobile}and bar above Bassac {desktop}Lane, Phnom Penh. {mobile}Discover ",
+      { text: "Mekong Modern", href: "/menu" },
+      ": the heritage\nof Cambodian cuisine, served with the {mobile}open soul of today's {desktop}city. Step up to {mobile}our rooftop of tropical planting, {mobile}marble {desktop}and rattan, and ",
+      { text: "stay for {mobile}a long, unhurried dinner", href: "/reservation" },
+      ".",
     ],
     slot: { label: "Our Story hero", photo: "site/exterior-storefront-street.jpg", position: "center 20%" },
     menuCta: { label: "Explore the Menu", href: "/menu" },
@@ -20,21 +20,27 @@ export const OUR_STORY = {
   } satisfies StoryHeroContent,
   philosophy: {
     eyebrow: "Mekong Modern",
-    title: "What we care about",
+    title: "Khmer cooking comes first",
     body: [
-      "We love Cambodian food. We start with good ingredients from local farms, then cook the dishes you know, like fish amok and beef saraman, in a fresh way. We call it Mekong Modern.",
-      "We care just as much about how you feel. Come as you are, sit back among the plants and take your time. We'll look after the rest.",
+      "In our kitchen, Khmer dishes lead the menu, with international favourites beside them. If this is your first visit, start with beef saraman, a rich curry cooked slowly with coconut.",
+      "At the bar, some cocktails are made with rum distilled here in Phnom Penh. If you can't choose, tell our team what you usually drink, and they will gladly suggest one.",
     ],
-    photos: [{ label: "AURA's kitchen team in their aprons at the open kitchen", photo: "site/heart-of-the-house.jpg" }],
+    photos: [
+      { label: "AURA's kitchen team in their aprons at the open kitchen", photo: "site/heart-of-the-house.jpg" },
+      { label: "View down AURA's rooftop staircase over Phnom Penh at dusk", photo: "site/hero-slide-4.jpg", position: "50% 60%" },
+      { label: "Charcoal-grilled Khmer Wagyu rib-eye with tek bror hok", photo: "menu/main-course/charcoal-grilled-local-khmer-wagyu-rib-eye-tek-bror-hok.jpg" },
+      { label: "AURA's rooftop bar among the plants", photo: "site/rooftop-bar-day.jpg" },
+    ],
+    slideshow: true,
     photoFirst: true,
   } satisfies StoryCard,
   slides: [
     {
       eyebrow: "Farm to Table",
-      title: "From Cambodian farms to your table",
+      title: "Khmer Wagyu from Kampong Chhnang",
       body: [
-        "Our Khmer Wagyu comes from one farm in Kampong Chhnang, the first to raise this beef in Cambodia.",
-        "We age it for at least 14 days, cut it by hand and cook it over charcoal, ready for you to share.",
+        "Our Khmer Wagyu is grass-fed on a single farm in Kampong Chhnang province.",
+        "We age it for at least 14 days, cut it by hand and grill it over local charcoal, ready to share.",
       ],
       cta: { label: "Explore the Menu", href: "/menu" },
       photos: [
@@ -58,10 +64,10 @@ export const OUR_STORY = {
     },
     {
       eyebrow: "Celebration",
-      title: "Celebrate with us",
+      title: "A space for every occasion",
       body: [
-        "A birthday, a work party or dinner with old friends: we love having you.",
-        "Enjoy live music, let us bring out a surprise cake, or book the whole place for your night.",
+        "For a birthday, a work party or dinner with old friends, we would love to have you.",
+        "Choose a private room, a corner of the rooftop or the whole venue, and our events team will help you plan.",
       ],
       cta: { label: "Plan Your Celebration", href: "/events" },
       // The same photos as the Events page's "Whatever the occasion" cards.
@@ -77,7 +83,7 @@ export const OUR_STORY = {
       {
         name: "Chamroeun Pok",
         role: "General Manager",
-        text: "Chamroeun has worked in Cambodian hospitality for over 20 years, including at Raffles Hotel Le Royal, Malis and Hard Rock Cafe. As our General Manager, she leads the team with warmth and care, so you feel welcome from the moment you arrive.",
+        text: "Chamroeun has over 20 years in hospitality, including at Raffles Hotel Le Royal, Malis and Hard Rock Cafe. As our General Manager, she oversees every event and leads the team that welcomes you.",
         slot: { label: "AURA's General Manager, Chamroeun Pok", photo: "site/pok-cham-roeun.jpg", position: "center 5%" },
       },
     ] satisfies TeamMember[],

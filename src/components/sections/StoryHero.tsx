@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useRef } from "react";
+import { Fragment, useCallback, useRef } from "react";
 import Link from "next/link";
 import type { StoryHeroContent } from "@/content/types";
 import { Pill } from "@/components/ui/Buttons";
 import { Photo } from "@/components/ui/Photo";
 import { Reveal, RevealText } from "@/components/ui/Reveal";
 import { clamp, useScrollProgress } from "@/lib/scroll";
+import { withBreaks } from "@/lib/text";
 
 /**
  * Our Story's opener, built on the client's reference (a Topaz page): a
@@ -31,7 +32,7 @@ export function StoryHero({ title, text, slot, menuCta }: StoryHeroContent) {
         </div>
       </div>
 
-      <div className="absolute inset-x-4 bottom-4 z-10 overflow-hidden bg-glaze px-9 pt-[calc(1.5rem+12vh)] pb-10 text-center text-ink md:relative md:inset-x-auto md:bottom-auto md:mx-auto md:flex md:w-3/5 md:min-h-[68vh] md:flex-col md:items-center md:justify-center md:mt-[-45vh] md:px-12 md:py-14">
+      <div className="absolute inset-x-4 bottom-4 z-10 overflow-hidden bg-glaze px-4 pt-[calc(1.5rem+12vh)] pb-10 text-center text-ink md:relative md:inset-x-auto md:bottom-auto md:mx-auto md:flex md:w-4/5 lg:w-3/5 md:min-h-[68vh] md:flex-col md:items-center md:justify-center md:mt-[-45vh] md:px-12 md:py-14">
         <div className="paper-glaze" />
         <div className="relative mx-auto max-w-2xl">
           <RevealText
@@ -44,10 +45,10 @@ export function StoryHero({ title, text, slot, menuCta }: StoryHeroContent) {
             <p className="mt-3 text-pretty text-[15px] leading-relaxed text-ink/70 md:mt-6">
               {text.map((part) =>
                 typeof part === "string" ? (
-                  part
+                  <Fragment key={part}>{withBreaks(part)}</Fragment>
                 ) : (
                   <Link key={part.href} href={part.href} className="underline decoration-dotted underline-offset-4 hover:text-ink">
-                    {part.text}
+                    {withBreaks(part.text)}
                   </Link>
                 ),
               )}

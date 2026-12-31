@@ -6,6 +6,7 @@
 @source "../components/layout";
 @source "../components/sections";
 @source "../components/ui";
+@source "../lib/text.tsx";
 @import "lenis/dist/lenis.css";
 
 /* ------------------------------------------------------------------

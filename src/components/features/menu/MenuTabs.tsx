@@ -219,62 +219,24 @@ export function MenuTabs({ title, menus, categories }: MenuTabsProps) {
 
 /**
  * A dish as its own card: name, description and, at the foot, the price; the photo fills the right
- * edge from top to bottom. Every card has the same height, with room for a long name and two
- * lines of description. A longer description fades out into "view more", and a tap opens that card
- * only. A tap on the photo opens it full screen instead.
+ * edge from top to bottom. Every card has the same height, with room for two lines of name and three
+ * of description, so menu copy is written to fit; the line clamps only guard against it not fitting.
+ * A tap on the photo opens it full screen.
  */
 function DishCard({ item }: { item: MenuItem }) {
   const [zoomed, setZoomed] = useState(false);
-  const [expanded, setExpanded] = useState(false);
-  const [overflows, setOverflows] = useState(false);
-  const text = useRef<HTMLParagraphElement>(null);
   const slot = { label: item.name, photo: item.photo };
   // Wider than the box: a landscape photo cropped to a tall box is drawn at the box's height.
   const photo = <Photo slot={slot} sizes="320px" bare className="absolute inset-0 size-full" />;
 
-  useEffect(() => {
-    const p = text.current;
-    if (!p || expanded) return;
-    const observer = new ResizeObserver(() => setOverflows(p.scrollHeight > p.clientHeight + 1));
-    observer.observe(p);
-    return () => observer.disconnect();
-  }, [expanded]);
-
   return (
-    <article className="paper flex min-h-[160px] overflow-hidden rounded-[4px] font-display text-ink shadow-[0_2px_4px_rgb(0_0_0/0.25)] [--font-display:var(--font-heritage),Georgia,serif] md:min-h-[168px]">
-      <div
-        // The button's own click bubbles up to here, so the text and the button toggle once.
-        onClick={overflows ? () => setExpanded(!expanded) : undefined}
-        className={cn("flex min-w-0 flex-1 flex-col p-2.5 md:p-3", overflows && "cursor-pointer")}
-      >
-        <h3 className="text-lg leading-[1.2] font-semibold wrap-break-word md:text-xl md:leading-[1.2] xl:text-lg xl:leading-[1.2] 2xl:text-xl 2xl:leading-[1.2]">{item.name}</h3>
+    <article className="paper flex h-[156px] overflow-hidden rounded-[4px] font-display text-ink shadow-[0_2px_4px_rgb(0_0_0/0.25)] [--font-display:var(--font-heritage),Georgia,serif]">
+      <div className="flex min-w-0 flex-1 flex-col p-2.5">
+        <h3 className="line-clamp-2 shrink-0 text-base leading-[1.2] font-semibold wrap-break-word">{item.name}</h3>
         {item.description && (
-          <div className="relative mt-2 text-base leading-[21px]">
-            {/* The end of the last line fades out to make room for the button on that same line. */}
-            <p
-              ref={text}
-              className={cn(
-                "text-ink/70",
-                !expanded && "line-clamp-2",
-                overflows &&
-                  !expanded &&
-                  "mask-no-repeat [mask-image:linear-gradient(black,black),linear-gradient(to_left,transparent_3.75rem,black_5.25rem)] [mask-position:top,bottom] [mask-size:100%_calc(100%-1lh),100%_1lh]",
-              )}
-            >
-              {item.description}
-            </p>
-            {overflows && (
-              <button
-                type="button"
-                aria-expanded={expanded}
-                className={cn("text-[13px] leading-[21px] font-medium text-ink", expanded ? "mt-1" : "absolute right-0 bottom-0")}
-              >
-                {expanded ? "view less" : "view more"}
-              </button>
-            )}
-          </div>
+          <p className="mt-2.5 line-clamp-3 shrink-0 text-sm leading-[1.3] text-ink/70">{item.description}</p>
         )}
-        <p className="mt-auto pt-2 text-right text-base leading-none font-bold md:text-xl md:leading-none">
+        <p className="mt-auto text-right text-[13px] leading-none font-bold">
           {item.price.replace(/\.00$|(?<=\.\d)0$/, "")}
         </p>
       </div>

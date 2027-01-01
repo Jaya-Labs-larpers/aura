@@ -4,6 +4,11 @@ import { Photo } from "@/components/ui/Photo";
 import { Slideshow } from "@/components/ui/Slideshow";
 import { cn } from "@/lib/cn";
 
+/** Sets `**words**` in bold. */
+function withBold(text: string) {
+  return text.split("**").map((part, i) => (i % 2 ? <strong key={i} className="font-semibold">{part}</strong> : part));
+}
+
 /**
  * Stacked cards, text beside a picture block. Every card's block is
  * the same size: a 4 × 4 grid or a slideshow for several photos, one image for a single photo.
@@ -25,7 +30,7 @@ export function StoryCards({ id, cards, className }: { id?: string; cards: Story
                 </h2>
                 <div className="mt-3 space-y-3 text-[14px] leading-[1.6] text-pretty opacity-85 lg:mt-5 lg:text-[clamp(14px,1.25vw,18px)] lg:leading-[1.65]">
                   {[card.body].flat().map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
+                    <p key={paragraph}>{withBold(paragraph)}</p>
                   ))}
                 </div>
                 {card.cta && (

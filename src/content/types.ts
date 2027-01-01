@@ -39,6 +39,7 @@ export interface ScrollSlide {
 
 /** What `StoryCards` renders: a `ScrollSlide` that may run to several paragraphs and skip the button. */
 export interface StoryCard extends Omit<ScrollSlide, "body" | "cta"> {
+  /** `**double asterisks**` set words in bold. */
   body: string | string[];
   cta?: Link;
   /** Picture left of the text from `lg` up; it stays below the text on small screens. */
@@ -150,9 +151,13 @@ export interface PageHero {
 /** Our Story's opener: full-bleed photo with an overlapping card holding the founding
  *  story and the Menu/Reservations CTAs. */
 export interface StoryHeroContent {
+  /** Browser-tab title; `title` is the on-page heading. */
+  metaTitle: string;
   title: string;
   /** Meta description; `text` carries inline links, so it can't double as one. */
   description: string;
+  /** Plain "what is AURA" sentence above `text`, for search snippets. */
+  intro: string;
   text: readonly ContactLinePart[];
   slot: Slot;
   menuCta: Link;
@@ -195,6 +200,8 @@ export interface FarmJourney {
 }
 
 export interface MenuItem {
+  /** Rest of the dish's full name (cut, style), set in brackets after `name`. */
+  note?: string;
   name: string;
   /** US dollars, without the sign. */
   price: string;

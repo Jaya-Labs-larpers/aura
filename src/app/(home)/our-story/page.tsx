@@ -8,7 +8,7 @@ import { HOME } from "@/content/home";
 import { OUR_STORY } from "@/content/pages";
 
 export const metadata: Metadata = {
-  title: { absolute: OUR_STORY.hero.title },
+  title: { absolute: OUR_STORY.hero.metaTitle },
   description: OUR_STORY.hero.description,
 };
 

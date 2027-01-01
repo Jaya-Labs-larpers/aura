@@ -28,25 +28,22 @@ export function Header() {
   // Close the menu after navigating.
   if (open && openedAt !== pathname) setOpen(false);
 
-  const isHome = pathname === "/";
-
   useLayoutEffect(
     () =>
       subscribeScroll(() => {
         // Hysteresis: separate on/off thresholds so a hovering scroll position
         // near the edge doesn't retrigger the fade back and forth.
         setSolid((wasSolid) => {
-          if (!isHome) {
-            return window.scrollY > (wasSolid ? 24 : 56);
-          }
-          const identity = document.getElementById("identity");
-          if (!identity) return window.scrollY > (wasSolid ? 24 : 56);
+          // Home and Our Story stay transparent until their card reaches the header.
+          const id = pathname === "/" ? "identity" : pathname.startsWith("/our-story") ? "story-card" : null;
+          const card = id && document.getElementById(id);
+          if (!card) return window.scrollY > (wasSolid ? 24 : 56);
           const headerBottom = headerRef.current?.getBoundingClientRect().bottom ?? 0;
-          const edge = identity.getBoundingClientRect().top - (wasSolid ? 16 : -16);
+          const edge = card.getBoundingClientRect().top - (wasSolid ? 16 : -16);
           return edge <= headerBottom;
         });
       }),
-    [isHome],
+    [pathname],
   );
 
   useEffect(() => {

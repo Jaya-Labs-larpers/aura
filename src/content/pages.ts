@@ -4,31 +4,30 @@ import type { ContactInfoItem, FarmJourney, Link, PressItem, Slot, StoryCard, St
 
 export const OUR_STORY = {
   hero: {
-    title: "About AURA",
+    metaTitle: "About AURA",
+    title: "Welcome to AURA",
     description:
       "AURA is a rooftop restaurant and bar above Bassac Lane, Phnom Penh. Khmer dishes, Khmer Wagyu grilled over charcoal and craft cocktails.",
+    intro: "AURA is a rooftop restaurant and bar above Bassac Lane in BKK1, Phnom Penh. Across two levels full of greenery, you'll find five spaces and a table for every occasion.",
+    // Previews the cards below in order (Mekong Modern, farm to table, celebration); the last line hands over to the founding story.
     text: [
-      "Welcome to AURA, a rooftop restaurant {mobile}and bar above Bassac {desktop}Lane, Phnom Penh. {mobile}Discover ",
+      "We cook Cambodian food with a modern touch, and we call it ",
       { text: "Mekong Modern", href: "/menu" },
-      ": the heritage\nof Cambodian cuisine, served with the {mobile}open soul of today's {desktop}city. Step up to {mobile}our rooftop of tropical planting, {mobile}marble {desktop}and rattan, and ",
-      { text: "stay for {mobile}a long, unhurried dinner", href: "/reservation" },
-      ".",
+      ". Our Khmer Wagyu comes from a local farm and is grilled over charcoal. Come for a cocktail after work, a long dinner with friends, or ",
+      { text: "a celebration with the whole place to yourselves", href: "/events" },
+      ".\nHere is how it all began.",
     ],
-    slot: { label: "Our Story hero", photo: "site/exterior-storefront-street.jpg", position: "center 20%" },
+    slot: { label: "Aerial view of AURA's rooftop restaurant and bar at night, Bassac Lane", photo: "site/hero-slide-3.jpg" },
     menuCta: { label: "Explore the Menu", href: "/menu" },
     reserveCta: RESERVE,
   } satisfies StoryHeroContent,
   philosophy: {
     eyebrow: "Mekong Modern",
-    title: "Khmer cooking comes first",
-    body: [
-      "In our kitchen, Khmer dishes lead the menu, with international favourites beside them. If this is your first visit, start with beef saraman, a rich curry cooked slowly with coconut.",
-      "At the bar, some cocktails are made with rum distilled here in Phnom Penh. If you can't choose, tell our team what you usually drink, and they will gladly suggest one.",
-    ],
+    title: "Rooted in Cambodia, open to the world",
+    body: "Founded by a mix of Khmer and European hospitality entrepreneurs, AURA welcomed its first guests in December 2023 on a rooftop above Bassac Lane, in the heart of BKK1. The idea was simple: honour local ingredients and traditions, and give them a contemporary voice that shares the best of Cambodia with the world. We call it **Mekong Modern**, and it begins with what Cambodia grows and raises.",
     photos: [
       { label: "AURA's kitchen team in their aprons at the open kitchen", photo: "site/heart-of-the-house.jpg" },
       { label: "View down AURA's rooftop staircase over Phnom Penh at dusk", photo: "site/hero-slide-4.jpg", position: "50% 60%" },
-      { label: "Charcoal-grilled Khmer Wagyu rib-eye with tek bror hok", photo: "menu/main-course/charcoal-grilled-local-khmer-wagyu-rib-eye-tek-bror-hok.jpg" },
       { label: "AURA's rooftop bar among the plants", photo: "site/rooftop-bar-day.jpg" },
     ],
     slideshow: true,
@@ -37,11 +36,8 @@ export const OUR_STORY = {
   slides: [
     {
       eyebrow: "Farm to Table",
-      title: "Khmer Wagyu from Kampong Chhnang",
-      body: [
-        "Our Khmer Wagyu is grass-fed on a single farm in Kampong Chhnang province.",
-        "We age it for at least 14 days, cut it by hand and grill it over local charcoal, ready to share.",
-      ],
+      title: "Khmer Wagyu and local produce",
+      body: "We proudly source most of our produce from local farmers, artisan producers and sustainable fisheries. Our Khmer Wagyu comes from a single farm in Kampong Chhnang, aged for at least 14 days, cut by hand and grilled over local charcoal, ready to share.",
       cta: { label: "Explore the Menu", href: "/menu" },
       photos: [
         { label: "Khmer Wagyu tomahawk served at the table", photo: "menu/signature/charcoal-grilled-khmer-wagyu-tomahawk-table.jpg" },
@@ -64,11 +60,8 @@ export const OUR_STORY = {
     },
     {
       eyebrow: "Celebration",
-      title: "A space for every occasion",
-      body: [
-        "For a birthday, a work party or dinner with old friends, we would love to have you.",
-        "Choose a private room, a corner of the rooftop or the whole venue, and our events team will help you plan.",
-      ],
+      title: "Venue of Celebration",
+      body: "Good food often needs a table of good company. Step into the heart of Bassac Lane and make AURA your chosen venue. Known by our guests as a place for birthdays, company parties, cultural exploration and celebrations of every kind, we dedicate our tables, or the whole venue, to your request. Laid-back drinks, a polished business dinner or a lively party late into the night: you choose the mood, and we will set the scene.",
       cta: { label: "Plan Your Celebration", href: "/events" },
       // The same photos as the Events page's "Whatever the occasion" cards.
       photos: EVENTS.occasions.items.map(({ title, photo }) => ({ label: title, photo })),

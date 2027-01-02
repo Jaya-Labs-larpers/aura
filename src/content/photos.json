@@ -519,6 +519,16 @@
       3200
     ]
   },
+  "menu/main-course/australian-beef-rib-eye-tek-bror-hok-300g.webp": {
+    "src": "/images/photos/menu/main-course/australian-beef-rib-eye-tek-bror-hok-300g",
+    "width": 1600,
+    "height": 1200,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
   "menu/main-course/authentic-beef-saraman.jpg": {
     "src": "/images/photos/menu/main-course/authentic-beef-saraman",
     "width": 4493,
@@ -683,6 +693,15 @@
       3200
     ]
   },
+  "menu/main-course/wagyu-beef-striploin-250g.webp": {
+    "src": "/images/photos/menu/main-course/wagyu-beef-striploin-250g",
+    "width": 1280,
+    "height": 960,
+    "widths": [
+      640,
+      1280
+    ]
+  },
   "menu/sharing-platters/aura-chef-s-platters-4-people.jpg": {
     "src": "/images/photos/menu/sharing-platters/aura-chef-s-platters-4-people",
     "width": 4672,
@@ -765,6 +784,26 @@
       3200
     ]
   },
+  "menu/signature-cocktail/dark-swizzler.webp": {
+    "src": "/images/photos/menu/signature-cocktail/dark-swizzler",
+    "width": 1600,
+    "height": 1280,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
+  "menu/signature-cocktail/ginga-rum.webp": {
+    "src": "/images/photos/menu/signature-cocktail/ginga-rum",
+    "width": 1600,
+    "height": 1280,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
   "menu/signature-cocktail/kiss-goodbyeaura.jpg": {
     "src": "/images/photos/menu/signature-cocktail/kiss-goodbyeaura",
     "width": 5176,
@@ -787,6 +826,36 @@
       1706
     ]
   },
+  "menu/signature-cocktail/passion-tila-martini.webp": {
+    "src": "/images/photos/menu/signature-cocktail/passion-tila-martini",
+    "width": 1600,
+    "height": 1280,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
+  "menu/signature-cocktail/peach-potion.webp": {
+    "src": "/images/photos/menu/signature-cocktail/peach-potion",
+    "width": 1600,
+    "height": 1280,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
+  "menu/signature-cocktail/pineapple-last-word.webp": {
+    "src": "/images/photos/menu/signature-cocktail/pineapple-last-word",
+    "width": 1600,
+    "height": 1280,
+    "widths": [
+      640,
+      1280,
+      1600
+    ]
+  },
   "menu/signature-cocktail/screwy-lady-specialaura.jpg": {
     "src": "/images/photos/menu/signature-cocktail/screwy-lady-specialaura",
     "width": 2000,
@@ -796,6 +865,16 @@
       1280,
       1920,
       2000
+    ]
+  },
+  "menu/signature-cocktail/sunny-stinger.webp": {
+    "src": "/images/photos/menu/signature-cocktail/sunny-stinger",
+    "width": 1600,
+    "height": 1280,
+    "widths": [
+      640,
+      1280,
+      1600
     ]
   },
   "menu/signature/aura-combo.jpg": {
@@ -907,6 +986,18 @@
     "src": "/images/photos/menu/soup/wild-mushroom-cream-soup",
     "width": 4414,
     "height": 3310,
+    "widths": [
+      640,
+      1280,
+      1920,
+      2560,
+      3200
+    ]
+  },
+  "site/about-hero.jpg": {
+    "src": "/images/photos/site/about-hero",
+    "width": 3402,
+    "height": 2268,
     "widths": [
       640,
       1280,

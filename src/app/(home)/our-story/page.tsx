@@ -19,7 +19,7 @@ export default function OurStoryPage() {
       <div className="md:flex md:h-screen md:flex-col">
         <StoryHero {...OUR_STORY.hero} />
         <div className="flex justify-center px-6 pt-0 pb-4 md:flex-1 md:items-center md:py-0">
-          <span aria-hidden className="h-px w-2/3 max-w-xl bg-bloom" />
+          <span aria-hidden className="h-px w-2/3 max-w-xl bg-glaze" />
         </div>
       </div>
       <StoryCards cards={[OUR_STORY.philosophy]} />

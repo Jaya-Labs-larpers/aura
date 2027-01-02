@@ -5,26 +5,29 @@ import type { ContactInfoItem, FarmJourney, Link, PressItem, Slot, StoryCard, St
 export const OUR_STORY = {
   hero: {
     metaTitle: "About AURA",
-    title: "Welcome to AURA",
+    title: "About AURA",
     description:
       "AURA is a rooftop restaurant and bar above Bassac Lane, Phnom Penh. Khmer dishes, Khmer Wagyu grilled over charcoal and craft cocktails.",
-    intro: "AURA is a rooftop restaurant and bar above Bassac Lane in BKK1, Phnom Penh. Across two levels full of greenery, you'll find five spaces and a table for every occasion.",
-    // Previews the cards below in order (Mekong Modern, farm to table, celebration); the last line hands over to the founding story.
+    intro: "AURA is a rooftop restaurant and bar above Bassac Lane in BKK1, Phnom Penh. Across two levels surrounded by greenery, five distinct spaces offer a table for every occasion.",
+    // The lede from the client's "Welcome to AURA" slide, joined into one sentence.
     text: [
-      "We cook Cambodian food with a modern touch, and we call it ",
+      "Discover ",
       { text: "Mekong Modern", href: "/menu" },
-      ". Our Khmer Wagyu comes from a local farm and is grilled over charcoal. Come for a cocktail after work, a long dinner with friends, or ",
-      { text: "a celebration with the whole place to yourselves", href: "/events" },
-      ".\nHere is how it all began.",
+      ", where the heritage of Cambodian cuisine meets craft cocktails and the open, cosmopolitan spirit of today’s Phnom Penh. A place to experience local culture, enjoy good company and ",
+      { text: "celebrate life’s moments", href: "/events" },
+      ".",
     ],
-    slot: { label: "Aerial view of AURA's rooftop restaurant and bar at night, Bassac Lane", photo: "site/hero-slide-3.jpg" },
+    slot: { label: "Aerial view of AURA's rooftop restaurant and bar at night, Bassac Lane", photo: "site/about-hero.jpg", position: "center 80%" },
     menuCta: { label: "Explore the Menu", href: "/menu" },
     reserveCta: RESERVE,
   } satisfies StoryHeroContent,
   philosophy: {
     eyebrow: "Mekong Modern",
     title: "Rooted in Cambodia, open to the world",
-    body: "Founded by a mix of Khmer and European hospitality entrepreneurs, AURA welcomed its first guests in December 2023 on a rooftop above Bassac Lane, in the heart of BKK1. The idea was simple: honour local ingredients and traditions, and give them a contemporary voice that shares the best of Cambodia with the world. We call it **Mekong Modern**, and it begins with what Cambodia grows and raises.",
+    body: [
+      "Founded in 2023 by Khmer and European hospitality entrepreneurs, AURA was created to bring Cambodia's rich Khmer heritage and local pride together with the growing cosmopolitan lifestyle of Phnom Penh.",
+      "The idea was simple: honour local ingredients and traditions, and give them a contemporary voice that shares the best of Cambodia with the world. We call it **Mekong Modern**, and it begins with what Cambodia grows and raises.",
+    ],
     photos: [
       { label: "AURA's kitchen team in their aprons at the open kitchen", photo: "site/heart-of-the-house.jpg" },
       { label: "View down AURA's rooftop staircase over Phnom Penh at dusk", photo: "site/hero-slide-4.jpg", position: "50% 60%" },
@@ -47,21 +50,24 @@ export const OUR_STORY = {
         { label: "Charcoal-grilled Khmer Wagyu rib-eye with tek bror hok", photo: "menu/main-course/charcoal-grilled-local-khmer-wagyu-rib-eye-tek-bror-hok.jpg" },
         { label: "Kompot pepper cream brûlée", photo: "menu/dessert/kompot-pepper-cream-brulee.jpg" },
         { label: "Authentic beef saraman", photo: "menu/main-course/authentic-beef-saraman.jpg" },
-        { label: "Fresh oysters", photo: "menu/appetizers/fresh-oysters.jpg" },
+        { label: "Charcoal-grilled Khmer Wagyu striploin (250g)", photo: "menu/main-course/charcoal-grilled-local-khmer-wagyu-striploin-250g.jpg" },
         { label: "Wild mushroom cream soup", photo: "menu/soup/wild-mushroom-cream-soup.jpg" },
         { label: "Wagyu rib-eye and seafood board", photo: "menu/signature/wagyu-ribeye-seafood-board.webp" },
         { label: "Oven-baked rosemary chicken half", photo: "menu/sharing-platters/oven-baked-rosemary-chicken-half.jpg" },
         { label: "Fresh fruits platter", photo: "menu/dessert/fresh-fruits-platter.jpg" },
         { label: "Khmer platter for four", photo: "menu/sharing-platters/khmer-platters-4-people.jpg" },
         { label: "Charcoal-grilled Khmer Wagyu rib-eye (200g)", photo: "menu/signature/charcoal-grilled-khmer-wagyu-rib-eye-200g.jpg" },
-        { label: "Beef carpaccio", photo: "menu/appetizers/beef-carpaccio.jpg" },
-        { label: "Aura combo", photo: "menu/signature/aura-combo.jpg" },
+        { label: "Fresh oysters", photo: "menu/appetizers/fresh-oysters.jpg" },
+        { label: "Charcoal-grilled Khmer Wagyu tomahawk (1kg)", photo: "menu/signature/charcoal-grilled-khmer-wagyu-tomahawk-1kg.jpg" },
       ],
     },
     {
       eyebrow: "Celebration",
-      title: "Venue of Celebration",
-      body: "Good food often needs a table of good company. Step into the heart of Bassac Lane and make AURA your chosen venue. Known by our guests as a place for birthdays, company parties, cultural exploration and celebrations of every kind, we dedicate our tables, or the whole venue, to your request. Laid-back drinks, a polished business dinner or a lively party late into the night: you choose the mood, and we will set the scene.",
+      title: "A Place to Celebrate Life",
+      body: [
+        "Some of life's best moments happen around a table. A romantic evening, a long-awaited reunion or simply a night out with good company. At AURA, we believe every occasion is worth making time for, with good food, thoughtful drinks and the warmth of Khmer hospitality.",
+        "From intimate night dates and birthday parties to private gatherings and corporate celebrations, our five distinct spaces bring people together for moments worth remembering. Whatever brings you here, there's always a reason to celebrate life.",
+      ],
       cta: { label: "Plan Your Celebration", href: "/events" },
       // The same photos as the Events page's "Whatever the occasion" cards.
       photos: EVENTS.occasions.items.map(({ title, photo }) => ({ label: title, photo })),

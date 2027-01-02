@@ -10,11 +10,10 @@
       "menu": "main",
       "items": [
         {
-          "note": "Charcoal-Grilled",
           "name": "Khmer Wagyu Rib-Eye (200g)",
           "price": "22.00",
           "photo": "menu/signature/charcoal-grilled-khmer-wagyu-rib-eye-200g.jpg",
-          "description": "Grass-fed Kampong Chhnang beef with prawn skewers, baby potatoes, veg, choice of sauce"
+          "description": "Charcoal-grilled grass-fed Kampong Chhnang beef, prawn skewers, baby potatoes, veg, choice of sauce"
         },
         {
           "name": "Aura Combo",
@@ -29,11 +28,10 @@
           "description": "German pork knuckle and Texas BBQ pork rib, served with four dipping sauces from our chefs"
         },
         {
-          "note": "Charcoal-Grilled",
           "name": "Khmer Wagyu Tomahawk (1kg)",
           "price": "96.00",
           "photo": "menu/signature/charcoal-grilled-khmer-wagyu-tomahawk-1kg.jpg",
-          "description": "On the bone. Prawn skewer, scallops, baby potatoes, garlic green peppercorn veg, sauces"
+          "description": "Charcoal-grilled on the bone. Prawn skewer, scallops, baby potatoes, garlic green peppercorn veg, sauces"
         }
       ]
     },
@@ -196,11 +194,10 @@
           "description": "Silky with coconut milk, kaffir lime, chilli. With crispy sticky rice, garlic bread, kror saing teab"
         },
         {
-          "note": "Charcoal-Grilled Local",
           "name": "Khmer Wagyu Rib-Eye Tek Bror Hok",
           "price": "28.00",
           "photo": "menu/main-course/charcoal-grilled-local-khmer-wagyu-rib-eye-tek-bror-hok.jpg",
-          "description": "Grass-fed Kampong Chhnang beef, served with fermented fish dip, raw veg and banana blossom"
+          "description": "Charcoal-grilled grass-fed Kampong Chhnang beef with fermented fish dip, raw veg and banana blossom"
         },
         {
           "name": "Spaghetti Bolognese",
@@ -258,11 +255,10 @@
           "description": "Al dente spaghetti with mixed seafood in a rich, savoury tomato sauce"
         },
         {
-          "note": "Charcoal-Grilled Local",
           "name": "Khmer Wagyu Striploin (250g)",
           "price": "38.00",
           "photo": "menu/main-course/charcoal-grilled-local-khmer-wagyu-striploin-250g.jpg",
-          "description": "Grass-fed Kampong Chhnang beef with scallops, prawn skewers, potatoes, veg, sauce"
+          "description": "Charcoal-grilled grass-fed Kampong Chhnang beef with scallops, prawn skewers, potatoes, veg, sauce"
         },
         {
           "name": "Spaghetti Tomato Sauce",
@@ -286,18 +282,14 @@
           "note": "Australian Beef",
           "name": "Rib-Eye Tek Bror Hok (300g)",
           "price": "28.00",
+          "photo": "menu/main-course/australian-beef-rib-eye-tek-bror-hok-300g.webp",
           "description": "Raw vegetables, banana blossom, Tek Bror Hok fish dip and condiments"
         },
         {
           "name": "Wagyu Beef Striploin (250g)",
           "price": "38.00",
+          "photo": "menu/main-course/wagyu-beef-striploin-250g.webp",
           "description": "Scallops, prawn skewer, baby potatoes, vegetables and your choice of sauces"
-        },
-        {
-          "name": "Lamb Rack (Carre Dagneau) (300g)",
-          "price": "32.00",
-          "photo": "menu/main-course/lamb-rack-carre-dagneau-300g.jpg",
-          "description": "Baby potatoes, baby carrot, asparagus, broccoli and your choice of sauce"
         }
       ]
     },
@@ -401,11 +393,13 @@
         {
           "name": "Passion Tila Martini",
           "price": "8.00",
+          "photo": "menu/signature-cocktail/passion-tila-martini.webp",
           "description": "Tequila, passion fruit, agave cordial, pineapple juice, guava juice"
         },
         {
           "name": "Ginga Rum",
           "price": "8.00",
+          "photo": "menu/signature-cocktail/ginga-rum.webp",
           "description": "Spiced rum, cherry liqueur, citrus, simple syrup, fresh ginger, pineapple juice"
         }
       ]
@@ -424,21 +418,25 @@
         {
           "name": "Dark Swizzler",
           "price": "10.00",
+          "photo": "menu/signature-cocktail/dark-swizzler.webp",
           "description": "Dark rum, pineapple rum, citrus, grenadine cordial, orange juice"
         },
         {
           "name": "Pineapple Last Word",
           "price": "10.00",
+          "photo": "menu/signature-cocktail/pineapple-last-word.webp",
           "description": "Pineapple rum, Aperol, passion fruit, pineapple juice, orange juice"
         },
         {
           "name": "Peach Potion",
           "price": "10.00",
+          "photo": "menu/signature-cocktail/peach-potion.webp",
           "description": "White rum, peach liqueur, passion fruit, citrus, vanilla cordial"
         },
         {
           "name": "Sunny Stinger",
           "price": "10.00",
+          "photo": "menu/signature-cocktail/sunny-stinger.webp",
           "description": "White rum, dark rum, orange liqueur, citrus, simple syrup, orange juice"
         },
         {

@@ -26,9 +26,9 @@ export function StoryHero({ title, intro, text, slot, menuCta }: StoryHeroConten
 
   return (
     <section ref={section} className="relative flex min-h-[100svh] flex-col justify-end px-4 pt-24 pb-4 md:block md:min-h-0 md:p-0">
-      <div className="absolute inset-0 overflow-hidden mask-b-from-50% mask-b-to-100% md:relative md:h-[68vh]">
+      <div className="absolute inset-0 overflow-hidden mask-b-from-60% mask-b-to-78% md:mask-b-from-50% md:mask-b-to-100% md:relative md:h-[68vh]">
         <div ref={media} className="absolute inset-0 will-change-transform">
-          <Photo slot={slot} sizes="100vw" className="h-full w-full" eager />
+          <Photo slot={slot} sizes="100vw" className="h-full w-full max-md:-translate-y-[22%]" eager />
         </div>
       </div>
 

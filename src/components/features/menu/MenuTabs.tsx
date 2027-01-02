@@ -197,7 +197,7 @@ export function MenuTabs({ title, menus, categories }: MenuTabsProps) {
                 </div>
                 <div
                   className={cn(
-                    "grid grid-cols-1 items-start gap-5 xl:grid-cols-2",
+                    "grid grid-cols-1 gap-5 xl:grid-cols-2",
                     last && "md:mt-[calc(8px-max(0px,var(--nav)-98px))]",
                   )}
                 >
@@ -231,8 +231,7 @@ const dimAsides = (text: string) =>
 
 /**
  * A dish as its own card: name, description and, at the foot, the price; the photo fills the right
- * edge from top to bottom. Every card has the same height, with room for two lines of name and three
- * of description, so menu copy is written to fit; the line clamps only guard against it not fitting.
+ * edge from top to bottom. A card is as tall as its text needs; from md the two cards in a row match.
  * A tap on the photo opens it full screen.
  */
 function DishCard({ item }: { item: MenuItem }) {
@@ -243,9 +242,9 @@ function DishCard({ item }: { item: MenuItem }) {
   const photo = <Photo slot={slot} sizes="320px" bare className="absolute inset-0 size-full" />;
 
   return (
-    <article className="paper flex h-[132px] overflow-hidden rounded-[4px] font-display text-ink shadow-[0_2px_4px_rgb(0_0_0/0.25)] [--font-display:var(--font-heritage),Georgia,serif]">
-      <div className="@container flex min-w-0 flex-1 flex-col p-2">
-        <h3 className="mt-1 line-clamp-2 shrink-0 text-base leading-[18px] font-semibold text-balance wrap-break-word">
+    <article className="paper flex min-h-[116px] md:h-full overflow-hidden rounded-[4px] font-display text-ink shadow-[0_2px_4px_rgb(0_0_0/0.25)] [--font-display:var(--font-heritage),Georgia,serif]">
+      <div className="@container flex min-w-0 flex-1 flex-col px-3 pt-3 pb-2">
+        <h3 className="mt-1 md:mt-0 line-clamp-2 shrink-0 text-base leading-[18px] font-semibold text-balance wrap-break-word">
           {/* A dish with a note keeps its name on one line, shrinking on narrow cards, and the note goes below. */}
           {item.note ? (
             <>
@@ -257,9 +256,9 @@ function DishCard({ item }: { item: MenuItem }) {
           )}
         </h3>
         {item.description && (
-          <p className="mt-1.5 line-clamp-3 shrink-0 text-sm leading-[1.3] text-ink/70">{item.description}</p>
+          <p className="mt-2.5 line-clamp-4 shrink-0 md:pr-5 text-sm leading-[1.3] text-ink/70">{item.description}</p>
         )}
-        <p className="mt-auto text-right text-[13px] leading-none font-bold">
+        <p className="mt-auto text-right pt-1.5 text-[13px] leading-none font-bold">
           {item.price.replace(/\.00$|(?<=\.\d)0$/, "")}
         </p>
       </div>

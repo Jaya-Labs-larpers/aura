@@ -8,6 +8,7 @@ import { PillButton } from "@/components/ui/Buttons";
 import { CloseIcon } from "@/components/ui/Icons";
 import { hasPhoto, Photo } from "@/components/ui/Photo";
 import { Reveal } from "@/components/ui/Reveal";
+import { ShapedText } from "@/components/ui/ShapedText";
 import type { MenuCategory, MenuItem, Slot } from "@/content/types";
 import { cn } from "@/lib/cn";
 import { subscribeScroll } from "@/lib/scroll";
@@ -218,10 +219,11 @@ export function MenuTabs({ title, menus, categories }: MenuTabsProps) {
 }
 
 /** Bracketed asides (weights, notes) sit back from the dish's name. */
+const ASIDE = "text-[0.86em] font-normal text-ink/60";
 const dimAsides = (text: string) =>
   text.split(/(\([^)]*\))/).map((part, i) =>
     i % 2 ? (
-      <span key={i} className="text-[0.86em] font-normal text-ink/60">
+      <span key={i} className={ASIDE}>
         {part}
       </span>
     ) : (
@@ -244,7 +246,7 @@ function DishCard({ item }: { item: MenuItem }) {
   return (
     <article className="paper flex min-h-[116px] md:h-full overflow-hidden rounded-[4px] font-display text-ink shadow-[0_2px_4px_rgb(0_0_0/0.25)] [--font-display:var(--font-heritage),Georgia,serif]">
       <div className="@container flex min-w-0 flex-1 flex-col px-3 pt-3 pb-2">
-        <h3 className="mt-1 md:mt-0 line-clamp-2 shrink-0 text-base leading-[18px] font-semibold text-balance wrap-break-word">
+        <h3 className="mt-1 md:mt-0 line-clamp-2 shrink-0 text-base leading-[18px] font-semibold text-pretty wrap-break-word">
           {/* A dish with a note keeps its name on one line, shrinking on narrow cards, and the note goes below. */}
           {item.note ? (
             <>
@@ -252,11 +254,13 @@ function DishCard({ item }: { item: MenuItem }) {
               {dimAsides(`(${item.note})`)}
             </>
           ) : (
-            dimAsides(item.name)
+            <ShapedText text={item.name} maxLines={2} asideClassName={ASIDE} />
           )}
         </h3>
         {item.description && (
-          <p className="mt-2.5 line-clamp-4 shrink-0 md:pr-5 text-sm leading-[1.3] text-ink/70">{item.description}</p>
+          <p className="mt-2.5 line-clamp-4 shrink-0 md:pr-5 xl:pr-0 min-[1440px]:pr-5 text-sm leading-[1.3] text-ink/70">
+            <ShapedText text={item.description} maxLines={4} />
+          </p>
         )}
         <p className="mt-auto text-right pt-1.5 text-[13px] leading-none font-bold">
           {item.price.replace(/\.00$|(?<=\.\d)0$/, "")}
@@ -267,12 +271,12 @@ function DishCard({ item }: { item: MenuItem }) {
           type="button"
           aria-haspopup="dialog"
           onClick={() => setZoomed(true)}
-          className="relative w-[84px] shrink-0 cursor-zoom-in focus-visible:-outline-offset-2 md:w-[180px] xl:w-[130px]"
+          className="relative w-[68px] shrink-0 min-[375px]:w-[84px] cursor-zoom-in focus-visible:-outline-offset-2 md:w-[180px] xl:w-[130px]"
         >
           {photo}
         </button>
       ) : (
-        <div className="relative w-[84px] shrink-0 md:w-[180px] xl:w-[130px]">{photo}</div>
+        <div className="relative w-[68px] shrink-0 min-[375px]:w-[84px] md:w-[180px] xl:w-[130px]">{photo}</div>
       )}
       {zoomed && <Lightbox slot={slot} onClose={() => setZoomed(false)} />}
     </article>

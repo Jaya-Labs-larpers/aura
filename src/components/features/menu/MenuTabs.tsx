@@ -258,7 +258,7 @@ function DishCard({ item }: { item: MenuItem }) {
           )}
         </h3>
         {item.description && (
-          <p className="mt-2.5 line-clamp-4 shrink-0 md:pr-5 xl:pr-0 min-[1440px]:pr-5 text-sm leading-[1.3] text-ink/70">
+          <p className="mt-2.5 line-clamp-4 shrink-0 md:pr-5 xl:pr-0 min-[1440px]:pr-5 text-sm leading-[1.3] text-pretty text-ink/70">
             <ShapedText text={item.description} maxLines={4} />
           </p>
         )}

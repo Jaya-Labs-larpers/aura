@@ -6,7 +6,8 @@ import { Fragment, useEffect, useRef, useState } from "react";
  * Wraps text so that each line is shorter than the one above and the last line keeps at least two
  * words. Where the words cannot do both, the shorter-than-above rule wins; where they can do
  * neither, the browser wraps as usual. Type shrinks a little (to 91% at most) where that is what it
- * takes to meet both. Renders inside the block element that sets the width.
+ * takes to meet both. On phones, where shaping would leave much white space, the text runs through:
+ * the browser fills each line. Renders inside the block element that sets the width.
  * Words in brackets get `asideClassName`.
  */
 export function ShapedText({ text, maxLines, asideClassName }: { text: string; maxLines: number; asideClassName?: string }) {
@@ -27,9 +28,13 @@ export function ShapedText({ text, maxLines, asideClassName }: { text: string; m
       text.style.fontSize = "";
       const words = [...text.querySelectorAll("span")].map((word) => word.getBoundingClientRect().width);
       const space = context.measureText(" ").width;
+      const phone = window.innerWidth < 768;
       // At a smaller size the same words have proportionally more room.
       const fits = SCALES.map((scale) => ({ scale, ...findBreaks(words, space, width / scale, maxLines) }));
-      const fit = fits.find((f) => f.clean) ?? fits.find((f) => f.starts) ?? fits[0];
+      let fit = fits.find((f) => f.clean) ?? fits.find((f) => f.starts) ?? fits[0];
+      if (phone && fit.starts && !isFull(words, space, width, fit.scale, fit.starts)) {
+        fit = { scale: 1, starts: undefined, clean: false };
+      }
       text.style.fontSize = fit.scale === 1 ? "" : `${fit.scale}em`;
       setBreaks(fit.starts?.join() ?? "");
     };
@@ -64,6 +69,23 @@ export function ShapedText({ text, maxLines, asideClassName }: { text: string; m
 }
 
 const SCALES = [1, 0.97, 0.94, 0.91];
+
+/** Whether these breaks take no extra line and fill at least 80% of every line but the last. */
+function isFull(words: number[], space: number, width: number, scale: number, starts: number[]) {
+  let lines = 1;
+  let length = -space;
+  for (const word of words) {
+    length += space + word;
+    if (length > width) [lines, length] = [lines + 1, word];
+  }
+  return (
+    starts.length < lines &&
+    starts.every((end, i) => {
+      const line = words.slice(starts[i - 1] ?? 0, end);
+      return line.reduce((sum, word) => sum + word + space, -space) * scale >= width * 0.8;
+    })
+  );
+}
 
 /**
  * The best break points: a last line of two words or more first, then the fewest lines, then the

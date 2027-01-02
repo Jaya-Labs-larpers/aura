@@ -23,8 +23,7 @@ export default function OurStoryPage() {
         </div>
       </div>
       <StoryCards cards={[OUR_STORY.philosophy]} />
-      {/* No bottom padding: the reviews section spaces itself equally above and below. */}
-      <StoryCards id="farm-to-table" cards={OUR_STORY.slides} className="pb-0 md:pb-0" />
+      <StoryCards id="farm-to-table" cards={OUR_STORY.slides} />
       <Story {...OUR_STORY.close} />
       {/* Reserve card + footer share the last screen, like the other pages. */}
       <div className="flex flex-col md:min-h-[calc(100dvh-4rem)]">
